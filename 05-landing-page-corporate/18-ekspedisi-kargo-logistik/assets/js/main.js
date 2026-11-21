@@ -359,7 +359,7 @@ function initTarifCalculator() {
         `• *Estimasi Kalkulator*: ${formatRupiah(totalEstimasi)} (${routeData.leadTime})%0A%0A` +
         `Mohon konfirmasi jadwal kapal / armada terdekat dan penawaran resminya. Terima kasih.`;
 
-      waBtn.href = `https://wa.me/6289680551957?text=${waMsg}`;
+      waBtn.href = `https://wa.me/6285286825838?text=${waMsg}`;
     }
   }
 
@@ -750,7 +750,7 @@ function initRfqModal() {
         `• *Volume/Frekuensi*: ${tonase}%0A%0A` +
         `Mohon dikirimkan proposal penawaran tarif B2B & SLA resmi ke email/kontak kami. Terima kasih.`;
 
-      window.open(`https://wa.me/6289680551957?text=${msg}`, '_blank');
+      window.open(`https://wa.me/6285286825838?text=${msg}`, '_blank');
       modal.classList.add('hidden');
       document.body.classList.remove('overflow-hidden');
       alert('Terima kasih. Permintaan Penawaran Tender (RFQ) Anda berhasil diarahkan ke WhatsApp Enterprise SLN Cargo. Tim Komersial kami akan segera menindaklanjuti.');
