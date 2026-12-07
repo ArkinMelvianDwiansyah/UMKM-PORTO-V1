@@ -86,7 +86,8 @@
             animation: cartPulse 0.35s ease-in-out;
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
             scroll-behavior: smooth;
         }
     </style>
@@ -94,23 +95,23 @@
 <body class="font-sans antialiased selection:bg-rosegold-600 selection:text-white">
 
     <!-- TOP FLOATING PORTFOLIO DEMO BAR -->
-    <div class="bg-[#121212] text-stone-200 text-xs py-2 sm:py-2.5 px-3 sm:px-4 border-b border-stone-800 relative z-50">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <a href="../../index.html" class="inline-flex items-center gap-2 font-mono text-rose-300 hover:text-white font-semibold transition-colors">
+    <div class="bg-[#121212] text-stone-200 text-xs py-1.5 sm:py-2.5 px-3 sm:px-4 border-b border-stone-800 relative z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-nowrap">
+            <div class="flex items-center gap-3 min-w-0">
+                <a href="../../index.html" class="inline-flex items-center gap-1.5 sm:gap-2 font-mono text-rose-300 hover:text-white font-semibold transition-colors whitespace-nowrap">
                     <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                    <span class="hidden sm:inline">KEMBALI KE KATALOG PORTOFOLIO UMKM</span><span class="sm:hidden text-xs">Katalog UMKM</span>
+                    <span class="hidden sm:inline">KEMBALI KE KATALOG PORTOFOLIO UMKM</span><span class="sm:hidden text-[11px]">Katalog UMKM</span>
                 </a>
                 <span class="hidden md:inline-flex items-center gap-1.5 text-stone-400 font-mono text-[11px]">
                     | PROYEK #05 // BUTIK FASHION MUSLIMAH & SKINCARE BPOM
                 </span>
             </div>
-            <div class="flex items-center gap-3 text-xs">
-                <button onclick="activateDemoResellerBundle()" class="bg-rosegold-600 hover:bg-rosegold-700 text-white px-3 py-1 font-mono text-[11px] font-semibold transition flex items-center gap-1.5">
+            <div class="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
+                <button onclick="activateDemoResellerBundle()" class="bg-rosegold-600 hover:bg-rosegold-700 text-white px-2.5 sm:px-3 py-1 font-mono text-[10px] sm:text-[11px] font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-tags text-rose-200"></i>
-                    <span>SIMULASI 3 PCS (HARGA RESELLER -15%)</span>
+                    <span class="hidden sm:inline">SIMULASI 3 PCS (HARGA RESELLER -15%)</span><span class="sm:hidden">SIMULASI 3 PCS (-15%)</span>
                 </button>
-                <button onclick="openSizeGuideModal()" class="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-stone-300 hover:text-white underline">
+                <button onclick="openSizeGuideModal()" class="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-stone-300 hover:text-white underline whitespace-nowrap">
                     <i class="fa-solid fa-ruler-combined"></i> PANDUAN UKURAN
                 </button>
             </div>
@@ -118,15 +119,16 @@
     </div>
 
     <!-- PROMO & VOUCHER BANNER -->
-    <div class="bg-rosegold-600 text-white text-xs py-2 px-4 text-center font-medium border-b border-stone-900/15">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <span class="inline-flex items-center gap-2">
-                <span class="bg-[#121212] text-rose-200 font-mono font-bold px-2 py-0.5 text-[10px] uppercase tracking-wider">PRIVILEGE RESELLER</span>
-                <span>Belanja Minimal <strong>3 Pcs (Bebas Campur Artikel)</strong> Otomatis Aktif <strong>Harga Grosir Hemat 15%</strong></span>
+    <div class="bg-rosegold-600 text-white text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 text-center font-medium border-b border-stone-900/15">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1">
+            <span class="inline-flex items-center gap-1.5 sm:gap-2">
+                <span class="hidden sm:inline bg-[#121212] text-rose-200 font-mono font-bold px-2 py-0.5 text-[10px] uppercase tracking-wider">PRIVILEGE RESELLER</span>
+                <span class="hidden sm:inline">Belanja Minimal <strong>3 Pcs (Bebas Campur Artikel)</strong> Otomatis Aktif <strong>Harga Grosir Hemat 15%</strong></span>
+                <span class="sm:hidden">Min. <strong>3 Pcs</strong> Diskon <strong>15%</strong> • Voucher:</span>
             </span>
             <span class="hidden md:inline opacity-60">•</span>
-            <span class="inline-flex items-center gap-1.5 font-mono text-[11px]">
-                <span>KODE VOUCHER RP 20.000:</span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px]">
+                <span class="hidden sm:inline">KODE VOUCHER RP 20.000:</span>
                 <button onclick="applyVoucherQuick('UMKMAJU')" class="bg-[#121212] hover:bg-stone-800 border border-white/30 px-2 py-0.5 font-mono font-bold text-amber-200 transition" title="Klik untuk pakai voucher">
                     UMKMAJU
                 </button>
@@ -136,7 +138,7 @@
 
     <!-- STICKY HEADER / NAVBAR -->
     <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-stone-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Brand Logo -->
             <a href="#" class="flex items-center gap-3 shrink-0">
                 <img src="assets/logo.svg" alt="Azzahra & GlowLokal Atelier" class="h-8 sm:h-11 w-auto max-w-[150px] sm:max-w-none shrink-0">
@@ -179,8 +181,8 @@
                 </button>
 
                 <!-- Mobile Hamburger Toggle Button -->
-                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="lg:hidden p-2.5 bg-white border border-stone-300 text-stone-800 hover:text-rosegold-600 transition flex items-center justify-center shrink-0" aria-label="Buka Menu Navigasi">
-                    <i class="fa-solid fa-bars text-lg"></i>
+                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 bg-white border border-stone-300 text-stone-800 hover:text-rosegold-600 transition flex items-center justify-center shrink-0" aria-label="Buka Menu Navigasi">
+                    <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                 </button>
             </div>
         </div>
@@ -270,17 +272,17 @@
     </div>
 
     <!-- HERO SECTION -->
-    <section class="relative overflow-hidden atelier-grid-bg pt-10 pb-16 lg:py-16 border-b border-stone-300">
+    <section class="relative overflow-hidden atelier-grid-bg pt-6 pb-10 sm:pt-10 sm:pb-16 lg:py-16 border-b border-stone-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
                 <!-- Left Content -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex flex-wrap items-center gap-2.5 bg-white border border-stone-300 px-3.5 py-1.5 font-mono text-xs">
-                        <span class="bg-rosegold-600 text-white text-[10px] font-bold px-2 py-0.5 uppercase">LOOKBOOK RAYA & DAILY</span>
-                        <span class="font-semibold text-stone-700">MODEST ATELIER • SKINCARE TERSERTIFIKASI BPOM RI</span>
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2.5 bg-white border border-stone-300 px-2.5 sm:px-3.5 py-1 sm:py-1.5 font-mono text-[10px] sm:text-xs">
+                        <span class="bg-rosegold-600 text-white text-[9px] sm:text-[10px] font-bold px-2 py-0.5 uppercase">LOOKBOOK RAYA & DAILY</span>
+                        <span class="font-semibold text-stone-700">MODEST ATELIER • SKINCARE BPOM RI</span>
                     </div>
 
-                    <h1 class="font-serif font-bold text-4xl sm:text-5xl lg:text-6xl text-[#121212] leading-[1.06]">
+                    <h1 class="font-serif font-bold text-[28px] sm:text-4xl lg:text-5xl xl:text-6xl text-[#121212] leading-[1.08]">
                         Siluet Anggun, Syar'i & <span class="italic text-rosegold-600">Kulit Sehat Terawat</span> Setiap Hari.
                     </h1>
 
@@ -290,30 +292,30 @@
 
                     <!-- Reseller & BPOM Highlight Cards -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-0 border border-stone-300 bg-white">
-                        <div class="p-4 border-b sm:border-b-0 sm:border-r border-stone-200">
-                            <div class="font-mono text-xs font-bold text-rosegold-600 uppercase">RESELLER -15%</div>
+                        <div class="p-3 sm:p-4 border-b sm:border-b-0 sm:border-r border-stone-200">
+                            <div class="font-mono text-[11px] sm:text-xs font-bold text-rosegold-600 uppercase">RESELLER -15%</div>
                             <div class="text-xs font-bold text-stone-900 mt-0.5">Otomatis Beli &ge; 3 Pcs</div>
                             <div class="text-[11px] text-stone-500">Bebas campur semua produk</div>
                         </div>
-                        <div class="p-4 border-b sm:border-b-0 sm:border-r border-stone-200">
-                            <div class="font-mono text-xs font-bold text-emerald-800 uppercase">TERDAFTAR BPOM RI</div>
+                        <div class="p-3 sm:p-4 border-b sm:border-b-0 sm:border-r border-stone-200">
+                            <div class="font-mono text-[11px] sm:text-xs font-bold text-emerald-800 uppercase">TERDAFTAR BPOM RI</div>
                             <div class="text-xs font-bold text-stone-900 mt-0.5">Nomor NIE Terverifikasi</div>
                             <div class="text-[11px] text-stone-500">Aman untuk Bumil & Busui</div>
                         </div>
-                        <div class="p-4">
-                            <div class="font-mono text-xs font-bold text-[#121212] uppercase">COD & DROPSHIP</div>
+                        <div class="p-3 sm:p-4">
+                            <div class="font-mono text-[11px] sm:text-xs font-bold text-[#121212] uppercase">COD & DROPSHIP</div>
                             <div class="text-xs font-bold text-stone-900 mt-0.5">Ekspedisi Seluruh RI</div>
                             <div class="text-[11px] text-stone-500">Pengiriman atas nama toko</div>
                         </div>
                     </div>
 
                     <!-- CTA Buttons -->
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <a href="#katalog-produk" class="inline-flex items-center gap-2.5 bg-rosegold-600 hover:bg-[#121212] text-white font-bold px-6 py-3.5 transition text-xs uppercase tracking-wider">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
+                        <a href="#katalog-produk" class="inline-flex items-center gap-2 sm:gap-2.5 bg-rosegold-600 hover:bg-[#121212] text-white font-bold px-4 sm:px-6 py-2.5 sm:py-3.5 transition text-xs uppercase tracking-wider">
                             <span>Eksplorasi Koleksi Butik</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <button onclick="openSizeGuideModal()" class="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-[#121212] border border-stone-400 font-bold px-5 py-3.5 transition text-xs uppercase tracking-wider">
+                        <button onclick="openSizeGuideModal()" class="inline-flex items-center gap-2 bg-white hover:bg-stone-100 text-[#121212] border border-stone-400 font-bold px-4 sm:px-5 py-2.5 sm:py-3.5 transition text-xs uppercase tracking-wider">
                             <i class="fa-solid fa-ruler-combined text-rosegold-600"></i>
                             <span>Panduan Ukuran & Kalkulator BB</span>
                         </button>
@@ -322,41 +324,41 @@
 
                 <!-- Right Lookbook Showcase -->
                 <div class="lg:col-span-5">
-                    <div class="bg-white p-3.5 border-2 border-[#121212] shadow-[8px_8px_0px_#121212]">
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="relative overflow-hidden aspect-[3/4] bg-stone-900 border border-stone-200">
+                    <div class="bg-white p-2.5 sm:p-3.5 border-2 border-[#121212] shadow-[4px_4px_0px_#121212] sm:shadow-[8px_8px_0px_#121212]">
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                            <div class="relative overflow-hidden aspect-[3/4] max-h-64 sm:max-h-none bg-stone-900 border border-stone-200">
                                 <img src="assets/images/prod-01-abaya-silk.jpg" 
                                      alt="Azzahra Modest Fashion" 
                                      class="w-full h-full object-cover">
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                                <div class="absolute bottom-3 left-3 right-3 text-white">
-                                    <span class="bg-rosegold-600 font-mono text-[9px] font-bold px-2 py-0.5 uppercase">MODEST WEAR</span>
-                                    <p class="font-serif font-bold text-lg mt-1 leading-tight">Mahreen Silk Abaya</p>
+                                <div class="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 text-white">
+                                    <span class="bg-rosegold-600 font-mono text-[8px] sm:text-[9px] font-bold px-1.5 sm:px-2 py-0.5 uppercase">MODEST WEAR</span>
+                                    <p class="font-serif font-bold text-base sm:text-lg mt-1 leading-tight">Mahreen Silk Abaya</p>
                                     <p class="font-mono text-[10px] text-stone-300">5 Pilihan Warna</p>
                                 </div>
                             </div>
-                            <div class="space-y-3 flex flex-col justify-between">
+                            <div class="space-y-2.5 sm:space-y-3 flex flex-col justify-between">
                                 <div class="relative overflow-hidden aspect-[4/3] bg-stone-900 border border-stone-200 flex-1">
                                     <img src="assets/images/prod-07-serum-niacinamide.jpg" 
                                          alt="GlowLokal Skincare BPOM" 
                                          class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                                    <div class="absolute top-2.5 left-2.5">
-                                        <span class="bg-emerald-800 text-white font-mono text-[9px] font-bold px-2 py-0.5">BPOM NA18241900812</span>
+                                    <div class="absolute top-2 left-2 right-2">
+                                        <span class="bg-emerald-800 text-white font-mono text-[8px] sm:text-[9px] font-bold px-1.5 sm:px-2 py-0.5 inline-block truncate max-w-full">BPOM NA18241900812</span>
                                     </div>
-                                    <div class="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-                                        <p class="font-bold text-xs">10% Niacinamide Serum</p>
-                                        <p class="font-mono text-[10px] text-emerald-200">Halal MUI & Derm Tested</p>
+                                    <div class="absolute bottom-2 left-2 right-2 text-white">
+                                        <p class="font-bold text-[11px] sm:text-xs leading-tight">10% Niacinamide Serum</p>
+                                        <p class="font-mono text-[9px] sm:text-[10px] text-emerald-200">Halal MUI & Derm Tested</p>
                                     </div>
                                 </div>
-                                <div class="bg-[#FAF8F5] border border-stone-300 p-3.5">
-                                    <div class="flex items-center justify-between mb-1">
-                                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-rosegold-600">PAKET RESELLER</span>
-                                        <span class="bg-[#121212] text-white font-mono text-[10px] font-bold px-2 py-0.5">-15%</span>
+                                <div class="bg-[#FAF8F5] border border-stone-300 p-2.5 sm:p-3.5">
+                                    <div class="flex items-center justify-between mb-1 gap-1">
+                                        <span class="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-rosegold-600">PAKET RESELLER</span>
+                                        <span class="bg-[#121212] text-white font-mono text-[9px] sm:text-[10px] font-bold px-1.5 sm:px-2 py-0.5">-15%</span>
                                     </div>
-                                    <p class="text-xs text-stone-700 leading-snug">Campur <strong>3 item apa saja</strong> (Gamis + Hijab + Serum), otomatis aktif <strong>Harga Grosir</strong>.</p>
-                                    <button onclick="activateDemoResellerBundle()" class="mt-2.5 w-full bg-rosegold-600 hover:bg-[#121212] text-white font-mono font-bold text-[11px] uppercase py-2 transition">
-                                        + Simulasi Bundling 3 Pcs
+                                    <p class="text-[11px] sm:text-xs text-stone-700 leading-snug">Campur <strong>3 item apa saja</strong>, otomatis aktif <strong>Harga Grosir</strong>.</p>
+                                    <button onclick="activateDemoResellerBundle()" class="mt-2 sm:mt-2.5 w-full bg-rosegold-600 hover:bg-[#121212] text-white font-mono font-bold text-[10px] sm:text-[11px] uppercase py-1.5 sm:py-2 transition">
+                                        + Simulasi 3 Pcs
                                     </button>
                                 </div>
                             </div>
@@ -368,21 +370,21 @@
     </section>
 
     <!-- MAIN CATALOG SECTION -->
-    <main id="katalog-produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 relative"><div id="katalog-section" class="absolute -top-24"></div>
+    <main id="katalog-produk" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative"><div id="katalog-section" class="absolute -top-24"></div>
         <!-- Section Header + Tiered Reseller Toggle -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-6 sm:mb-8 gap-3 sm:gap-4">
             <div>
-                <div class="inline-flex items-center gap-2 font-mono text-rosegold-600 font-bold text-xs uppercase tracking-widest mb-1">
+                <div class="inline-flex items-center gap-2 font-mono text-rosegold-600 font-bold text-[11px] sm:text-xs uppercase tracking-widest mb-1">
                     [01] KOLEKSI BUTIK & SKINCARE BPOM
                 </div>
-                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-[#121212]">Pilih Warna, Ukuran & Varian</h2>
-                <p class="text-stone-600 text-sm mt-1">Klik swatch warna dan ukuran langsung pada kartu produk sebelum memasukkan ke tas belanja.</p>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-[#121212]">Pilih Warna, Ukuran & Varian</h2>
+                <p class="text-stone-600 text-xs sm:text-sm mt-1">Klik swatch warna dan ukuran langsung pada kartu produk sebelum memasukkan ke tas belanja.</p>
             </div>
 
             <!-- Interactive Tiered Reseller Toggle Box -->
-            <div class="bg-white border border-stone-300 p-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="bg-white border border-stone-300 p-3 sm:p-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-[#121212] text-rose-200 font-mono flex items-center justify-center font-bold text-xs">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 bg-[#121212] text-rose-200 font-mono flex items-center justify-center font-bold text-xs shrink-0">
                         -15%
                     </div>
                     <div>
@@ -395,35 +397,35 @@
                 </div>
                 <label class="inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="resellerToggleCheckbox" onchange="toggleResellerMode(this.checked)" class="sr-only peer">
-                    <div class="relative w-12 h-6 bg-stone-300 peer-focus:outline-none peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:h-5 after:w-5 after:transition-all peer-checked:bg-rosegold-600"></div>
-                    <span class="ml-2 font-mono text-xs font-bold text-stone-800 uppercase">Tampilkan Grosir</span>
+                    <div class="relative w-11 h-6 bg-stone-300 peer-focus:outline-none peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:h-5 after:w-5 after:transition-all peer-checked:bg-rosegold-600"></div>
+                    <span class="ml-2 font-mono text-[11px] sm:text-xs font-bold text-stone-800 uppercase">Tampilkan Grosir</span>
                 </label>
             </div>
         </div>
 
         <!-- CATEGORY FILTER TABS + SEARCH & SORT -->
-        <div class="bg-white p-4 sm:p-5 border border-stone-300 mb-8 space-y-4">
+        <div class="bg-white p-3.5 sm:p-5 border border-stone-300 mb-6 sm:mb-8 space-y-3 sm:space-y-4">
             <!-- Category Tabs -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-1.5" id="categoryTabs">
-                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-rosegold-600 text-white">
+            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1.5" id="categoryTabs">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-rosegold-600 text-white">
                     <i class="fa-solid fa-table-cells-large"></i> Semua Produk
                 </button>
-                <button onclick="filterCategory('gamis')" data-cat="gamis" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('gamis')" data-cat="gamis" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-person-dress text-rosegold-600"></i> Gamis & Dress
                 </button>
-                <button onclick="filterCategory('hijab')" data-cat="hijab" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('hijab')" data-cat="hijab" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-layer-group text-rosegold-600"></i> Hijab & Pashmina
                 </button>
-                <button onclick="filterCategory('koko')" data-cat="koko" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('koko')" data-cat="koko" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-shirt text-stone-700"></i> Kemeja & Koko
                 </button>
-                <button onclick="filterCategory('skincare')" data-cat="skincare" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('skincare')" data-cat="skincare" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-pump-soap text-emerald-700"></i> Skincare BPOM
                 </button>
-                <button onclick="filterCategory('parfum')" data-cat="parfum" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('parfum')" data-cat="parfum" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-spray-can-sparkles text-amber-700"></i> Parfum Lokal
                 </button>
-                <button onclick="filterCategory('sepatu')" data-cat="sepatu" class="cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
+                <button onclick="filterCategory('sepatu')" data-cat="sepatu" class="cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300">
                     <i class="fa-solid fa-shoe-prints text-rosegold-600"></i> Sepatu & Sandal
                 </button>
             </div>
@@ -461,7 +463,7 @@
         </div>
 
         <!-- PRODUCT GRID -->
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             <!-- Dynamically populated by JS -->
         </div>
 
@@ -479,45 +481,45 @@
     </main>
 
     <!-- RESELLER & DROPSHIPPER BENEFIT SECTION + REVIEWS -->
-    <section id="program-reseller" class="py-16 bg-[#121212] text-white border-y border-stone-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7 space-y-4">
-                    <span class="inline-flex items-center gap-2 font-mono text-rose-300 text-xs font-bold uppercase tracking-widest">
+    <section id="program-reseller" class="py-10 sm:py-16 bg-[#121212] text-white border-y border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                <div class="lg:col-span-7 space-y-3.5 sm:space-y-4">
+                    <span class="inline-flex items-center gap-2 font-mono text-rose-300 text-[11px] sm:text-xs font-bold uppercase tracking-widest">
                         [02] PROGRAM KEMITRAAN RESELLER & DROPSHIP
                     </span>
-                    <h2 class="font-serif font-bold text-3xl sm:text-4xl">Belanja Minimal 3 Pcs Langsung Aktif Harga Reseller Hemat 15%</h2>
-                    <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl">Belanja Minimal 3 Pcs Langsung Aktif Harga Reseller Hemat 15%</h2>
+                    <p class="text-stone-300 text-xs sm:text-base leading-relaxed">
                         Tanpa syarat stok ratusan potong. Cukup pesan minimal 3 pcs (bebas campur Gamis, Hijab, Koko, Skincare BPOM, atau Sepatu), sistem keranjang kami otomatis memotong harga sebesar <strong>15%</strong>. Mendukung pengiriman dengan label nama toko Anda (Dropship).
                     </p>
-                    <div class="flex flex-wrap gap-3 pt-2">
-                        <button onclick="activateDemoResellerBundle()" class="bg-rosegold-600 hover:bg-rosegold-500 text-white font-bold text-xs uppercase tracking-wider px-5 py-3.5 transition flex items-center gap-2">
+                    <div class="flex flex-wrap gap-2.5 sm:gap-3 pt-1 sm:pt-2">
+                        <button onclick="activateDemoResellerBundle()" class="bg-rosegold-600 hover:bg-rosegold-500 text-white font-bold text-xs uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3.5 transition flex items-center gap-2">
                             <i class="fa-solid fa-bolt"></i>
                             <span>Simulasikan Order Reseller 3 Pcs</span>
                         </button>
-                        <button onclick="openSizeGuideModal()" class="bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-700 font-bold text-xs uppercase tracking-wider px-5 py-3.5 transition">
+                        <button onclick="openSizeGuideModal()" class="bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-700 font-bold text-xs uppercase tracking-wider px-4 sm:px-5 py-2.5 sm:py-3.5 transition">
                             Tabel Ukuran Standar Butik
                         </button>
                     </div>
                 </div>
-                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
-                    <div class="bg-stone-900 border border-stone-800 p-4">
-                        <div class="font-mono text-rose-300 font-bold text-base mb-1">100% ORIGINAL</div>
+                <div class="lg:col-span-5 grid grid-cols-2 gap-2.5 sm:gap-3.5">
+                    <div class="bg-stone-900 border border-stone-800 p-3 sm:p-4">
+                        <div class="font-mono text-rose-300 font-bold text-sm sm:text-base mb-1">100% ORIGINAL</div>
                         <div class="text-xs font-bold text-white">Jahitan Standar Butik</div>
                         <p class="text-[11px] text-stone-400 mt-1">QC ketat, garansi tukar baru jika terdapat cacat produksi.</p>
                     </div>
-                    <div class="bg-stone-900 border border-stone-800 p-4">
-                        <div class="font-mono text-emerald-400 font-bold text-base mb-1">BPOM RESMI</div>
+                    <div class="bg-stone-900 border border-stone-800 p-3 sm:p-4">
+                        <div class="font-mono text-emerald-400 font-bold text-sm sm:text-base mb-1">BPOM RESMI</div>
                         <div class="text-xs font-bold text-white">Nomor NIE Terverifikasi</div>
                         <p class="text-[11px] text-stone-400 mt-1">Bebas merkuri & hidrokuinon, bersertifikat Halal MUI.</p>
                     </div>
-                    <div class="bg-stone-900 border border-stone-800 p-4">
-                        <div class="font-mono text-amber-300 font-bold text-base mb-1">KATALOG FOTO</div>
+                    <div class="bg-stone-900 border border-stone-800 p-3 sm:p-4">
+                        <div class="font-mono text-amber-300 font-bold text-sm sm:text-base mb-1">KATALOG FOTO</div>
                         <div class="text-xs font-bold text-white">Siap Pakai Promosi</div>
                         <p class="text-[11px] text-stone-400 mt-1">Reseller bebas mengunduh foto lookbook resolusi tinggi.</p>
                     </div>
-                    <div class="bg-stone-900 border border-stone-800 p-4">
-                        <div class="font-mono text-sky-300 font-bold text-base mb-1">CEK ONGKIR</div>
+                    <div class="bg-stone-900 border border-stone-800 p-3 sm:p-4">
+                        <div class="font-mono text-sky-300 font-bold text-sm sm:text-base mb-1">CEK ONGKIR</div>
                         <div class="text-xs font-bold text-white">Transparan & Akurat</div>
                         <p class="text-[11px] text-stone-400 mt-1">Mendukung J&T, JNE, SiCepat & GoSend Instant di keranjang.</p>
                     </div>
@@ -525,24 +527,24 @@
             </div>
 
             <!-- FASHION LOOKBOOK & MATERIAL SHOWCASE (VIDEO) -->
-            <div class="pt-8 border-t border-stone-800">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div class="pt-6 sm:pt-8 border-t border-stone-800">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-8">
                     <div>
-                        <span class="font-mono text-xs text-rose-300 uppercase tracking-widest">[02.1] STUDIO LOOKBOOK &amp; MATERIAL FLOW</span>
-                        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white mt-0.5">Dokumentasi Studio &amp; Karakter Jatuh Kain</h3>
+                        <span class="font-mono text-[11px] sm:text-xs text-rose-300 uppercase tracking-widest">[02.1] STUDIO LOOKBOOK &amp; MATERIAL FLOW</span>
+                        <h3 class="font-serif font-bold text-xl sm:text-3xl text-white mt-0.5">Dokumentasi Studio &amp; Karakter Jatuh Kain</h3>
                         <p class="text-xs sm:text-sm text-stone-400 mt-1 max-w-xl">
                             Seluruh koleksi diperagakan oleh model dengan pencahayaan studio alami untuk menampilkan warna asli dan keanggunan siluet busana.
                         </p>
                     </div>
                     <!-- Video Switcher -->
-                    <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
                         <button type="button" data-video="assets/videos/video-fashion-lookbook.mp4" data-caption="STUDIO LOOKBOOK // MODEST WEAR &amp; KATEGORI FASHION EKSKLUSIF"
-                            class="fashion-video-btn active px-4 py-2 bg-rosegold-600 text-white font-bold border border-rosegold-600 transition flex items-center gap-2">
+                            class="fashion-video-btn active px-3 sm:px-4 py-1.5 sm:py-2 bg-rosegold-600 text-white font-bold border border-rosegold-600 transition flex items-center gap-2">
                             <i class="fa-solid fa-play text-[10px]"></i>
                             <span>Studio Lookbook Busana</span>
                         </button>
                         <button type="button" data-video="assets/videos/video-dress-hijab.mp4" data-caption="KARAKTER KAIN &amp; FLOW MATERIAL // CRINKLE SILK &amp; VOAL PREMIUM"
-                            class="fashion-video-btn px-4 py-2 bg-stone-900 text-stone-300 hover:text-white font-medium border border-stone-700 transition flex items-center gap-2">
+                            class="fashion-video-btn px-3 sm:px-4 py-1.5 sm:py-2 bg-stone-900 text-stone-300 hover:text-white font-medium border border-stone-700 transition flex items-center gap-2">
                             <i class="fa-solid fa-film text-[10px]"></i>
                             <span>Flow Material Silk &amp; Dress</span>
                         </button>
@@ -550,28 +552,28 @@
                 </div>
 
                 <div class="border border-stone-700 bg-black overflow-hidden shadow-2xl">
-                    <div class="relative bg-black h-80 sm:h-[460px] overflow-hidden">
+                    <div class="relative bg-black h-52 sm:h-[460px] overflow-hidden">
                         <video id="fashionVideoPlayer" class="w-full h-full object-cover" autoplay loop muted playsinline poster="assets/images/prod-01-abaya-silk.jpg" src="assets/videos/video-fashion-lookbook.mp4"></video>
-                        <div class="absolute bottom-4 left-4 bg-[#121212]/90 backdrop-blur-md px-4 py-2 border border-stone-700 font-mono text-xs text-rose-300 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
-                            <span id="fashionVideoCaption">STUDIO LOOKBOOK // MODEST WEAR &amp; KATEGORI FASHION EKSKLUSIF</span>
+                        <div class="absolute bottom-2.5 sm:bottom-4 left-2.5 sm:left-4 right-2.5 sm:right-auto bg-[#121212]/90 backdrop-blur-md px-2.5 sm:px-4 py-1.5 sm:py-2 border border-stone-700 font-mono text-[10px] sm:text-xs text-rose-300 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping shrink-0"></span>
+                            <span id="fashionVideoCaption" class="truncate">STUDIO LOOKBOOK // MODEST WEAR &amp; KATEGORI FASHION EKSKLUSIF</span>
                         </div>
                     </div>
                     <!-- 3 Quality Specs -->
-                    <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-800 bg-[#121212] p-6 sm:p-8">
-                        <div class="p-4 space-y-1.5">
+                    <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-800 bg-[#121212] p-3.5 sm:p-8">
+                        <div class="p-3 sm:p-4 space-y-1">
                             <span class="font-mono text-xs text-rose-300 font-bold tracking-wider">STANDAR // 01</span>
-                            <h4 class="font-serif text-lg font-bold text-white">Silk Armany &amp; Voal Ultrafine</h4>
+                            <h4 class="font-serif text-base sm:text-lg font-bold text-white">Silk Armany &amp; Voal Ultrafine</h4>
                             <p class="text-stone-400 text-xs leading-relaxed">Karakter kain lembut, adem di kulit tropis, tidak menerawang, dan mudah dibentuk tegak di dahi.</p>
                         </div>
-                        <div class="p-4 space-y-1.5">
+                        <div class="p-3 sm:p-4 space-y-1">
                             <span class="font-mono text-xs text-emerald-400 font-bold tracking-wider">STANDAR // 02</span>
-                            <h4 class="font-serif text-lg font-bold text-white">Skincare Lolos Uji BPOM &amp; Halal MUI</h4>
+                            <h4 class="font-serif text-base sm:text-lg font-bold text-white">Skincare Lolos Uji BPOM &amp; Halal MUI</h4>
                             <p class="text-stone-400 text-xs leading-relaxed">Seluruh produk GlowLokal memiliki nomor notifikasi resmi BPOM RI tanpa hidrokuinon atau steroid.</p>
                         </div>
-                        <div class="p-4 space-y-1.5">
+                        <div class="p-3 sm:p-4 space-y-1">
                             <span class="font-mono text-xs text-amber-300 font-bold tracking-wider">STANDAR // 03</span>
-                            <h4 class="font-serif text-lg font-bold text-white">Jahitan Kelim Butik 100% Rapi</h4>
+                            <h4 class="font-serif text-base sm:text-lg font-bold text-white">Jahitan Kelim Butik 100% Rapi</h4>
                             <p class="text-stone-400 text-xs leading-relaxed">Bukan obras konveksi murah; tepi jahitan memakai teknik kelim rapi ganda dengan kancing bungkus eksklusif.</p>
                         </div>
                     </div>
@@ -579,11 +581,11 @@
             </div>
 
             <!-- Customer & Reseller Testimonials with Real Product/OOTD Photos + Local Avatars -->
-            <div id="ulasan-pelanggan" class="pt-8 border-t border-stone-800">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div id="ulasan-pelanggan" class="pt-6 sm:pt-8 border-t border-stone-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 sm:mb-6">
                     <div>
-                        <span class="font-mono text-xs text-rose-300 uppercase tracking-widest">[03] ULASAN FOTO PELANGGAN &amp; MITRA RESELLER</span>
-                        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-white mt-0.5">Foto Asli Pemakaian &amp; Review 4.200+ Pembeli</h3>
+                        <span class="font-mono text-[11px] sm:text-xs text-rose-300 uppercase tracking-widest">[03] ULASAN FOTO PELANGGAN &amp; MITRA RESELLER</span>
+                        <h3 class="font-serif font-bold text-xl sm:text-3xl text-white mt-0.5">Foto Asli Pemakaian &amp; Review 4.200+ Pembeli</h3>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <!-- Filter Tabs -->
@@ -818,17 +820,16 @@
                 </div>
             </div>
         </div>
-        </div>
     </section>
 
     <!-- PERTANYAAN YANG SERING DITANYAKAN (FAQ) -->
-    <section id="faq" class="py-16 bg-[#FAF8F5] border-b border-stone-300">
+    <section id="faq" class="py-10 sm:py-16 bg-[#FAF8F5] border-b border-stone-300">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="font-mono text-xs text-rosegold-600 font-bold uppercase tracking-widest">[04] INFORMASI BELANJA & KEMITRAAN</span>
-                <h2 class="font-serif font-bold text-3xl sm:text-4xl text-[#121212] mt-1">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
+            <div class="text-center mb-7 sm:mb-10">
+                <span class="font-mono text-[11px] sm:text-xs text-rosegold-600 font-bold uppercase tracking-widest">[04] INFORMASI BELANJA & KEMITRAAN</span>
+                <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-[#121212] mt-1">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                 <details class="group bg-white border border-stone-300 p-5 open:border-[#121212] transition" open>
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-xs sm:text-sm text-[#121212] list-none">
                         <span>1. Bagaimana cara mendapatkan potongan Harga Reseller 15%?</span>
@@ -894,17 +895,17 @@
 
     <!-- FOOTER -->
         <!-- FOOTER AZZAHRA & GLOWLOKAL -->
-    <footer id="kontak-footer" class="bg-[#1c1819] text-[#d6c7cc] border-t border-[#382d33] mt-16 text-xs">
+    <footer id="kontak-footer" class="bg-[#1c1819] text-[#d6c7cc] border-t border-[#382d33] mt-10 sm:mt-16 pb-24 lg:pb-0 text-xs">
         <!-- 1. Top Editorial Boutique CTA Banner -->
-        <div class="border-b border-[#382d33] bg-[#241f21] py-10">
+        <div class="border-b border-[#382d33] bg-[#241f21] py-8 sm:py-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
                     <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-mono font-semibold mb-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] sm:text-xs font-mono font-semibold mb-2.5 sm:mb-3">
                             <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                             <span>Koleksi Modest Fashion &amp; Skincare BPOM</span>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-serif text-white tracking-tight">
+                        <h3 class="text-xl sm:text-3xl font-serif text-white tracking-tight">
                             Tampil Anggun, Percaya Diri &amp; Glowing Setiap Hari
                         </h3>
                         <p class="text-xs sm:text-sm text-[#b8a6ad] mt-2 leading-relaxed font-sans">
@@ -1015,18 +1016,18 @@
     </footer>
 
     <!-- MOBILE STICKY BOTTOM BAR -->
-    <div id="mobileStickyCart" class="fixed bottom-4 inset-x-4 z-30 lg:hidden hidden">
-        <button onclick="toggleCartDrawer(true)" class="w-full bg-[#121212] text-white p-3.5 shadow-2xl border border-stone-700 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 bg-rosegold-600 flex items-center justify-center font-mono font-bold text-sm" id="mobileCartQty">0</div>
-                <div class="text-left">
-                    <div class="text-xs font-bold text-white">Tas Belanja & Cek Ongkir</div>
-                    <div id="mobileResellerHint" class="text-[11px] text-rose-300">Klik untuk checkout via WhatsApp</div>
+    <div id="mobileStickyCart" class="fixed bottom-3 inset-x-3 z-30 lg:hidden hidden">
+        <button onclick="toggleCartDrawer(true)" class="w-full bg-[#121212] text-white py-2.5 px-3.5 shadow-2xl border border-stone-700 flex items-center justify-between gap-2.5 rounded-lg">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 bg-rosegold-600 flex items-center justify-center font-mono font-bold text-xs shrink-0 rounded" id="mobileCartQty">0</div>
+                <div class="text-left min-w-0">
+                    <div class="text-xs font-bold text-white truncate leading-tight">Tas Belanja &amp; Cek Ongkir</div>
+                    <div id="mobileResellerHint" class="text-[10px] text-rose-300 truncate leading-tight">Checkout via WhatsApp</div>
                 </div>
             </div>
-            <div class="text-right">
-                <div id="mobileCartTotal" class="font-mono text-sm font-bold text-rose-300">Rp 0</div>
-                <div class="text-[10px] text-stone-300">Pesan WA <i class="fa-solid fa-arrow-right ml-0.5"></i></div>
+            <div class="flex items-center gap-2 shrink-0">
+                <div id="mobileCartTotal" class="font-mono text-xs font-bold text-rose-300 whitespace-nowrap">Rp 0</div>
+                <i class="fa-solid fa-chevron-right text-[10px] text-stone-400"></i>
             </div>
         </button>
     </div>
@@ -1034,24 +1035,24 @@
     <!-- ==========================================
          INTERACTIVE SIZE GUIDE MODAL
          ========================================== -->
-    <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+    <div id="sizeGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
         <div class="bg-white max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#121212] max-h-[90vh] flex flex-col">
-            <div class="p-4 sm:p-5 bg-[#121212] text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="bg-[#FAF8F5] px-2 py-1">
-                        <img src="assets/logo.svg" alt="Azzahra" class="h-6 w-auto">
+            <div class="p-3.5 sm:p-5 bg-[#121212] text-white flex items-center justify-between shrink-0 gap-2">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <div class="bg-[#FAF8F5] px-2 py-1 shrink-0">
+                        <img src="assets/logo.svg" alt="Azzahra" class="h-5 sm:h-6 w-auto">
                     </div>
-                    <div>
-                        <h3 class="font-serif font-bold text-xl">Panduan Ukuran (Size Guide) & Kalkulator Fit</h3>
-                        <p class="font-mono text-[10px] text-stone-400 uppercase">STANDAR UKURAN BUTIK AZZAHRA MODEST & SEPATU LOKAL</p>
+                    <div class="min-w-0">
+                        <h3 class="font-serif font-bold text-base sm:text-xl truncate">Panduan Ukuran &amp; Kalkulator Fit</h3>
+                        <p class="font-mono text-[9px] sm:text-[10px] text-stone-400 uppercase truncate">STANDAR UKURAN BUTIK AZZAHRA MODEST &amp; SEPATU LOKAL</p>
                     </div>
                 </div>
-                <button onclick="closeSizeGuideModal()" class="w-8 h-8 bg-stone-800 hover:bg-stone-700 text-white flex items-center justify-center">
+                <button onclick="closeSizeGuideModal()" class="w-8 h-8 bg-stone-800 hover:bg-stone-700 text-white flex items-center justify-center shrink-0">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <div class="p-5 overflow-y-auto space-y-6 flex-1">
+            <div class="p-4 sm:p-5 overflow-y-auto space-y-5 sm:space-y-6 flex-1">
                 <!-- Interactive Weight/Height Fit Finder -->
                 <div class="bg-blush-50 border border-stone-300 p-4">
                     <h4 class="font-mono font-bold text-xs uppercase tracking-wider text-rosegold-600 mb-3">
@@ -1125,7 +1126,7 @@
                 <!-- Shoe Size Table -->
                 <div>
                     <h4 class="font-bold text-sm text-stone-900 mb-2">2. Panduan Insole Sepatu & Sandal Lokal</h4>
-                    <div class="grid grid-cols-4 gap-2 text-center font-mono text-xs">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
                         <div class="p-2.5 border border-stone-300 bg-blush-50">
                             <div class="font-bold text-stone-900">Size S (37)</div>
                             <div class="text-stone-500 text-[11px]">23.0 cm</div>
@@ -1157,16 +1158,16 @@
     <!-- ==========================================
          QUICK VIEW PRODUCT MODAL
          ========================================== -->
-    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
-        <div class="bg-white max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#121212] max-h-[92vh] flex flex-col md:flex-row">
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs">
+        <div class="bg-white max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#121212] max-h-[90vh] flex flex-col md:flex-row">
             <!-- Left Image -->
-            <div class="md:w-5/12 relative bg-stone-900 h-60 md:h-auto">
+            <div class="md:w-5/12 relative bg-stone-900 h-44 sm:h-60 md:h-auto shrink-0">
                 <img id="qvImage" src="" alt="Produk" class="w-full h-full object-cover">
                 <span id="qvBadge" class="absolute top-3 left-3 bg-[#121212] text-white font-mono text-[10px] font-bold px-2.5 py-1 uppercase">Best Seller</span>
             </div>
 
             <!-- Right Details -->
-            <div class="md:w-7/12 p-5 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-4">
+            <div class="md:w-7/12 p-4 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-4">
                 <div>
                     <div class="flex items-start justify-between gap-2">
                         <span id="qvCategory" class="font-mono text-[11px] font-bold uppercase tracking-wider text-rosegold-600">Kategori</span>
@@ -1435,7 +1436,7 @@
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toastBox" class="fixed bottom-6 right-6 z-50 hidden">
+    <div id="toastBox" class="fixed bottom-20 sm:bottom-6 right-3 sm:right-6 left-3 sm:left-auto z-50 hidden">
         <div class="bg-[#121212] text-white px-4 py-3 shadow-2xl border border-stone-700 flex items-center gap-3">
             <div class="w-8 h-8 bg-rosegold-600 flex items-center justify-center text-white shrink-0">
                 <i class="fa-solid fa-check"></i>
@@ -1733,9 +1734,9 @@
             activeCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.getAttribute('data-cat') === cat) {
-                    btn.className = "cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-rosegold-600 text-white";
+                    btn.className = "cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-rosegold-600 text-white";
                 } else {
-                    btn.className = "cat-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300";
+                    btn.className = "cat-btn shrink-0 inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 font-bold text-xs sm:text-sm transition bg-blush-50 hover:bg-blush-100 text-stone-700 border border-stone-300";
                 }
             });
             renderProducts();
@@ -1813,32 +1814,32 @@
                 return `
                 <article class="bg-white border ${highlightResellerMode ? 'border-rosegold-600 ring-1 ring-rosegold-600' : 'border-stone-300'} overflow-hidden flex flex-col product-card-transition group">
                     <!-- Product Image -->
-                    <div class="relative h-64 overflow-hidden bg-stone-900">
+                    <div class="relative h-48 sm:h-64 overflow-hidden bg-stone-900">
                         <img src="${p.image}" 
                              alt="${p.name}"
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
 
                         <!-- Top Badges -->
-                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                            <span class="bg-[#121212] text-white font-mono text-[10px] font-bold uppercase px-2.5 py-1">
+                        <div class="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 right-2.5 sm:right-3 flex items-center justify-between gap-2">
+                            <span class="bg-[#121212] text-white font-mono text-[10px] font-bold uppercase px-2 sm:px-2.5 py-0.5 sm:py-1 truncate">
                                 ${p.badge}
                             </span>
-                            <button onclick="openQuickViewModal(${p.id})" class="bg-white/95 hover:bg-rosegold-600 hover:text-white text-stone-900 font-mono text-[11px] font-bold px-2.5 py-1 transition flex items-center gap-1">
+                            <button onclick="openQuickViewModal(${p.id})" class="bg-white/95 hover:bg-rosegold-600 hover:text-white text-stone-900 font-mono text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 transition flex items-center gap-1 shrink-0">
                                 <i class="fa-regular fa-eye"></i> Quick View
                             </button>
                         </div>
 
                         <!-- BPOM / Halal Badge if Skincare/Parfum -->
                         ${p.bpom ? `
-                        <div class="absolute bottom-3 left-3 right-3">
-                            <span class="inline-flex items-center gap-1.5 bg-emerald-800/95 text-white font-mono text-[10px] font-bold px-2.5 py-1">
-                                <i class="fa-solid fa-certificate"></i> ${p.bpom}
+                        <div class="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3">
+                            <span class="inline-flex items-center gap-1.5 bg-emerald-800/95 text-white font-mono text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 max-w-full truncate">
+                                <i class="fa-solid fa-certificate shrink-0"></i> <span class="truncate">${p.bpom}</span>
                             </span>
                         </div>
                         ` : `
-                        <div class="absolute bottom-3 left-3">
-                            <span class="bg-white/95 text-stone-900 font-mono text-[10px] font-bold px-2.5 py-1 uppercase tracking-wider">
+                        <div class="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3">
+                            <span class="bg-white/95 text-stone-900 font-mono text-[10px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 uppercase tracking-wider">
                                 ${p.categoryLabel}
                             </span>
                         </div>
@@ -1846,26 +1847,26 @@
                     </div>
 
                     <!-- Card Body -->
-                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                    <div class="p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-3 sm:space-y-4">
                         <div>
-                            <h3 class="font-serif font-bold text-xl text-stone-900 group-hover:text-rosegold-600 transition line-clamp-1">${p.name}</h3>
+                            <h3 class="font-serif font-bold text-lg sm:text-xl text-stone-900 group-hover:text-rosegold-600 transition line-clamp-1">${p.name}</h3>
                             <p class="text-xs text-stone-500 mt-1 line-clamp-2 leading-relaxed">${p.desc}</p>
 
                             <!-- Dual Pricing Display: Harga Ecer vs Harga Reseller -->
-                            <div class="mt-3 p-2.5 font-mono ${highlightResellerMode ? 'bg-rosegold-50 border border-rosegold-600' : 'bg-blush-50 border border-stone-200'} flex items-center justify-between">
+                            <div class="mt-2.5 sm:mt-3 p-2 sm:p-2.5 font-mono ${highlightResellerMode ? 'bg-rosegold-50 border border-rosegold-600' : 'bg-blush-50 border border-stone-200'} flex items-center justify-between gap-2">
                                 <div>
-                                    <span class="block text-[10px] text-stone-500 font-semibold uppercase">Harga Ecer (1-2 Pcs)</span>
-                                    <span class="text-sm font-bold ${highlightResellerMode ? 'line-through text-stone-400' : 'text-stone-900'}">${formatRupiah(p.price)}</span>
+                                    <span class="block text-[9px] sm:text-[10px] text-stone-500 font-semibold uppercase">Harga Ecer (1-2 Pcs)</span>
+                                    <span class="text-xs sm:text-sm font-bold ${highlightResellerMode ? 'line-through text-stone-400' : 'text-stone-900'}">${formatRupiah(p.price)}</span>
                                 </div>
                                 <div class="text-right">
                                     <span class="inline-block bg-rosegold-600 text-white text-[9px] font-bold px-1.5 py-0.5 uppercase">Reseller -15% (&ge;3 Pcs)</span>
-                                    <span class="block text-base font-bold text-rosegold-600">${formatRupiah(resellerPrice)}</span>
+                                    <span class="block text-sm sm:text-base font-bold text-rosegold-600">${formatRupiah(resellerPrice)}</span>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Interactive Color Swatches & Size Selector -->
-                        <div class="space-y-3 pt-2 border-t border-stone-200">
+                        <div class="space-y-2.5 sm:space-y-3 pt-2 border-t border-stone-200">
                             <!-- Color Swatches -->
                             <div>
                                 <div class="flex items-center justify-between text-[11px] mb-1.5">
@@ -1908,7 +1909,7 @@
                             </div>
 
                             <!-- Add to Cart Button -->
-                            <button onclick="addFromCard(${p.id})" class="w-full py-2.5 px-4 bg-rosegold-600 hover:bg-[#121212] text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
+                            <button onclick="addFromCard(${p.id})" class="w-full py-2 sm:py-2.5 px-3 sm:px-4 bg-rosegold-600 hover:bg-[#121212] text-white font-bold text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-bag-shopping"></i>
                                 <span>+ Tas (${opt.color} / ${opt.size})</span>
                             </button>
@@ -2287,10 +2288,10 @@
             const backdrop = document.getElementById('cartDrawerBackdrop');
             if (open) {
                 backdrop.classList.remove('hidden');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
             } else {
                 backdrop.classList.add('hidden');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
             }
         }
 
@@ -2302,12 +2303,12 @@
             if (open) {
                 backdrop.classList.remove('opacity-0', 'pointer-events-none');
                 backdrop.classList.add('opacity-100', 'pointer-events-auto');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
                 document.body.classList.add('overflow-hidden');
             } else {
                 backdrop.classList.add('opacity-0', 'pointer-events-none');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
                 document.body.classList.remove('overflow-hidden');
             }
         }

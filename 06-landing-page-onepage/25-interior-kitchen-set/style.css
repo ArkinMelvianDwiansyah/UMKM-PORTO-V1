@@ -47,8 +47,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
 }
 
@@ -57,8 +57,8 @@ body {
   background-color: var(--bg-body);
   color: var(--text-main);
   line-height: 1.65;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
   position: relative;
 }
@@ -1001,6 +1001,75 @@ button {
   height: 6px;
 }
 
+.calc-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 6px;
+  gap: 8px;
+}
+
+/* Material Standar Section */
+.material-section {
+  padding: 80px 0;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.material-card {
+  background: var(--bg-body);
+  border: 1px solid var(--border-light);
+  padding: 24px;
+  border-radius: var(--radius-md);
+}
+
+.material-card-icon {
+  color: var(--accent);
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.material-card h4 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.material-card p {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.btn-cta-lg {
+  font-size: 1.0625rem;
+  padding: 16px 36px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.map-header-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 12px;
+  font-size: 0.78125rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 .calc-select-group {
   margin-bottom: 24px;
 }
@@ -1495,6 +1564,12 @@ button {
   box-shadow: var(--shadow-md);
 }
 
+.kontak-form-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
 .form-sub {
   font-size: 0.875rem;
   color: var(--text-muted);
@@ -1804,60 +1879,56 @@ button {
 }
 
 @media (max-width: 768px) {
-  /* Demo Banner Mobile: Single Row & Clean */
-  .demo-banner { padding: 7px 0; }
+  /* Demo Banner Mobile: Single Row & High Contrast */
+  .demo-banner { padding: 6px 0; font-size: 11px; }
+  .demo-banner .container { padding-left: 12px; padding-right: 12px; }
   .demo-banner-content { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .demo-banner-text { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
   .demo-banner-text span:not(.demo-tag) { display: none; }
-  .demo-tag { font-size: 0.65rem; padding: 3px 8px; white-space: nowrap; font-weight: 800; letter-spacing: 0.3px; }
+  .demo-tag { font-size: 10px; padding: 3px 8px; white-space: nowrap; font-weight: 800; letter-spacing: 0.3px; }
   .demo-back-link {
-    font-size: 0.75rem;
+    font-size: 11px;
     white-space: nowrap;
     padding: 4px 10px;
     border-radius: var(--radius-full, 9999px);
-    background: rgba(234, 88, 12, 0.15);
-    color: var(--accent);
-    border: 1px solid rgba(234, 88, 12, 0.3);
+    background: rgba(234, 88, 12, 0.25);
+    color: #FFEDD5;
+    border: 1px solid rgba(251, 146, 60, 0.6);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
+    font-weight: 700;
   }
 
-  .hero-title {
-    font-size: 2.25rem;
-  }
-  .hero-trust-metrics {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .section-title {
-    font-size: 1.875rem;
-  }
-  .keunggulan-grid {
-    grid-template-columns: 1fr;
-  }
-  .video-method-breakdown {
-    grid-template-columns: 1fr;
-  }
-  .layanan-grid {
-    grid-template-columns: 1fr;
-  }
-  .galeri-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .proses-grid {
-    grid-template-columns: 1fr;
-  }
-  .testimoni-grid {
-    grid-template-columns: 1fr;
-  }
-  .kontak-grid {
-    grid-template-columns: 1fr;
-  }
-  .footer-top-grid {
-    grid-template-columns: 1fr;
-  }
+  .nav-wrapper { height: 60px; }
+  .nav-brand img { height: 32px; }
+  .nav-social-icons { display: none; }
+
+  .hero-section { padding: 36px 0 40px; }
+  .hero-grid { gap: 24px; }
+  .hero-title { font-size: clamp(1.6rem, 6.8vw, 2rem); line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 14px; }
+  .hero-lead { font-size: 0.925rem; line-height: 1.6; margin-bottom: 20px; }
+  .hero-visual-card img { height: 260px; max-height: 270px; object-fit: cover; }
+  .tentang-visual img { height: 240px; max-height: 260px; object-fit: cover; }
+
+  .section-title,
+  .cta-title { font-size: clamp(1.3rem, 5.2vw, 1.55rem); line-height: 1.25; margin-bottom: 10px; }
+  .section-desc,
+  .cta-desc { font-size: 0.875rem; line-height: 1.55; }
+  .section-header { margin-bottom: 28px; }
+
+  .keunggulan-grid { grid-template-columns: 1fr; gap: 14px; }
+  .video-method-breakdown { grid-template-columns: 1fr; gap: 14px; margin-top: 18px; padding-top: 18px; }
+  .layanan-grid { grid-template-columns: 1fr; gap: 16px; }
+  .paket-grid { max-width: 100%; gap: 18px; }
+  .galeri-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .proses-grid { grid-template-columns: 1fr; gap: 12px; }
+  .testimoni-grid { grid-template-columns: 1fr; gap: 14px; }
+  .kontak-grid { grid-template-columns: 1fr; gap: 20px; }
+  .footer-top-grid { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+  .footer-brand-col { grid-column: 1 / -1; }
+  .footer-top-grid > div:last-child { grid-column: 1 / -1; }
 }
 
 /* --- NAV SOCIAL ICONS --- */
@@ -1876,23 +1947,247 @@ button {
   color: var(--accent);
   transform: translateY(-1px);
 }
-@media (max-width: 768px) {
-  .nav-social-icons { display: none; }
-  .paket-grid { max-width: 100%; }
+
+@media (max-width: 640px) {
+  .container { padding-left: 16px; padding-right: 16px; }
+
+  /* Sleek Navbar */
+  .nav-wrapper { height: 56px; }
+  .nav-brand img { height: 28px; }
+  .hamburger-btn { width: 36px; height: 36px; padding: 6px; }
+
+  /* Compact Section Vertical Padding */
+  .hero-section { padding: 24px 0 32px; }
+  .keunggulan-section { padding: 26px 0; }
+  .tentang-section,
+  .layanan-section,
+  .kalkulator-section,
+  .material-section,
+  .paket-section,
+  .galeri-section,
+  .proses-section,
+  .testimoni-section,
+  .faq-section,
+  .cta-section,
+  .kontak-section { padding: 40px 0; }
+
+  .section-header { margin-bottom: 22px; }
+  .section-tag { font-size: 0.6875rem; padding: 3px 10px; margin-bottom: 8px; letter-spacing: 1px; }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-secondary,
+  .btn-cta-lg {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Hero Mobile */
+  .hero-badge-pill {
+    font-size: 0.6875rem;
+    padding: 5px 10px;
+    gap: 6px;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .hero-actions a { width: 100%; justify-content: center; text-align: center; }
+
+  .hero-trust-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 16px;
+    text-align: center;
+  }
+  .metric-item {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 8px 6px;
+  }
+  .metric-item strong {
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+  .metric-item span {
+    font-size: 0.65rem;
+    line-height: 1.25;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .hero-visual-card img { height: 240px; max-height: 245px; }
+  .hero-floating-badge {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .badge-info strong { font-size: 0.8rem; }
+  .badge-info span { font-size: 0.6875rem; }
+  .badge-icon { width: 30px; height: 30px; font-size: 0.9rem; flex-shrink: 0; }
+
+  /* Keunggulan Strip */
+  .keunggulan-card { gap: 12px; }
+  .keunggulan-icon { width: 38px; height: 38px; font-size: 1rem; border-radius: var(--radius-sm); }
+  .keunggulan-text h4 { font-size: 0.875rem; margin-bottom: 2px; }
+  .keunggulan-text p { font-size: 0.78rem; line-height: 1.45; }
+
+  /* Tentang & Video */
+  .tentang-grid { gap: 22px; margin-bottom: 28px; }
+  .tentang-visual img { height: 220px; max-height: 230px; }
+  .tentang-visual-badge { top: 10px; left: 10px; padding: 6px 10px; }
+  .tentang-visual-badge strong { font-size: 0.75rem; }
+  .tentang-visual-badge span { font-size: 0.6875rem; }
+  .lead-quote { font-size: 0.9rem; margin: 12px 0; padding-left: 12px; }
+  .tentang-content p { font-size: 0.875rem; line-height: 1.6; }
+  .tentang-badges-grid { gap: 10px; margin-top: 16px; }
+  .badge-box { padding: 10px 12px; }
+  .badge-box strong { font-size: 0.8rem; }
+  .badge-box span { font-size: 0.7rem; }
+
+  .video-spotlight-card { padding: 18px 14px; border-radius: var(--radius-md); }
+  .video-card-header { gap: 12px; margin-bottom: 14px; }
+  .video-card-title { font-size: 1rem; line-height: 1.3; }
+  .video-switcher-group { gap: 8px; width: 100%; }
+  .video-switch-btn { flex: 1; justify-content: center; padding: 8px 10px; font-size: 0.75rem; gap: 6px; }
+  .video-watermark-badge {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    width: fit-content;
+    max-width: calc(100% - 16px);
+    padding: 4px 10px;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .method-name { font-size: 0.875rem; margin-bottom: 4px; }
+  .method-desc { font-size: 0.78rem; }
+
+  /* Layanan Cards */
+  .layanan-card { border-radius: var(--radius-md); }
+  .layanan-card-img { height: 175px; }
+  .layanan-card-body { padding: 16px; }
+  .layanan-title { font-size: 1rem; margin-bottom: 6px; }
+  .layanan-desc { font-size: 0.8125rem; margin-bottom: 10px; line-height: 1.5; }
+  .layanan-checklist { gap: 4px; margin-bottom: 10px; font-size: 0.76rem; }
+  .layanan-card-footer {
+    padding: 12px 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .layanan-price-tag strong { font-size: 0.95rem; }
+  .layanan-btn-order { padding: 7px 10px; font-size: 0.72rem; white-space: nowrap; }
+
+  /* Kalkulator */
+  .calc-card-wrapper { padding: 18px 14px; border-radius: var(--radius-md); }
+  .calc-grid { gap: 20px; }
+  .calc-range-group, .calc-select-group { margin-bottom: 16px; }
+  .calc-range-header strong { font-size: 1rem; }
+  .calc-range-labels { font-size: 0.65rem; line-height: 1.25; }
+  .calc-addons-list { gap: 8px; }
+  .calc-checkbox-label {
+    padding: 9px 10px;
+    font-size: 0.75rem;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .calc-checkbox-label strong { white-space: nowrap; font-size: 0.72rem; }
+  .calc-result-box { padding: 18px 14px; }
+  .calc-total-price { font-size: 1.65rem; }
+  .calc-breakdown { font-size: 0.75rem; padding-top: 12px; margin-bottom: 16px; }
+
+  /* Material Standar */
+  .material-grid { grid-template-columns: 1fr; gap: 12px; }
+  .material-card { padding: 16px; }
+  .material-card-icon { font-size: 1.25rem; margin-bottom: 8px; }
+  .material-card h4 { font-size: 0.9375rem; margin-bottom: 4px; }
+  .material-card p { font-size: 0.8rem; line-height: 1.5; }
+
+  /* Paket Cards */
+  .paket-card { padding: 20px 16px; border-radius: var(--radius-md); }
+  .paket-card.featured { margin-top: 8px; }
+  .paket-badge-pill { font-size: 0.625rem; padding: 3px 10px; white-space: nowrap; }
+  .paket-header { margin-bottom: 14px; }
+  .paket-name { font-size: 1.125rem; margin: 4px 0 8px; }
+  .paket-pricing { flex-direction: row; align-items: baseline; gap: 6px; }
+  .paket-price { font-size: 1.45rem; }
+  .paket-period { font-size: 0.75rem; }
+  .paket-features { gap: 8px; margin: 16px 0; }
+  .paket-features li { font-size: 0.8125rem; gap: 8px; }
+
+  /* Galeri */
+  .galeri-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .galeri-item { aspect-ratio: 4 / 3; border-radius: var(--radius-sm); }
+
+  /* Proses */
+  .proses-card { padding: 16px; border-radius: var(--radius-md); }
+  .proses-step-num { font-size: 1.4rem; margin-bottom: 6px; }
+  .proses-title { font-size: 0.95rem; margin-bottom: 4px; }
+  .proses-desc { font-size: 0.8rem; }
+
+  /* Testimoni */
+  .testimoni-card { padding: 16px; border-radius: var(--radius-md); }
+  .testimoni-stars { margin-bottom: 8px; font-size: 0.8rem; }
+  .testimoni-quote { font-size: 0.84rem; margin-bottom: 14px; line-height: 1.55; }
+  .testimoni-author { padding-top: 10px; gap: 10px; }
+  .testimoni-avatar { width: 38px; height: 38px; }
+
+  /* FAQ */
+  .faq-item { margin-bottom: 10px; }
+  .faq-item summary { padding: 13px 14px; font-size: 0.875rem; gap: 10px; }
+  .faq-content { padding: 10px 14px 14px; font-size: 0.8125rem; }
+
+  /* CTA */
+  .cta-desc { margin-bottom: 18px; }
+
+  /* Kontak & Form */
+  .kontak-form-card { padding: 18px 16px; border-radius: var(--radius-md); }
+  .kontak-form-card h3 { font-size: 1.0625rem; }
+  .form-sub { font-size: 0.8rem; margin-bottom: 16px; }
+  .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+  .form-group { margin-bottom: 12px; }
+  .form-input, .form-select, .form-textarea { padding: 10px 12px; font-size: 0.85rem; }
+  .map-header-card { padding: 14px 16px; }
+  .map-header-card h4 { font-size: 0.95rem; }
+  .map-frame-box { height: 220px; }
+
+  /* Footer */
+  .site-footer { padding: 36px 0 72px; }
+  .footer-top-grid { gap: 20px 14px; margin-bottom: 24px; }
+  .footer-brand-col img { height: 30px; margin-bottom: 10px; }
+  .footer-brand-col p { margin-bottom: 12px; }
+  .footer-title { font-size: 0.8rem; margin-bottom: 10px; }
+  .footer-links { gap: 7px; font-size: 0.78rem; }
+  .footer-bottom { padding-top: 16px; gap: 10px; justify-content: center; text-align: center; }
+
+  /* Floating WA Button — compact & non-intrusive */
+  .floating-wa-btn {
+    width: 46px;
+    height: 46px;
+    bottom: 14px;
+    right: 14px;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.38);
+  }
+  .legal-modal-header h3 { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {
-  .container { padding: 0 16px; }
-  .hero-title { font-size: 1.875rem; line-height: 1.25; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions a { width: 100%; justify-content: center; text-align: center; }
-  .paket-card { padding: 24px 18px; }
-  .paket-price { font-size: 1.625rem; }
-  .paket-pricing { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .calc-card-wrapper { padding: 20px 14px; }
-  .calc-result-box { padding: 20px 14px; }
-  .calc-checkbox-label { font-size: 0.75rem; padding: 8px 10px; }
-  .galeri-grid { grid-template-columns: 1fr; }
-  .section-title { font-size: 1.625rem; }
+  .container { padding-left: 14px; padding-right: 14px; }
+  .calc-checkbox-label { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .layanan-card-footer { flex-wrap: wrap; }
 }
 

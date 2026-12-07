@@ -40,7 +40,8 @@
                 linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
         }
-    </style>
+        html, body { overflow-x: clip; max-width: 100%; }
+  </style>
 </head>
 <body class="bg-[#F4F6F8] text-slate-900 font-sans antialiased selection:bg-sky-600 selection:text-white">
 
@@ -170,34 +171,34 @@
     </aside>
 
     <!-- HERO SECTION: SWISS TECHNICAL GRID -->
-    <section class="relative overflow-hidden swiss-grid py-14 lg:py-20 bg-white border-b border-slate-300">
+    <section class="relative overflow-hidden swiss-grid py-8 sm:py-14 lg:py-20 bg-white border-b border-slate-300">
         <div id="kalkulator-pesanan" class="relative -top-24"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <div class="grid lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-stretch">
                 <!-- Left Content -->
-                <div class="lg:col-span-7 flex flex-col justify-between space-y-8">
-                    <div class="space-y-6">
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-6 sm:space-y-8">
+                    <div class="space-y-4 sm:space-y-6">
                         <!-- Guarantee Pill -->
-                        <div class="inline-flex flex-wrap items-center gap-2.5 bg-slate-100 border border-slate-300 px-3.5 py-1.5 text-xs font-mono text-slate-900">
+                        <div class="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 bg-slate-100 border border-slate-300 px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-mono text-slate-900">
                             <span class="bg-emerald-600 text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">GARANSI 30 HARI</span>
                             <span>AC Kurang Dingin atau Cucian Kurang Bersih? Kami Cuci Ulang Gratis.</span>
                         </div>
 
-                        <h1 class="text-3xl sm:text-5xl lg:text-[50px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
-                            Servis Cuci AC, Hydrovacuum & Laundry Sepatu — <span class="text-sky-600 underline decoration-2 underline-offset-8">Tiba dalam 60 Menit.</span>
+                        <h1 class="text-[26px] sm:text-5xl lg:text-[50px] font-extrabold text-slate-900 tracking-tight leading-[1.14] sm:leading-[1.12]">
+                            Servis Cuci AC, Hydrovacuum & Laundry Sepatu — <span class="text-sky-600 underline decoration-2 underline-offset-4 sm:underline-offset-8">Tiba dalam 60 Menit.</span>
                         </h1>
 
-                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        <p class="text-slate-600 text-sm sm:text-lg leading-relaxed max-w-2xl">
                             Standar pemeliharaan rumah tangga & residensial dengan teknisi bersertifikat BNSP, ekstraktor vakum Jerman, serta tarif transparan sesuai tabel tanpa praktik manipulasi tambah freon.
                         </p>
 
                         <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
-                            <a href="#booking-instan" class="inline-flex items-center justify-center gap-3 bg-sky-600 hover:bg-sky-700 text-white font-mono uppercase tracking-wider font-bold px-7 py-4 text-xs sm:text-sm transition-colors">
+                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-3.5 pt-1">
+                            <a href="#booking-instan" class="inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-sky-600 hover:bg-sky-700 text-white font-mono uppercase tracking-wider font-bold px-5 sm:px-7 py-3.5 sm:py-4 text-xs sm:text-sm transition-colors">
                                 <i class="fa-solid fa-calculator"></i>
                                 <span>Pilih Layanan & Hitung Biaya</span>
                             </a>
-                            <a href="#katalog-layanan" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 text-slate-900 border border-slate-900 font-mono uppercase tracking-wider font-bold px-6 py-4 text-xs sm:text-sm transition-colors">
+                            <a href="#katalog-layanan" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-100 text-slate-900 border border-slate-900 font-mono uppercase tracking-wider font-bold px-5 sm:px-6 py-3.5 sm:py-4 text-xs sm:text-sm transition-colors">
                                 <i class="fa-solid fa-table-list text-sky-600"></i>
                                 <span>Tabel Parameter SOP</span>
                             </a>
@@ -206,17 +207,17 @@
 
                     <!-- Swiss Technical Metrics Bar -->
                     <div class="grid grid-cols-3 border border-slate-900 bg-[#F4F6F8] divide-x divide-slate-900">
-                        <div class="p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-slate-900">18.400+</div>
-                            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Unit AC & Sofa Dicuci</div>
+                        <div class="p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-base sm:text-3xl font-bold text-slate-900 leading-tight">18.400+</div>
+                            <div class="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-normal sm:tracking-wider text-slate-500 mt-1 leading-tight break-words">Unit AC & Sofa</div>
                         </div>
-                        <div class="p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-sky-600">≤ 60 MNT</div>
-                            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">SLA Respon Posko</div>
+                        <div class="p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-base sm:text-3xl font-bold text-sky-600 leading-tight">≤ 60 MNT</div>
+                            <div class="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-normal sm:tracking-wider text-slate-500 mt-1 leading-tight break-words">SLA Respon Posko</div>
                         </div>
-                        <div class="p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600">4.95/5</div>
-                            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mt-0.5">Indeks Kepuasan</div>
+                        <div class="p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-base sm:text-3xl font-bold text-emerald-600 leading-tight">4.95/5</div>
+                            <div class="font-mono text-[9.5px] sm:text-[11px] uppercase tracking-normal sm:tracking-wider text-slate-500 mt-1 leading-tight break-words">Indeks Kepuasan</div>
                         </div>
                     </div>
                 </div>
@@ -225,23 +226,23 @@
                 <div class="lg:col-span-5">
                     <div class="border-2 border-slate-900 bg-slate-900 text-white h-full flex flex-col justify-between">
                         <!-- Top Dispatch Bar -->
-                        <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between font-mono text-xs">
-                            <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 bg-emerald-400"></span>
-                                <span class="font-bold text-white">24 TEKNISI & KURIR SIAGA</span>
+                        <div class="px-3 sm:px-4 py-2.5 sm:py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2 font-mono text-[10px] sm:text-xs">
+                            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                                <span class="w-2 h-2 bg-emerald-400 shrink-0"></span>
+                                <span class="font-bold text-white leading-tight">24 TEKNISI SIAGA</span>
                             </div>
-                            <span class="text-[11px] text-sky-400">JAM OPERASIONAL 07:00–21:00</span>
+                            <span class="text-[10px] sm:text-[11px] text-sky-400 whitespace-nowrap">07:00–21:00 WIB</span>
                         </div>
 
                         <!-- Main Photo -->
-                        <div class="relative overflow-hidden flex-1 min-h-[320px]">
+                        <div class="relative overflow-hidden flex-1 h-52 sm:h-auto sm:min-h-[320px]">
                             <img src="assets/images/hero-technician.jpg"
                                  alt="Teknisi Kebersihan Profesional Kinclong & DinginKilat"
                                  class="w-full h-full object-cover">
                         </div>
 
                         <!-- Bottom 30-Day Guarantee Card -->
-                        <div class="p-5 bg-slate-900 border-t border-slate-800">
+                        <div class="p-4 sm:p-5 bg-slate-900 border-t border-slate-800">
                             <div class="flex items-start gap-3.5">
                                 <div class="w-10 h-10 bg-emerald-500 text-slate-950 flex items-center justify-center shrink-0 text-base font-bold">
                                     <i class="fa-solid fa-shield-halved"></i>
@@ -260,7 +261,7 @@
     </section>
 
     <!-- MULTI-SERVICE TAB SHOWCASE -->
-    <section id="katalog-layanan" class="py-16 bg-[#F4F6F8] border-b border-slate-300">
+    <section id="katalog-layanan" class="py-10 sm:py-16 bg-[#F4F6F8] border-b border-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
@@ -289,11 +290,11 @@
             <!-- Tab Content Panels -->
             <div id="tabPanels">
                 <!-- Panel A: Service AC -->
-                <div id="tab-ac" class="service-panel grid md:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-9 border-2 border-slate-900">
+                <div id="tab-ac" class="service-panel grid md:grid-cols-12 gap-8 items-center bg-white p-4 sm:p-9 border-2 border-slate-900">
                     <div class="md:col-span-5">
                         <img src="assets/images/service-ac.jpg"
                              alt="Service dan Cuci AC Panggilan"
-                             class="w-full h-72 sm:h-80 object-cover border border-slate-900">
+                             class="w-full h-48 sm:h-80 object-cover border border-slate-900">
                     </div>
                     <div class="md:col-span-7 space-y-4">
                         <span class="inline-block bg-slate-900 text-sky-400 font-mono text-[11px] font-bold px-3 py-1 uppercase">SOP 7 Tahap Cuci AC Anti-Bocor</span>
@@ -329,11 +330,11 @@
                 </div>
 
                 <!-- Panel B: Deep Cleaning -->
-                <div id="tab-cleaning" class="service-panel hidden grid md:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-9 border-2 border-slate-900">
+                <div id="tab-cleaning" class="service-panel hidden grid md:grid-cols-12 gap-8 items-center bg-white p-4 sm:p-9 border-2 border-slate-900">
                     <div class="md:col-span-5">
                         <img src="assets/images/service-cleaning.jpg"
                              alt="Deep Cleaning Sofa dan Kasur"
-                             class="w-full h-72 sm:h-80 object-cover border border-slate-900">
+                             class="w-full h-48 sm:h-80 object-cover border border-slate-900">
                     </div>
                     <div class="md:col-span-7 space-y-4">
                         <span class="inline-block bg-emerald-700 text-white font-mono text-[11px] font-bold px-3 py-1 uppercase">Hydrovacuum & Wet Extraction Jerman</span>
@@ -369,11 +370,11 @@
                 </div>
 
                 <!-- Panel C: Laundry & Shoes -->
-                <div id="tab-laundry" class="service-panel hidden grid md:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-9 border-2 border-slate-900">
+                <div id="tab-laundry" class="service-panel hidden grid md:grid-cols-12 gap-8 items-center bg-white p-4 sm:p-9 border-2 border-slate-900">
                     <div class="md:col-span-5">
                         <img src="assets/images/service-laundry.jpg"
                              alt="Cuci Sepatu Sneakers dan Laundry Antar Jemput"
-                             class="w-full h-72 sm:h-80 object-cover border border-slate-900">
+                             class="w-full h-48 sm:h-80 object-cover border border-slate-900">
                     </div>
                     <div class="md:col-span-7 space-y-4">
                         <span class="inline-block bg-slate-900 text-white font-mono text-[11px] font-bold px-3 py-1 uppercase">Gratis Jemput & Antar ke Pintu Rumah</span>
@@ -413,14 +414,14 @@
 
     <!-- INTERACTIVE KALKULATOR & FORM PANGGIL TEKNISI / KURIR INSTAN -->
         <!-- 02. KALKULATOR & DISPATCH OTOMATIS (REFINED & TIDY UI) -->
-    <section id="booking-instan" data-alias="kalkulator-pesanan" class="py-20 bg-slate-50 border-b border-slate-300">
+    <section id="booking-instan" data-alias="kalkulator-pesanan" class="py-10 sm:py-20 bg-slate-50 border-b border-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-6 border-b border-slate-300 gap-4">
                 <div>
                     <span class="font-mono text-sky-600 font-bold text-xs uppercase tracking-widest block mb-1">
                         // 02. KALKULATOR BIAYA & DISPATCH TEKNISI
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                         Hitung Biaya & Terbitkan Tiket Panggilan
                     </h2>
                 </div>
@@ -712,11 +713,11 @@
     </section>
 
     <!-- SERVICE AREA COVERAGE & VERIFIED TECHNICIAN PROFILES -->
-    <section id="teknisi" class="py-20 bg-[#F4F6F8] border-b border-slate-300">
+    <section id="teknisi" class="py-10 sm:py-20 bg-[#F4F6F8] border-b border-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
             
             <!-- Area Coverage Badges -->
-            <div id="area-layanan" class="bg-slate-900 border-2 border-slate-900 p-8 sm:p-10 text-white">
+            <div id="area-layanan" class="bg-slate-900 border-2 border-slate-900 p-4 sm:p-10 text-white">
                 <div class="grid lg:grid-cols-12 gap-8 items-center">
                     <div class="lg:col-span-5">
                         <span class="font-mono text-sky-400 font-bold text-xs uppercase tracking-widest block mb-1">// 03. JARINGAN POSKO KECAMATAN</span>
@@ -776,7 +777,7 @@
             <div>
                 <div class="mb-10">
                     <span class="font-mono text-sky-600 font-bold text-xs uppercase tracking-widest block mb-1">// 04. OTORISASI PERSONEL LAPANGAN</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Profil Spesialis Bersertifikat BNSP (Contoh Standar Personel)*</h2>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900">Profil Spesialis Bersertifikat BNSP (Contoh Standar Personel)*</h2>
                     <p class="text-slate-600 text-sm mt-1">Seluruh personel telah lulus uji kompetensi BNSP, terverifikasi SKCK aktif, dan dilengkapi ID Card resmi.</p>
                 </div>
 
@@ -857,7 +858,7 @@
 
     <!-- CUSTOMER REVIEWS WITH SERVICE PHOTOS -->
         <!-- 04. VIDEO PROSEDUR & AKSI NYATA TEKNISI -->
-    <section id="video-sop" class="py-20 bg-slate-950 text-white border-b border-slate-800">
+    <section id="video-sop" class="py-10 sm:py-20 bg-slate-950 text-white border-b border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Header -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-slate-800 gap-4">
@@ -866,7 +867,7 @@
                         <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                         // 04. STANDAR OPERASIONAL PROSEDUR TEKNISI
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">
                         Aksi Nyata & Prosedur Pengerjaan di Lapangan
                     </h2>
                 </div>
@@ -985,7 +986,7 @@
     </section>
 
     <!-- 05. LOG PELANGGAN & ULASAN TERVERIFIKASI (CAROUSEL SLIDER) -->
-    <section id="ulasan" class="py-20 bg-white border-b border-slate-300">
+    <section id="ulasan" class="py-10 sm:py-20 bg-white border-b border-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Header & Navigation Buttons -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-6 border-b border-slate-300 gap-4">
@@ -993,7 +994,7 @@
                     <span class="font-mono text-sky-600 font-bold text-xs uppercase tracking-widest block mb-1">
                         // 05. LOG PELANGGAN & BUKTI FOTO TERVERIFIKASI
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                         Ulasan Nyata Pelanggan DinginKilat
                     </h2>
                 </div>
@@ -1289,11 +1290,11 @@
     </section>
 
     <!-- FAQ ACCORDION (6 ITEMS) -->
-    <section id="faq" class="py-20 bg-[#F4F6F8]">
+    <section id="faq" class="py-10 sm:py-20 bg-[#F4F6F8]">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10">
                 <span class="font-mono text-sky-600 font-bold text-xs uppercase tracking-widest block mb-1">// 06. DOKUMENTASI LAYANAN & TANYA JAWAB</span>
-                <h2 class="text-3xl font-extrabold text-slate-900">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Pertanyaan yang Sering Diajukan (FAQ)</h2>
             </div>
 
             <div class="space-y-3">
@@ -1483,10 +1484,10 @@
     </footer>
 
     <!-- FLOATING WHATSAPP BUTTON -->
-    <a href="#booking-instan"
-       class="fixed bottom-6 right-6 z-50 bg-slate-900 hover:bg-sky-600 text-white border border-sky-400/50 px-5 py-3.5 shadow-2xl flex items-center gap-3 transition-colors">
+    <a href="#booking-instan" aria-label="Panggil Teknisi 60 Menit"
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 bg-slate-900 hover:bg-sky-600 text-white border border-sky-400/50 w-12 h-12 sm:w-auto sm:h-auto sm:px-5 sm:py-3.5 rounded-full sm:rounded-none shadow-2xl flex items-center justify-center sm:gap-3 transition-colors">
         <i class="fa-brands fa-whatsapp text-2xl text-emerald-400"></i>
-        <div class="text-left leading-tight">
+        <div class="hidden sm:block text-left leading-tight">
             <span class="block font-mono text-[10px] uppercase tracking-wider text-sky-400">SLA 60 Menit</span>
             <span class="text-xs font-mono font-bold uppercase">Panggil Teknisi</span>
         </div>

@@ -37,14 +37,15 @@
             .no-print { display: none !important; }
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
         }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 h-screen flex flex-col overflow-hidden select-none">
+<body class="bg-slate-100 text-slate-800 min-h-screen lg:h-screen flex flex-col lg:overflow-hidden select-none">
 
     <!-- TOP FLOATING DEMO BAR -->
-    <div class="bg-slate-950 text-slate-300 border-b border-slate-800 text-xs px-4 py-1.5 flex items-center justify-between z-40 shrink-0">
+    <div class="bg-slate-950 text-slate-300 border-b border-slate-800 text-xs px-3 sm:px-4 py-1.5 flex items-center justify-between z-40 shrink-0">
         <a href="../../index.html" class="inline-flex items-center gap-2 font-semibold text-violet-400 hover:text-violet-300 transition-colors">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span class="hidden sm:inline">Kembali ke Katalog Portofolio UMKM</span><span class="sm:hidden text-xs">Katalog UMKM</span>
@@ -61,19 +62,19 @@
     </div>
 
     <!-- TOP BAR WITH 2-IN-1 APP SWITCHER -->
-    <header class="bg-slate-900 text-white h-16 px-4 lg:px-6 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0 z-30">
-        <div class="flex items-center gap-3 lg:gap-4 shrink-0">
+    <header class="bg-slate-900 text-white h-14 sm:h-16 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-800 shrink-0 z-30">
+        <div class="flex items-center gap-2.5 lg:gap-4 shrink-0 min-w-0">
             <a href="../../index.html" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition border border-slate-700 whitespace-nowrap shrink-0">
                 <i class="fa-solid fa-arrow-left text-[10px] text-indigo-400"></i>
                 <span>Katalog Portofolio</span>
             </a>
             <div class="h-6 w-[1px] bg-slate-700 hidden sm:block shrink-0"></div>
-            <div class="flex items-center gap-2.5 shrink-0">
-                <img src="assets/logo.svg" alt="KelolaPro UMKM Logo" class="w-9 h-9 rounded-xl shadow-md shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <img src="assets/logo.svg" alt="KelolaPro UMKM Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-md shrink-0">
                 <div class="shrink-0">
-                    <div class="flex items-center gap-2 whitespace-nowrap">
+                    <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
                         <span class="font-extrabold tracking-tight text-sm lg:text-base text-white whitespace-nowrap">KelolaPro <span class="text-violet-400">UMKM</span></span>
-                        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 font-bold whitespace-nowrap shrink-0">2-in-1 App Suite</span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30 font-bold whitespace-nowrap shrink-0">2-in-1 Suite</span>
                     </div>
                     <p class="text-[11px] text-slate-400 hidden xl:block whitespace-nowrap">Sistem Manajemen Kos-Kosan & Bengkel Otomotif Terpadu</p>
                 </div>
@@ -107,11 +108,23 @@
             </div>
 
             <!-- Mobile Hamburger Toggle Button -->
-            <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-violet-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul">
-                <i class="fa-solid fa-bars text-lg"></i>
+            <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800 border border-slate-700 text-violet-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul">
+                <i class="fa-solid fa-bars text-base sm:text-lg"></i>
             </button>
         </div>
     </header>
+
+    <!-- MOBILE 2-IN-1 QUICK SWITCHER BAR (< xl) -->
+    <div class="xl:hidden bg-slate-900 border-b border-slate-800 px-2.5 py-2 grid grid-cols-2 gap-2 shrink-0 sticky top-0 z-20">
+        <button onclick="switchMainApp('kos')" id="mobileAppSwitch-kos" class="min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-indigo-500 text-white shadow whitespace-nowrap">
+            <img src="assets/logo-kos.svg" alt="JuraganKos" class="w-4 h-4 rounded shrink-0">
+            <span>JuraganKos (20 Kmr)</span>
+        </button>
+        <button onclick="switchMainApp('bengkel')" id="mobileAppSwitch-bengkel" class="min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white border border-slate-700 whitespace-nowrap">
+            <img src="assets/logo-bengkel.svg" alt="BengkelPintar" class="w-4 h-4 rounded shrink-0">
+            <span>BengkelPintar (PKB)</span>
+        </button>
+    </div>
 
     <!-- MOBILE DRAWER BACKDROP -->
     <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
@@ -196,76 +209,76 @@
     </div>
 
     <!-- MAIN SCROLLABLE WORKSPACE -->
-    <div id="mainScrollContainer" class="flex-1 overflow-y-auto p-4 lg:p-6 custom-scroll space-y-8">
+    <div id="mainScrollContainer" class="flex-1 min-w-0 lg:overflow-y-auto p-3 sm:p-4 lg:p-6 custom-scroll space-y-6 sm:space-y-8">
 
         <!-- ========================================================================================= -->
         <!-- APLIKASI A: JURAGANKOS — SISTEM MANAJEMEN KOS-KOSAN & KONTRAKAN (20 KAMAR LANTAI 1 & 2) -->
         <!-- ========================================================================================= -->
-        <main id="app-kos" class="max-w-7xl mx-auto space-y-5 relative">
+        <main id="app-kos" class="max-w-7xl mx-auto space-y-4 sm:space-y-5 relative">
             <div id="appKos" class="absolute -top-20"></div>
 
             <!-- Financial Summary & Occupancy KPIs -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400 uppercase">Okupansi Kamar</span>
-                        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-bed"></i></span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase leading-tight">Okupansi Kamar</span>
+                        <span class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs sm:text-base shrink-0"><i class="fa-solid fa-bed"></i></span>
                     </div>
-                    <p id="kosKpiOccupancy" class="text-2xl font-extrabold text-slate-900 font-mono mt-2">16 / 20 Kamar</p>
-                    <p class="text-[11px] text-emerald-600 font-semibold mt-1">Tingkat Hunian: 80% (4 Kamar Kosong)</p>
+                    <p id="kosKpiOccupancy" class="text-[15px] sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate">16 / 20 Kamar</p>
+                    <p class="text-[10px] sm:text-[11px] text-emerald-600 font-semibold mt-1 leading-snug">Hunian 80% (4 Kosong)</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400 uppercase">Omset Sewa Bulan Ini</span>
-                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-sack-dollar"></i></span>
+                <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase leading-tight">Omset Sewa</span>
+                        <span class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs sm:text-base shrink-0"><i class="fa-solid fa-sack-dollar"></i></span>
                     </div>
-                    <p id="kosKpiOmset" class="text-2xl font-extrabold text-emerald-600 font-mono mt-2">Rp 22.350.000</p>
-                    <p class="text-[11px] text-slate-500 mt-1">Dari 13 kamar lunas (6 VIP + 7 Reguler)</p>
+                    <p id="kosKpiOmset" class="text-[15px] sm:text-2xl font-extrabold text-emerald-600 font-mono mt-1.5 sm:mt-2 leading-tight truncate">Rp 22.350.000</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1 leading-snug">13 kamar lunas bulan ini</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400 uppercase">Tagihan Belum Dibayar</span>
-                        <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-bell"></i></span>
+                <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase leading-tight">Belum Dibayar</span>
+                        <span class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-xs sm:text-base shrink-0"><i class="fa-solid fa-bell"></i></span>
                     </div>
-                    <p id="kosKpiUnpaid" class="text-2xl font-extrabold text-rose-600 font-mono mt-2">Rp 5.250.000</p>
-                    <p id="kosKpiUnpaidCount" class="text-[11px] text-rose-600 font-semibold mt-1">3 Kamar Jatuh Tempo (2 VIP + 1 Reguler)</p>
+                    <p id="kosKpiUnpaid" class="text-[15px] sm:text-2xl font-extrabold text-rose-600 font-mono mt-1.5 sm:mt-2 leading-tight truncate">Rp 5.250.000</p>
+                    <p id="kosKpiUnpaidCount" class="text-[10px] sm:text-[11px] text-rose-600 font-semibold mt-1 leading-snug">3 Kamar Jatuh Tempo</p>
                 </div>
 
-                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-slate-400 uppercase">Komplain & Perbaikan</span>
-                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                <div class="bg-white p-3 sm:p-5 rounded-xl sm:rounded-2xl border border-slate-200 shadow-sm min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[10px] sm:text-xs font-bold text-slate-400 uppercase leading-tight">Komplain</span>
+                        <span class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xs sm:text-base shrink-0"><i class="fa-solid fa-screwdriver-wrench"></i></span>
                     </div>
-                    <p class="text-2xl font-extrabold text-slate-900 font-mono mt-2" id="kosKpiComplaint">3 Tiket</p>
-                    <p class="text-[11px] text-amber-600 font-semibold mt-1">AC kurang dingin, keran & lampu</p>
+                    <p class="text-[15px] sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="kosKpiComplaint">3 Tiket</p>
+                    <p class="text-[10px] sm:text-[11px] text-amber-600 font-semibold mt-1 leading-snug">AC, keran &amp; lampu</p>
                 </div>
             </div>
 
             <!-- Interactive Room Map + Maintenance Sidebar -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 <!-- Denah Visual Kamar Interaktif (8 Cols) -->
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 border-b border-slate-200 pb-3.5 sm:pb-4">
                         <div>
-                            <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-building-user text-indigo-600"></i>
                                 <span>Denah Visual Kamar Interaktif — Kos Eksklusif Griya Melati</span>
                             </h2>
                             <p class="text-xs text-slate-500 mt-0.5">Klik pada kartu kamar mana saja untuk melihat KTP penghuni, meteran token listrik, kirim tagihan WA, atau Check-in baru.</p>
                         </div>
                         <!-- Color Legend -->
-                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 whitespace-nowrap">
-                                <span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span> Biru = Terisi & Lunas
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-bold">
+                            <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 whitespace-nowrap">
+                                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-sky-600"></span> Biru = Lunas
                             </span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap">
-                                <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span> Merah = Nunggak / Jatuh Tempo
+                            <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap">
+                                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-600"></span> Merah = Nunggak
                             </span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap">
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span> Hijau = Kamar Kosong
+                            <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap">
+                                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-600"></span> Hijau = Kosong
                             </span>
                         </div>
                     </div>
@@ -292,34 +305,34 @@
 
                     <!-- LANTAI 1 (10 Kamar: 101 - 110) -->
                     <div>
-                        <div class="flex items-center justify-between mb-2.5">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                <i class="fa-solid fa-building text-indigo-600"></i> Lantai 1 — Kamar 101 s/d 110 (Tipe VIP AC + Kamar Mandi Dalam)
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+                            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-building text-indigo-600"></i> Lantai 1 — Kamar 101 s/d 110 (VIP AC)
                             </span>
                             <span class="text-[11px] font-mono font-bold text-slate-500">Rp 1.800.000 / bln</span>
                         </div>
-                        <div id="floor1Grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <div id="floor1Grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5">
                             <!-- Populated via JS -->
                         </div>
                     </div>
 
                     <!-- LANTAI 2 (10 Kamar: 201 - 210) -->
                     <div class="pt-2">
-                        <div class="flex items-center justify-between mb-2.5">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                <i class="fa-solid fa-building text-indigo-600"></i> Lantai 2 — Kamar 201 s/d 210 (Tipe Reguler AC + Balkon)
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+                            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-building text-indigo-600"></i> Lantai 2 — Kamar 201 s/d 210 (Reguler)
                             </span>
                             <span class="text-[11px] font-mono font-bold text-slate-500">Rp 1.650.000 / bln</span>
                         </div>
-                        <div id="floor2Grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                        <div id="floor2Grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5">
                             <!-- Populated via JS -->
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Keluhan/Komplain Perbaikan Kamar & Bulk WA (4 Cols) -->
-                <div class="lg:col-span-4 space-y-5">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+                <div class="lg:col-span-4 space-y-4 sm:space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5">
                         <div class="flex items-center justify-between mb-3">
                             <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-screwdriver-wrench text-amber-500"></i> Tiket Keluhan Penghuni
@@ -331,7 +344,7 @@
                         </div>
                     </div>
 
-                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-sm space-y-3">
+                    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
                         <div class="flex items-center gap-2">
                             <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i>
                             <h4 class="text-sm font-extrabold">Broadcast Tagihan Kos Otomatis</h4>
@@ -356,20 +369,20 @@
             <div id="appBengkel" class="absolute -top-20"></div>
 
             <!-- Top Bengkel Banner & Quick Stats -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
                 
                 <!-- Left: Pencarian Riwayat Servis per Plat Nomor (7 Cols) -->
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5 flex flex-col justify-between space-y-4">
                     <div>
-                        <div class="flex items-center justify-between">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Buku Servis Digital Terpusat</span>
-                                <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
                                     <i class="fa-solid fa-screwdriver-wrench text-indigo-600"></i>
                                     <span>Pencarian Riwayat Servis per Plat Nomor</span>
                                 </h2>
                             </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono font-bold text-xs whitespace-nowrap">Database: 1.420 Kendaraan</span>
+                            <span class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-mono font-bold text-[11px] sm:text-xs whitespace-nowrap">Database: 1.420 Kendaraan</span>
                         </div>
 
                         <!-- Search Bar & Quick Sample Plates -->
@@ -409,24 +422,24 @@
                                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Tim Mekanik Bersertifikat Hari Ini</span>
                                 <span class="text-[10px] font-mono font-bold text-emerald-600">3 Pit Aktif</span>
                             </div>
-                            <div class="grid grid-cols-3 gap-2">
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                            <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2">
                                     <img src="assets/images/mech-1.jpg" alt="Bang Hendri" class="w-8 h-8 rounded-full object-cover shrink-0">
-                                    <div class="min-w-0">
+                                    <div class="min-w-0 w-full">
                                         <p class="text-[11px] font-extrabold text-slate-900 truncate">Bang Hendri</p>
                                         <p class="text-[9px] text-slate-500 truncate">Injeksi & CVT</p>
                                     </div>
                                 </div>
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2">
                                     <img src="assets/images/mech-2.jpg" alt="Mas Wahyu" class="w-8 h-8 rounded-full object-cover shrink-0">
-                                    <div class="min-w-0">
+                                    <div class="min-w-0 w-full">
                                         <p class="text-[11px] font-extrabold text-slate-900 truncate">Mas Wahyu</p>
                                         <p class="text-[9px] text-slate-500 truncate">Kaki & Mesin</p>
                                     </div>
                                 </div>
-                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2">
+                                <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2">
                                     <img src="assets/images/mech-3.jpg" alt="Kang Deden" class="w-8 h-8 rounded-full object-cover shrink-0">
-                                    <div class="min-w-0">
+                                    <div class="min-w-0 w-full">
                                         <p class="text-[11px] font-extrabold text-slate-900 truncate">Kang Deden</p>
                                         <p class="text-[9px] text-slate-500 truncate">Kelistrikan ECU</p>
                                     </div>
@@ -439,7 +452,7 @@
                 <!-- Right: Input Work Order (PKB) Baru & Komisi Mekanik (5 Cols) -->
                 <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
                     <div>
-                        <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+                        <div class="p-3.5 sm:p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Perintah Kerja Bengkel (PKB)</span>
                                 <h3 class="text-sm font-extrabold flex items-center gap-2">
@@ -447,10 +460,10 @@
                                     <span>Input Work Order Baru & Komisi Mekanik</span>
                                 </h3>
                             </div>
-                            <span class="font-mono text-xs bg-slate-800 px-2.5 py-1 rounded border border-slate-700 font-bold text-emerald-400 whitespace-nowrap">Komisi 40% Jasa</span>
+                            <span class="self-start sm:self-auto font-mono text-[11px] sm:text-xs bg-slate-800 px-2.5 py-1 rounded border border-slate-700 font-bold text-emerald-400 whitespace-nowrap">Komisi 40% Jasa</span>
                         </div>
 
-                        <form onsubmit="handleCreateWorkOrder(event)" class="p-5 space-y-3.5 text-xs">
+                        <form onsubmit="handleCreateWorkOrder(event)" class="p-3.5 sm:p-5 space-y-3.5 text-xs">
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="font-bold text-slate-700 block mb-1">Plat Nomor Kendaraan</label>
@@ -532,7 +545,7 @@
         <!-- PROMOTIONAL MEDIA 1: VIDEO DOKUMENTASI WORKSHOP & PROPERTI REAL-TIME                     -->
         <!-- ========================================================================================= -->
         <section class="max-w-7xl mx-auto pt-4 border-t border-slate-200/80">
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 lg:p-8 shadow-xl text-white">
+            <div class="bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-800 p-4 sm:p-6 lg:p-8 shadow-xl text-white">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 pb-4 border-b border-slate-800">
                     <div>
                         <span class="font-mono text-[11px] font-bold text-amber-400 uppercase tracking-wider">[VIDEO DOKUMENTASI] STANDAR OPERASIONAL UMKM DIGITAL</span>
@@ -557,11 +570,11 @@
                 </div>
 
                 <div class="border border-slate-800 bg-black rounded-2xl overflow-hidden shadow-2xl">
-                    <div class="relative bg-black h-64 sm:h-[340px] overflow-hidden">
+                    <div class="relative bg-black h-56 sm:h-[340px] overflow-hidden">
                         <video id="kosVideoPlayer" class="w-full h-full object-cover" autoplay loop muted playsinline poster="assets/images/veh-service.jpg" src="assets/videos/video-servis-bengkel.mp4"></video>
-                        <div class="absolute bottom-3 left-3 bg-slate-950/90 backdrop-blur-md px-3.5 py-1.5 border border-slate-700 rounded-lg font-mono text-xs text-amber-400 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                            <span id="kosVideoCaption">BENGKELPINTAR // SERVIS MESIN, RIWAYAT PLAT NOMOR &amp; KOMISI MEKANIK 40%</span>
+                        <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-auto bg-slate-950/90 backdrop-blur-md px-3 py-1.5 border border-slate-700 rounded-lg font-mono text-[10px] sm:text-xs text-amber-400 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+                            <span id="kosVideoCaption" class="truncate sm:whitespace-normal">BENGKELPINTAR // SERVIS MESIN, RIWAYAT PLAT NOMOR &amp; KOMISI MEKANIK 40%</span>
                         </div>
                     </div>
                     <!-- 3 Quality Specs -->
@@ -901,9 +914,9 @@
 
         <!-- FOOTER -->
                 <!-- FOOTER KELOLAPRO UMKM (DUAL ENTERPRISE APP) -->
-        <footer id="kontak-footer" class="max-w-7xl mx-auto bg-slate-900 text-slate-300 rounded-3xl border border-slate-800 overflow-hidden shadow-lg mt-10">
+        <footer id="kontak-footer" class="max-w-7xl mx-auto bg-slate-900 text-slate-300 rounded-2xl sm:rounded-3xl border border-slate-800 overflow-hidden shadow-lg mt-6 sm:mt-10">
             <!-- 1. Top Dual-App Modern CTA Banner -->
-            <div class="border-b border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 p-6 lg:p-8">
+            <div class="border-b border-slate-800 bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 p-4 sm:p-6 lg:p-8">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono font-semibold mb-3">
                     <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
                     <span>Solusi 2-in-1 Manajemen Kos-Kosan &amp; Bengkel Servis</span>
@@ -931,7 +944,7 @@
             </div>
 
             <!-- 2. Four Columns Grid -->
-            <div class="p-6 lg:p-8">
+            <div class="p-4 sm:p-6 lg:p-8">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     <!-- Kolom 1: Brand & Identitas -->
                     <div class="space-y-3.5">
@@ -1097,7 +1110,7 @@
     </div>
 
     <!-- Toast Notification -->
-    <div id="kelolaToast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-indigo-500/40 flex items-center gap-3 text-xs font-bold opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <div id="kelolaToast" class="fixed bottom-4 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-indigo-500/40 flex items-center gap-3 text-xs font-bold opacity-0 pointer-events-none transition-all duration-300 z-50">
         <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
         <span id="kelolaToastMsg">Berhasil!</span>
     </div>
@@ -1156,17 +1169,23 @@
             const bengkelMain = document.getElementById('app-bengkel');
             const btnKos = document.getElementById('appSwitch-kos');
             const btnBengkel = document.getElementById('appSwitch-bengkel');
+            const mobKos = document.getElementById('mobileAppSwitch-kos');
+            const mobBengkel = document.getElementById('mobileAppSwitch-bengkel');
 
             if (app === 'kos') {
                 kosMain.classList.remove('hidden');
                 bengkelMain.classList.add('hidden');
-                btnKos.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 bg-indigo-500 text-white shadow';
-                btnBengkel.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 text-slate-300 hover:text-white';
+                if (btnKos) btnKos.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 bg-indigo-500 text-white shadow whitespace-nowrap shrink-0';
+                if (btnBengkel) btnBengkel.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 text-slate-300 hover:text-white whitespace-nowrap shrink-0';
+                if (mobKos) mobKos.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-indigo-500 text-white shadow whitespace-nowrap';
+                if (mobBengkel) mobBengkel.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white border border-slate-700 whitespace-nowrap';
             } else {
                 kosMain.classList.add('hidden');
                 bengkelMain.classList.remove('hidden');
-                btnBengkel.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow';
-                btnKos.className = 'px-4 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 text-slate-300 hover:text-white';
+                if (btnBengkel) btnBengkel.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow whitespace-nowrap shrink-0';
+                if (btnKos) btnKos.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-2 text-slate-300 hover:text-white whitespace-nowrap shrink-0';
+                if (mobBengkel) mobBengkel.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 shadow whitespace-nowrap';
+                if (mobKos) mobKos.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold transition flex items-center justify-center gap-1.5 bg-slate-800 text-slate-300 hover:text-white border border-slate-700 whitespace-nowrap';
                 renderPlateHistory();
                 calculateWoTotals();
             }
@@ -1223,14 +1242,14 @@
                 }
 
                 return `
-                <div onclick="openKosRoomModal('${r.number}')" class="p-3 rounded-xl border-2 ${cardStyle} cursor-pointer transition shadow-sm hover:shadow active:scale-95 flex flex-col justify-between min-h-[96px]">
-                    <div class="flex items-center justify-between">
-                        <span class="font-mono font-extrabold text-sm">KMR ${r.number}</span>
+                <div onclick="openKosRoomModal('${r.number}')" class="p-2.5 sm:p-3 rounded-xl border-2 ${cardStyle} cursor-pointer transition shadow-sm hover:shadow active:scale-95 flex flex-col justify-between min-h-[84px] sm:min-h-[96px] min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono font-extrabold text-xs sm:text-sm truncate">KMR ${r.number}</span>
                         ${badgeText}
                     </div>
-                    <div class="mt-2">
-                        <p class="text-xs font-extrabold truncate">${r.status === 'empty' ? '+ Klik Check-In' : r.tenant}</p>
-                        <p class="text-[10px] opacity-75 font-mono">${formatRp(r.rate)}</p>
+                    <div class="mt-1.5 sm:mt-2">
+                        <p class="text-[11px] sm:text-xs font-extrabold truncate">${r.status === 'empty' ? '+ Klik Check-In' : r.tenant}</p>
+                        <p class="text-[10px] opacity-75 font-mono truncate">${formatRp(r.rate)}</p>
                     </div>
                 </div>`;
             };
@@ -1323,18 +1342,18 @@
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-[10px] text-slate-400 block">Tgl Masuk</span>
-                            <span class="font-bold text-slate-800">${r.checkIn}</span>
+                    <div class="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[9px] sm:text-[10px] text-slate-400 block">Tgl Masuk</span>
+                            <span class="font-bold text-[11px] sm:text-xs text-slate-800">${r.checkIn}</span>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-[10px] text-slate-400 block">Tarif / Bln</span>
-                            <span class="font-mono font-bold text-slate-800">${formatRp(r.rate)}</span>
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[9px] sm:text-[10px] text-slate-400 block">Tarif / Bln</span>
+                            <span class="font-mono font-bold text-[11px] sm:text-xs text-slate-800">${formatRp(r.rate)}</span>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <span class="text-[10px] text-slate-400 block">Meteran Listrik</span>
-                            <span class="font-mono font-bold text-indigo-700">${r.kwh}</span>
+                        <div class="p-2 sm:p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-[9px] sm:text-[10px] text-slate-400 block">Listrik</span>
+                            <span class="font-mono font-bold text-[11px] sm:text-xs text-indigo-700">${r.kwh}</span>
                         </div>
                     </div>
 
@@ -1459,8 +1478,8 @@
             const v = vehicleDatabase[rawPlate] || vehicleDatabase['B 4512 KZX'];
 
             const historyHtml = v.history.map(h => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-                    <div class="flex items-center justify-between">
+                <div class="p-3 sm:p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
                         <span class="font-mono font-extrabold text-indigo-700">${h.date} • Odometer: ${h.km}</span>
                         <span class="font-mono font-extrabold text-slate-900">${formatRp(h.total)}</span>
                     </div>
@@ -1473,17 +1492,17 @@
             `).join('');
 
             container.innerHTML = `
-                <div class="p-4 rounded-2xl bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-mono font-extrabold text-xs">${v.plate}</span>
                             <h4 class="text-sm font-extrabold">${v.model}</h4>
                         </div>
-                        <p class="text-xs text-slate-300 mt-1">Pemilik: <strong>${v.owner}</strong> (${v.wa}) • Jadwal Ganti Oli Berikutnya: <strong class="text-amber-400">${v.nextServiceKm}</strong></p>
+                        <p class="text-xs text-slate-300 mt-1">Pemilik: <strong>${v.owner}</strong> (${v.wa}) • Jadwal Ganti Oli: <strong class="text-amber-400">${v.nextServiceKm}</strong></p>
                     </div>
-                    <button onclick="sendServiceReminderWa('${v.plate}')" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition shrink-0">
+                    <button onclick="sendServiceReminderWa('${v.plate}')" class="w-full sm:w-auto min-h-[38px] justify-center px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 transition shrink-0">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>📲 Kirim Pengingat Servis Berkala via WA</span>
+                        <span>📲 Kirim Pengingat Servis WA</span>
                     </button>
                 </div>
                 <div class="space-y-2 max-h-[260px] overflow-y-auto custom-scroll pr-1">
@@ -1670,12 +1689,12 @@
             if (open) {
                 backdrop.classList.remove('opacity-0', 'pointer-events-none');
                 backdrop.classList.add('opacity-100', 'pointer-events-auto');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
                 document.body.classList.add('overflow-hidden');
             } else {
                 backdrop.classList.add('opacity-0', 'pointer-events-none');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
                 document.body.classList.remove('overflow-hidden');
             }
         }

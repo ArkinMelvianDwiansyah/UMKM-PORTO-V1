@@ -89,8 +89,8 @@ html {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
 }
 
@@ -99,8 +99,8 @@ body {
   color: var(--text-main);
   font-family: var(--font-sans);
   line-height: 1.6;
-  overflow-x: hidden;
-  max-width: 100vw;
+  overflow-x: clip;
+  max-width: 100%;
   width: 100%;
   position: relative;
 }
@@ -2757,67 +2757,122 @@ button {
 }
 
 @media (max-width: 768px) {
-  /* Demo Banner Mobile: Single Row & Clean */
-  .demo-banner { padding: 7px 0; }
-  .demo-banner-content { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
-  .demo-banner-text { display: flex; align-items: center; gap: 6px; min-width: 0; flex-shrink: 1; }
-  .demo-banner-text span:not(.demo-tag) { display: none; }
-  .demo-tag { font-size: 0.65rem; padding: 3px 8px; white-space: nowrap; font-weight: 800; letter-spacing: 0.3px; border-radius: var(--radius-full); }
+  /* Demo Banner Mobile: Single Row, Compact & High Contrast */
+  .demo-banner {
+    padding: 6px 0;
+    font-size: 0.6875rem;
+  }
+  .demo-banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .demo-banner-text {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+  .demo-banner-text span:not(.demo-tag) {
+    display: none;
+  }
+  .demo-tag {
+    font-size: 0.625rem;
+    padding: 3px 8px;
+    white-space: nowrap;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-full);
+    background-color: #262624;
+    color: #F5F5F0;
+    border: 1px solid #4A4A46;
+  }
   .demo-back-link {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     white-space: nowrap;
     padding: 4px 10px;
     border-radius: var(--radius-full);
-    background: rgba(200, 75, 49, 0.15);
-    color: var(--accent);
-    border: 1px solid rgba(200, 75, 49, 0.35);
+    background: rgba(245, 245, 240, 0.14);
+    color: #F5F5F0;
+    border: 1px solid rgba(245, 245, 240, 0.38);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
+  }
+  .demo-back-link:hover {
+    background: rgba(245, 245, 240, 0.24);
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+  }
+
+  .nav-wrapper {
+    height: 58px;
+  }
+  .nav-brand img {
+    height: 28px;
+    max-width: 165px;
   }
 
   .keunggulan-grid,
   .origin-grid,
   .langganan-grid,
   .layanan-grid,
-  .galeri-grid,
   .proses-grid {
     grid-template-columns: 1fr;
   }
 
+  .galeri-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
   .review-carousel-item {
     flex: 0 0 88%;
-    min-width: 270px;
+    min-width: 0;
+    max-width: 88%;
   }
 
   .brew-video-frame {
-    height: 290px;
+    height: 240px;
   }
 
   .brew-video-topbar {
     top: 10px;
     left: 10px;
     right: 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .brew-video-gear-tag {
+    display: none;
   }
 
   .brew-video-bottombar {
     bottom: 10px;
     left: 10px;
     right: 10px;
-    padding: 10px 14px;
+    padding: 8px 12px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 4px;
   }
 
   .brew-status-badge-bold {
-    padding: 6px 10px;
-    font-size: 0.6875rem;
+    padding: 5px 10px;
+    font-size: 0.65rem;
   }
 
   .brew-parameters-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .param-item {
+    border-bottom: 1px solid var(--border-light);
   }
 
   .param-item:nth-child(2n) {
@@ -2828,12 +2883,615 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .hero-visual-frame img {
-    height: 340px;
+  .hero-visual-frame img,
+  .tentang-visual img {
+    height: 260px;
+    max-height: 270px;
   }
 
+  .langganan-card.featured {
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 0.875rem;
+  }
+
+  /* Compact Section Paddings */
+  .hero-section {
+    padding: 28px 0 36px;
+  }
+  .keunggulan-section,
+  .tentang-section,
+  .layanan-section,
+  .origin-section,
+  .menu-seduh-section,
+  .langganan-section,
+  .workshop-section,
+  .galeri-section,
+  .proses-section,
+  .testimoni-section,
+  .faq-section,
+  .cta-band-section,
+  .kontak-section {
+    padding: 40px 0;
+  }
+
+  /* Typography Scale on Mobile */
+  .hero-title {
+    font-size: clamp(1.6rem, 6.8vw, 2rem);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero-subhead-pill {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+  }
+  .hero-lead {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+  .hero-grid {
+    gap: 22px;
+  }
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .btn-primary,
+  .btn-secondary,
+  .btn-white {
+    padding: 11px 16px;
+    font-size: 0.8125rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Clean 3-col Hero Stats without awkward wrapping */
+  .hero-meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-top: 14px;
+  }
+  .meta-label {
+    font-size: 0.625rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .meta-val {
+    font-size: 0.8125rem;
+    line-height: 1.25;
+  }
+
+  .hero-visual-frame img {
+    height: 230px;
+    max-height: 250px;
+  }
+  .hero-badge-overlay {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 8px 12px;
+  }
+  .hero-badge-overlay .badge-title {
+    font-size: 0.65rem;
+  }
+  .hero-badge-overlay .badge-sub {
+    font-size: 0.8125rem;
+  }
+
+  /* Section Headers */
+  .section-header {
+    margin-bottom: 22px;
+  }
+  .section-label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(1.3rem, 5.2vw, 1.55rem);
+    margin-bottom: 8px;
+  }
+  .section-desc {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  /* Keunggulan */
+  .keunggulan-grid {
+    gap: 10px;
+  }
+  .keunggulan-card {
+    padding: 14px 14px;
+  }
+  .keunggulan-num {
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+  }
+  .keunggulan-title {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .keunggulan-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  /* Tentang */
+  .tentang-grid {
+    gap: 20px;
+  }
   .tentang-visual img {
-    height: 340px;
+    height: 220px;
+    max-height: 240px;
+  }
+  .tentang-stamp {
+    width: 64px;
+    height: 64px;
+    top: 12px;
+    right: 12px;
+  }
+  .tentang-stamp span {
+    font-size: 0.55rem;
+  }
+  .tentang-content .lead-quote {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    padding-left: 14px;
+  }
+  .tentang-content p {
+    font-size: 0.875rem;
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+  .tentang-specs-grid {
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .spec-box {
+    padding: 10px 12px;
+  }
+  .spec-title {
+    font-size: 0.65rem;
+  }
+  .spec-val {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  /* Layanan Cards */
+  .layanan-grid {
+    gap: 14px;
+  }
+  .layanan-card {
+    padding: 18px 16px;
+  }
+  .layanan-card-header {
+    margin-bottom: 10px;
+  }
+  .layanan-card-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9375rem;
+    margin-bottom: 10px;
+  }
+  .layanan-card-title {
+    font-size: 1.0625rem;
+    margin-bottom: 6px;
+  }
+  .layanan-card-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .layanan-card-perks {
+    margin: 12px 0;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .layanan-card-perks li {
+    font-size: 0.78125rem;
+  }
+  .layanan-card-footer {
+    padding-top: 8px;
+  }
+
+  /* Single Origin Cards */
+  .origin-grid {
+    gap: 14px;
+  }
+  .origin-img-wrap {
+    height: 175px;
+  }
+  .origin-body {
+    padding: 14px 16px;
+  }
+  .origin-meta-top {
+    font-size: 0.6875rem;
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .origin-name {
+    font-size: 1.0625rem;
+    margin-bottom: 4px;
+  }
+  .origin-notes {
+    font-size: 0.8125rem;
+    min-height: auto;
+    margin-bottom: 10px;
+  }
+  .origin-specs-list {
+    padding: 8px 0;
+    margin-bottom: 10px;
+  }
+  .origin-price {
+    font-size: 1rem;
+  }
+  .origin-btn-order {
+    padding: 7px 12px;
+    font-size: 0.72rem;
+  }
+
+  /* Slow Bar Brew Tabs */
+  .tabs-nav {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+  .brew-video-frame {
+    height: 205px;
+  }
+  .brew-banner-action-title {
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+  .brew-banner-action-spec {
+    font-size: 0.65rem;
+  }
+  .brew-card-content {
+    padding: 16px;
+    gap: 14px;
+  }
+  .brew-content-header {
+    padding-bottom: 12px;
+    gap: 10px;
+  }
+  .brew-method-subtitle {
+    font-size: 0.6875rem;
+    margin-bottom: 4px;
+  }
+  .brew-method-title {
+    font-size: 1.1875rem;
+  }
+  .brew-price-badge {
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .brew-price-amount {
+    font-size: 1.15rem;
+  }
+  .barista-action-box {
+    padding: 14px;
+  }
+  .action-box-header {
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+  .action-box-header h4 {
+    font-size: 0.875rem;
+  }
+  .action-steps-grid {
+    gap: 10px;
+  }
+  .action-step-item {
+    padding: 12px;
+    gap: 6px;
+  }
+  .action-step-item strong {
+    font-size: 0.875rem;
+  }
+  .action-step-item p {
+    font-size: 0.78125rem;
+    line-height: 1.45;
+  }
+  .param-item {
+    padding: 10px 12px;
+    gap: 3px;
+  }
+  .param-val {
+    font-size: 0.8125rem;
+  }
+  .brew-card-footer {
+    padding-top: 12px;
+    gap: 12px;
+  }
+  .brew-tip {
+    font-size: 0.8125rem;
+  }
+  .brew-cta-btn {
+    padding: 10px 16px;
+    font-size: 0.8125rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Langganan Cards */
+  .langganan-grid {
+    gap: 18px;
+  }
+  .langganan-card {
+    padding: 18px 16px;
+  }
+  .langganan-header {
+    margin-bottom: 10px;
+  }
+  .langganan-tier {
+    font-size: 1.15rem;
+    margin: 4px 0 6px;
+  }
+  .langganan-desc {
+    font-size: 0.8125rem;
+  }
+  .langganan-price-box {
+    margin: 12px 0;
+    padding: 10px 0;
+  }
+  .langganan-price {
+    font-size: 1.45rem;
+  }
+  .langganan-perks {
+    margin-bottom: 16px;
+    gap: 7px;
+  }
+  .btn-tier {
+    padding: 10px 16px;
+    font-size: 0.78125rem;
+  }
+
+  /* Workshop Cards */
+  .workshop-grid {
+    gap: 14px;
+  }
+  .workshop-card {
+    padding: 18px 16px;
+  }
+  .workshop-badge {
+    margin-bottom: 6px;
+  }
+  .workshop-title {
+    font-size: 1.125rem;
+    margin-bottom: 6px;
+  }
+  .workshop-desc {
+    font-size: 0.8125rem;
+    margin-bottom: 12px;
+  }
+  .workshop-details {
+    gap: 8px;
+    padding: 10px 0;
+    margin-bottom: 12px;
+  }
+  .workshop-detail-item strong {
+    font-size: 0.78125rem;
+  }
+  .workshop-footer {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .workshop-footer .btn-primary {
+    width: auto;
+    padding: 9px 16px;
+  }
+
+  /* Galeri Compact 2-col */
+  .galeri-filter-bar {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .galeri-filter-btn {
+    padding: 6px 12px;
+    font-size: 0.72rem;
+  }
+  .galeri-item {
+    height: 150px;
+  }
+  .galeri-overlay {
+    padding: 10px;
+  }
+  .galeri-item-title {
+    font-size: 0.85rem;
+  }
+
+  /* Proses */
+  .proses-grid {
+    gap: 10px;
+  }
+  .proses-step-card {
+    padding: 14px 16px;
+  }
+  .proses-num {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+  }
+  .proses-title {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+  .proses-desc {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  /* Testimoni Carousel */
+  .testimoni-rating-summary {
+    gap: 8px;
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+  .rating-summary-pill {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+  .reviews-carousel-track {
+    gap: 14px;
+    padding: 4px 2px 12px;
+  }
+  .review-photo-frame {
+    height: 165px;
+  }
+  .review-card-body {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .testimoni-quote {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+  .testimoni-author {
+    padding-top: 10px;
+    gap: 10px;
+  }
+  .testimoni-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .carousel-controls {
+    margin-top: 14px;
+  }
+  .carousel-nav-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* FAQ */
+  .faq-list {
+    gap: 10px;
+  }
+  .faq-question-btn {
+    padding: 14px 16px;
+    font-size: 0.9375rem;
+  }
+  .faq-answer {
+    padding: 0 16px;
+  }
+  .faq-item.active .faq-answer {
+    padding: 0 16px 14px;
+  }
+  .faq-answer p {
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  /* CTA Band */
+  .cta-band-grid {
+    gap: 18px;
+  }
+  .cta-band-title {
+    font-size: clamp(1.3rem, 5.2vw, 1.55rem);
+    margin-bottom: 8px;
+  }
+  .cta-band-desc {
+    font-size: 0.875rem;
+  }
+  .cta-band-actions {
+    width: 100%;
+    gap: 10px;
+  }
+
+  /* Kontak */
+  .kontak-grid {
+    gap: 18px;
+  }
+  .kontak-studio-card,
+  .kontak-form-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .studio-card-header h3,
+  .kontak-form-card h3 {
+    font-size: 1.15rem;
+  }
+  .studio-card-header p,
+  .form-sub {
+    font-size: 0.8125rem;
+    margin-bottom: 12px;
+  }
+  .studio-chips-grid {
+    gap: 8px;
+  }
+  .studio-chip-item {
+    padding: 10px 12px;
+  }
+  .map-integrated-box {
+    height: 210px;
+  }
+  .btn-map-action {
+    min-width: 0;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.78125rem;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-input,
+  .form-select,
+  .form-textarea {
+    padding: 10px 12px;
+    font-size: 0.875rem;
+  }
+  .form-textarea {
+    min-height: 76px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 36px 0 24px;
+  }
+  .footer-top-grid {
+    gap: 22px;
+    padding-bottom: 24px;
+  }
+  .footer-brand-col p {
+    font-size: 0.8125rem;
+    margin: 10px 0 14px;
+  }
+  .footer-col-title {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+  }
+  .footer-nav-list {
+    gap: 8px;
+  }
+  .footer-nav-link {
+    font-size: 0.8125rem;
+  }
+  .footer-bottom-bar {
+    padding-top: 16px;
+    font-size: 0.75rem;
+    gap: 10px;
+  }
+
+  /* Compact Floating WA Button */
+  .floating-wa-btn {
+    width: 46px;
+    height: 46px;
+    bottom: 14px;
+    right: 14px;
+  }
+  .floating-wa-btn svg {
+    width: 24px;
+    height: 24px;
   }
 }
 

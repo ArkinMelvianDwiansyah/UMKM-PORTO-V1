@@ -107,7 +107,8 @@
         .before-clinical-filter {
             filter: sepia(0.28) saturate(0.88) brightness(0.94) contrast(0.96);
         }
-    </style>
+        html, body { overflow-x: clip; max-width: 100%; }
+  </style>
 </head>
 <body class="font-sans antialiased selection:bg-teal selection:text-ivory">
 
@@ -243,69 +244,69 @@
 
     <!-- HERO SECTION: SWISS CLINICAL MINIMALIST -->
     <section class="relative border-b border-ivory-border overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
                 
                 <!-- Left Column (7 Cols) -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-ivory-warm border border-ivory-border text-teal text-xs font-mono uppercase tracking-widest">
-                        <span class="w-2 h-2 rounded-full bg-champagne-dark"></span>
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 bg-ivory-warm border border-ivory-border text-teal text-[10.5px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-champagne-dark shrink-0"></span>
                         <span>STANDAR STERIL KEMENKES RI &bull; COMFORT DENTAL PROTOCOL (SIMULASI)*</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[58px] text-teal leading-[1.06] font-semibold">
+                    <h1 class="font-serif text-[28px] sm:text-5xl lg:text-[58px] text-teal leading-[1.12] sm:leading-[1.06] font-semibold">
                         Arsitektur Senyum Proporsional &amp; <span class="italic font-normal text-champagne-dark">Kesehatan Kulit Presisi.</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-slateText-muted leading-relaxed max-w-2xl">
+                    <p class="text-sm sm:text-lg text-slateText-muted leading-relaxed max-w-2xl">
                         Menggabungkan keahlian <strong class="text-slateText font-semibold">Dokter Gigi Spesialis (Sp.KG, Sp.Ort, Sp.Pros)</strong> dan <strong class="text-slateText font-semibold">Dokter Spesialis Dermatologi (Sp.DVE)</strong> dengan teknologi pemindaian intraoral 3D tanpa cetak konvensional yang menimbulkan rasa mual.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#simulasi-biaya" class="inline-flex items-center gap-3 bg-teal hover:bg-teal-light text-ivory text-xs sm:text-sm font-semibold uppercase tracking-wider px-7 py-4 transition-all">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+                        <a href="#simulasi-biaya" class="inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-teal hover:bg-teal-light text-ivory text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 sm:px-7 py-3.5 sm:py-4 transition-all">
                             <span>Hitung Estimasi &amp; Cicilan 0%</span>
                             <i class="fa-solid fa-arrow-right text-champagne text-xs"></i>
                         </a>
-                        <a href="#transformasi-senyum" class="inline-flex items-center gap-3 bg-ivory hover:bg-ivory-warm text-teal border border-teal/30 text-xs sm:text-sm font-semibold uppercase tracking-wider px-6 py-4 transition-all">
+                        <a href="#transformasi-senyum" class="inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-ivory hover:bg-ivory-warm text-teal border border-teal/30 text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 sm:px-6 py-3.5 sm:py-4 transition-all">
                             <i class="fa-solid fa-sliders text-champagne-dark"></i>
                             <span>Lihat Before – After Klinis</span>
                         </a>
                     </div>
 
                     <!-- Clinical Trust Pillars -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ivory-border">
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-semibold text-teal">100% Autoclave</p>
-                            <p class="text-xs text-slateText-muted mt-0.5">Sterilisasi Medis Kelas B Eropa</p>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 sm:pt-6 border-t border-ivory-border">
+                        <div class="min-w-0">
+                            <p class="font-serif text-base sm:text-3xl font-semibold text-teal leading-tight">100% Autoclave</p>
+                            <p class="text-[10.5px] sm:text-xs text-slateText-muted mt-0.5 leading-snug">Sterilisasi Medis Kelas B</p>
                         </div>
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-semibold text-champagne-dark">Cicilan 0%</p>
-                            <p class="text-xs text-slateText-muted mt-0.5">Hingga 12 Bulan Tanpa Bunga</p>
+                        <div class="min-w-0">
+                            <p class="font-serif text-base sm:text-3xl font-semibold text-champagne-dark leading-tight">Cicilan 0%</p>
+                            <p class="text-[10.5px] sm:text-xs text-slateText-muted mt-0.5 leading-snug">Hingga 12 Bln Tanpa Bunga</p>
                         </div>
-                        <div>
-                            <p class="font-serif text-2xl sm:text-3xl font-semibold text-teal">Garansi Resmi</p>
-                            <p class="text-xs text-slateText-muted mt-0.5">Sertifikat Veneer &amp; Implan</p>
+                        <div class="min-w-0">
+                            <p class="font-serif text-base sm:text-3xl font-semibold text-teal leading-tight">Garansi Resmi</p>
+                            <p class="text-[10.5px] sm:text-xs text-slateText-muted mt-0.5 leading-snug">Sertifikat Veneer &amp; Implan</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column: Architectural Clinic Frame (5 Cols) -->
                 <div class="lg:col-span-5">
-                    <div class="bg-ivory-warm border border-ivory-border p-4 relative">
-                        <div class="relative aspect-[4/5] overflow-hidden border border-ivory-border">
+                    <div class="bg-ivory-warm border border-ivory-border p-2.5 sm:p-4 relative">
+                        <div class="relative aspect-[4/3] sm:aspect-[4/5] overflow-hidden border border-ivory-border">
                             <img src="assets/images/hero-clinic.jpg" alt="Ruang perawatan SenyumLuxe Dental & Derma Clinic" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-t from-teal-dark/80 via-transparent to-transparent"></div>
 
-                            <div class="absolute top-4 left-4 bg-ivory/95 backdrop-blur-sm border border-ivory-border px-3 py-1.5 text-[11px] font-mono text-teal font-medium">
+                            <div class="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-ivory/95 backdrop-blur-sm border border-ivory-border px-2.5 sm:px-3 py-1 sm:py-1.5 text-[9.5px] sm:text-[11px] font-mono text-teal font-medium">
                                 SWISS AIRFLOW PROPHYLAXIS MASTER
                             </div>
 
-                            <div class="absolute bottom-4 left-4 right-4 bg-ivory/95 backdrop-blur-md border border-ivory-border p-4">
-                                <div class="flex items-center justify-between text-[11px] font-mono text-champagne-dark font-semibold uppercase mb-1">
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-4 sm:left-4 sm:right-4 bg-ivory/95 backdrop-blur-md border border-ivory-border p-3 sm:p-4">
+                                <div class="flex items-center justify-between gap-2 text-[9.5px] sm:text-[11px] font-mono text-champagne-dark font-semibold uppercase mb-1">
                                     <span>DIGITAL SMILE DESIGN 3D</span>
-                                    <span>KONSULTASI AWAL TERJADWAL</span>
+                                    <span class="hidden sm:inline">KONSULTASI AWAL TERJADWAL</span>
                                 </div>
-                                <p class="font-serif text-xl text-teal font-semibold">Simulasi bentuk gigi &amp; warna veneer di layar sebelum tindakan dimulai.</p>
+                                <p class="font-serif text-sm sm:text-xl text-teal font-semibold leading-snug">Simulasi bentuk gigi &amp; warna veneer di layar sebelum tindakan dimulai.</p>
                             </div>
                         </div>
                     </div>
@@ -316,12 +317,12 @@
     </section>
 
     <!-- SECTION 1: CURATED CLINICAL TREATMENTS -->
-    <section id="layanan-klinis" class="py-16 lg:py-24 border-b border-ivory-border">
+    <section id="layanan-klinis" class="py-10 sm:py-16 lg:py-24 border-b border-ivory-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ivory-border">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold mb-2">01 / PROTOKOL PERAWATAN UNGGULAN</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold">Solusi Dental Spesialis &amp; Estetika Derma</h2>
+                    <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold">Solusi Dental Spesialis &amp; Estetika Derma</h2>
                 </div>
                 <p class="text-sm text-slateText-muted max-w-md">
                     Setiap prosedur dilakukan di ruang privat bertekanan negatif (HEPA Filter) dengan daftar harga transparan sebelum tindakan.
@@ -437,7 +438,7 @@
     </section>
 
     <!-- SECTION 2: INTERACTIVE BEFORE-AFTER SMILE & SKIN COMPARISON SLIDER -->
-    <section id="transformasi-senyum" class="py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
+    <section id="transformasi-senyum" class="py-10 sm:py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
@@ -445,7 +446,7 @@
                 <div class="lg:col-span-5 space-y-6">
                     <div>
                         <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold mb-2">02 / DOKUMENTASI KLINIS TERVERIFIKASI</p>
-                        <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold leading-tight">
+                        <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold leading-tight">
                             Komparasi Visual <span class="italic font-normal text-champagne-dark">Before &amp; After</span>
                         </h2>
                         <p class="text-sm text-slateText-muted mt-2 leading-relaxed">
@@ -539,7 +540,7 @@
     </section>
 
     <!-- SECTION 3: KALKULATOR SIMULASI CICILAN PERAWATAN & ESTIMASI BIAYA -->
-    <section id="simulasi-biaya" class="relative py-16 lg:py-24 border-b border-ivory-border">
+    <section id="simulasi-biaya" class="relative py-10 sm:py-16 lg:py-24 border-b border-ivory-border">
         <div id="kalkulator-biaya" class="absolute -top-24"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -548,7 +549,7 @@
                 <div class="lg:col-span-7 bg-ivory-warm border border-ivory-border p-6 sm:p-8 lg:p-10">
                     <div class="border-b border-ivory-border pb-5 mb-6">
                         <span class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold">03 / TRANSPARANSI FINANSIAL MEDIS</span>
-                        <h2 class="font-serif text-3xl text-teal font-semibold mt-1">Kalkulator Estimasi Biaya &amp; Simulasi Cicilan 0%</h2>
+                        <h2 class="font-serif text-2xl sm:text-3xl text-teal font-semibold mt-1">Kalkulator Estimasi Biaya &amp; Simulasi Cicilan 0%</h2>
                         <p class="text-xs sm:text-sm text-slateText-muted mt-1">
                             Pilih jenis tindakan medis, jumlah unit/sesi, serta skema pembayaran lunas (hemat 10%) atau cicilan 0% rekanan bank &amp; pembiayaan klinik.
                         </p>
@@ -681,12 +682,12 @@
     </section>
 
     <!-- SECTION 4: JADWAL PRAKTIK DOKTER GIGI & ESTETIKA PER CABANG -->
-    <section id="jadwal-dokter" class="py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
+    <section id="jadwal-dokter" class="py-10 sm:py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ivory-border">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold mb-2">04 / DEWAN MEDIS &amp; JADWAL PRAKTIK</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold">Tim Dokter Spesialis &amp; Status Praktik Cabang</h2>
+                    <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold">Tim Dokter Spesialis &amp; Status Praktik Cabang</h2>
                 </div>
 
                 <!-- Branch Filter Tabs -->
@@ -714,12 +715,12 @@
     </section>
 
     <!-- SECTION 5: CLINICAL STERILIZATION & LOUNGE GALLERY -->
-    <section id="standar-sterilisasi" class="py-16 lg:py-24 border-b border-ivory-border">
+    <section id="standar-sterilisasi" class="py-10 sm:py-16 lg:py-24 border-b border-ivory-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-5 space-y-5">
                     <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold">05 / KEAMANAN BIOMEDIS</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold leading-tight">
+                    <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold leading-tight">
                         Ruang Tunggu <span class="italic font-normal text-champagne-dark">Quiet Luxury</span> &amp; Sterilisasi 7 Tahap.
                     </h2>
                     <p class="text-sm text-slateText-muted leading-relaxed">
@@ -767,12 +768,12 @@
     </section>
 
     <!-- SECTION: DOKUMENTASI PROSEDUR KLINIS & STERILISASI (VIDEO SHOWCASE) -->
-    <section id="video-klinis" class="py-16 lg:py-20 bg-teal-dark text-ivory border-b border-teal-light">
+    <section id="video-klinis" class="py-10 sm:py-16 lg:py-20 bg-teal-dark text-ivory border-b border-teal-light">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-champagne font-semibold mb-2">DOKUMENTASI KLINIS &amp; PROTOKOL MEDIS</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-semibold">Standar Operasional Steril &amp; Kenyamanan Pasien</h2>
+                    <h2 class="font-serif text-2xl sm:text-4xl text-ivory font-semibold">Standar Operasional Steril &amp; Kenyamanan Pasien</h2>
                 </div>
                 <!-- Video Switcher -->
                 <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
@@ -820,12 +821,12 @@
     </section>
 
     <!-- SECTION 6: ULASAN PASIEN & FOTO DOKUMENTASI HASIL PERAWATAN -->
-    <section id="ulasan-pasien" class="py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
+    <section id="ulasan-pasien" class="py-10 sm:py-16 lg:py-24 bg-ivory-warm border-b border-ivory-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-ivory-border">
                 <div>
                     <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold mb-2">06 / TESTIMONI PASIEN &amp; HASIL PERAWATAN</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold">Ulasan Terverifikasi &amp; Foto Dokumentasi Pasien</h2>
+                    <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold">Ulasan Terverifikasi &amp; Foto Dokumentasi Pasien</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
                     <!-- Filter Tabs -->
@@ -1072,11 +1073,11 @@
     </section>
 
     <!-- SECTION 7: PERTANYAAN YANG SERING DITANYAKAN (FAQ ACCORDION) -->
-    <section id="faq" class="py-16 lg:py-24 border-b border-ivory-border">
+    <section id="faq" class="py-10 sm:py-16 lg:py-24 border-b border-ivory-border">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
                 <p class="font-mono text-xs uppercase tracking-widest text-champagne-dark font-semibold mb-2">07 / EDUKASI &amp; INFORMASI PASIEN</p>
-                <h2 class="font-serif text-3xl sm:text-4xl text-teal font-semibold">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
+                <h2 class="font-serif text-2xl sm:text-4xl text-teal font-semibold">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
                 <p class="text-sm text-slateText-muted mt-2">
                     Jawaban klinis seputar rasa nyaman tindakan, garansi perawatan, sterilisasi alat medis, serta fasilitas cicilan 0% dan asuransi.
                 </p>

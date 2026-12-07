@@ -37,14 +37,15 @@
             .no-print { display: none !important; }
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
         }
     </style>
 </head>
-<body class="bg-sky-50/60 text-slate-800 h-screen flex flex-col overflow-hidden select-none">
+<body class="bg-sky-50/60 text-slate-800 min-h-screen lg:h-screen flex flex-col lg:overflow-hidden select-none">
 
     <!-- TOP FLOATING DEMO BAR -->
-    <div class="bg-slate-950 text-slate-300 border-b border-slate-800 text-xs px-4 py-1.5 flex items-center justify-between z-40 shrink-0">
+    <div class="bg-slate-950 text-slate-300 border-b border-slate-800 text-xs px-3 sm:px-4 py-1.5 flex items-center justify-between z-40 shrink-0">
         <a href="../../index.html" class="inline-flex items-center gap-2 font-semibold text-sky-400 hover:text-sky-300 transition-colors">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span class="hidden sm:inline">Kembali ke Katalog Portofolio UMKM</span><span class="sm:hidden text-xs">Katalog UMKM</span>
@@ -61,19 +62,19 @@
     </div>
 
     <!-- TOP NAVIGATION BAR -->
-    <header class="bg-slate-900 text-white h-16 px-4 lg:px-6 flex items-center justify-between gap-3 border-b border-slate-800 shrink-0 z-30">
-        <div class="flex items-center gap-3 lg:gap-4 shrink-0">
+    <header class="bg-slate-900 text-white h-14 sm:h-16 px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-3 border-b border-slate-800 shrink-0 z-30">
+        <div class="flex items-center gap-2.5 lg:gap-4 shrink-0 min-w-0">
             <a href="../../index.html" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition border border-slate-700 whitespace-nowrap shrink-0">
                 <i class="fa-solid fa-arrow-left text-sky-400"></i>
                 <span>Katalog UMKM</span>
             </a>
             <div class="h-6 w-[1px] bg-slate-700 hidden sm:block shrink-0"></div>
-            <div class="flex items-center gap-2.5 shrink-0">
-                <img src="assets/logo.svg" alt="SmartWash Laundry Logo" class="w-9 h-9 rounded-xl shadow-lg shadow-sky-500/25 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <img src="assets/logo.svg" alt="SmartWash Laundry Logo" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-lg shadow-sky-500/25 shrink-0">
                 <div class="shrink-0">
-                    <div class="flex items-center gap-2 whitespace-nowrap">
-                        <span class="font-extrabold tracking-tight text-base text-white whitespace-nowrap">SmartWash <span class="text-sky-400">Laundry</span></span>
-                        <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold whitespace-nowrap">Auto-WA</span>
+                    <div class="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+                        <span class="font-extrabold tracking-tight text-sm sm:text-base text-white whitespace-nowrap">SmartWash <span class="text-sky-400">Laundry</span></span>
+                        <span class="text-[9px] sm:text-[10px] uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold whitespace-nowrap">Auto-WA</span>
                     </div>
                     <p class="text-[11px] text-slate-400 hidden sm:block whitespace-nowrap">Kiloan, Satuan, Sepatu & Karpet — Tracking Real-Time</p>
                 </div>
@@ -115,11 +116,28 @@
                 </div>
             </div>
             <!-- Mobile Hamburger Toggle Button -->
-            <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-sky-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul">
-                <i class="fa-solid fa-bars text-lg"></i>
+            <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800 border border-slate-700 text-sky-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul">
+                <i class="fa-solid fa-bars text-base sm:text-lg"></i>
             </button>
         </div>
     </header>
+
+    <!-- MOBILE QUICK MODULE TAB BAR (< xl) -->
+    <nav class="xl:hidden bg-slate-900 border-b border-slate-800 px-2.5 py-2 grid grid-cols-3 gap-1.5 shrink-0 sticky top-0 z-20">
+        <button onclick="switchLaundryTab('kasir')" id="mobileTabBtn-kasir" class="min-h-[36px] px-2 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 bg-sky-500 text-slate-950 shadow whitespace-nowrap">
+            <i class="fa-solid fa-plus text-[10px]"></i>
+            <span>Input Nota</span>
+        </button>
+        <button onclick="switchLaundryTab('kanban')" id="mobileTabBtn-kanban" class="min-h-[36px] px-2 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-800 whitespace-nowrap">
+            <i class="fa-solid fa-table-columns text-[10px]"></i>
+            <span>Kanban</span>
+            <span id="mobileKanbanBadge" class="px-1.5 py-0.2 rounded-full bg-sky-400/20 text-sky-300 text-[9px] font-extrabold tabular-nums">6</span>
+        </button>
+        <button onclick="switchLaundryTab('portal')" id="mobileTabBtn-portal" class="min-h-[36px] px-2 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1.5 text-slate-300 hover:bg-slate-800 whitespace-nowrap">
+            <i class="fa-solid fa-magnifying-glass text-[10px]"></i>
+            <span>Cek Status</span>
+        </button>
+    </nav>
 
     <!-- MOBILE DRAWER BACKDROP -->
     <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer(false)" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
@@ -187,7 +205,7 @@
 
             <!-- Quick Action Tools inside Drawer -->
             <div class="mt-5 space-y-2">
-                <button onclick="switchLaundryTab('portal'); document.getElementById('searchReceiptInput').value='INV-LDR-089'; searchCustomerTracking(); toggleMobileDrawer(false);" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+                <button onclick="switchLaundryTab('portal'); document.getElementById('trackInputId').value='INV-LDR-089'; searchCustomerTracking(); toggleMobileDrawer(false);" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-barcode text-sky-400"></i>
                     <span>Simulasi Cek Resi INV-089</span>
                 </button>
@@ -211,26 +229,26 @@
     </div>
 
     <!-- MAIN CONTENT AREA -->
-    <div class="flex-1 flex overflow-hidden">
+    <div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden min-w-0">
 
         <!-- ==================== TAB 1: INPUT NOTA CUCIAN BARU (KASIR LAUNDRY) ==================== -->
-        <main id="view-kasir" class="flex-1 overflow-y-auto p-4 lg:p-6 custom-scroll">
-            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <main id="view-kasir" class="flex-1 min-w-0 lg:overflow-y-auto p-3 sm:p-4 lg:p-6 custom-scroll">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
                 
                 <!-- Left Column: Input Form (7 Cols) -->
                 <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
-                    <div class="p-5 bg-gradient-to-r from-sky-600 to-indigo-600 text-white flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] uppercase tracking-wider font-bold text-sky-200">Timbang & Buat Nota</span>
-                            <h2 class="text-lg font-extrabold flex items-center gap-2"><i class="fa-solid fa-file-circle-plus"></i> Formulir Penerimaan Cucian Baru</h2>
+                    <div class="p-4 sm:p-6 bg-gradient-to-r from-sky-600 to-indigo-600 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                        <div class="min-w-0">
+                            <span class="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold text-sky-200">Timbang & Buat Nota</span>
+                            <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2 leading-snug"><i class="fa-solid fa-file-circle-plus shrink-0"></i> <span>Formulir Penerimaan Cucian Baru</span></h2>
                         </div>
-                        <div class="text-right font-mono bg-white/10 px-3 py-1.5 rounded-xl border border-white/20 tabular-nums">
+                        <div class="flex sm:block items-center justify-between sm:text-right font-mono bg-white/10 px-3 py-1.5 rounded-xl border border-white/20 tabular-nums shrink-0">
                             <span class="text-[10px] block text-sky-100">Nomor Nota Otomatis</span>
-                            <span id="nextInvoiceLabel" class="text-sm font-extrabold text-white">INV-LDR-093</span>
+                            <span id="nextInvoiceLabel" class="text-xs sm:text-sm font-extrabold text-white">INV-LDR-093</span>
                         </div>
                     </div>
 
-                    <form onsubmit="handleCreateLaundryOrder(event)" class="p-5 space-y-4 text-xs">
+                    <form onsubmit="handleCreateLaundryOrder(event)" class="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 text-xs">
                         <!-- Customer Info -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -303,12 +321,12 @@
                             </div>
                         </div>
 
-                        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                            <div>
+                        <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                            <div class="flex sm:block items-baseline justify-between">
                                 <span class="text-[11px] text-slate-500 block">Total Biaya Cucian:</span>
-                                <span id="ldrFormTotalText" class="text-2xl font-mono font-extrabold text-sky-600 tabular-nums">Rp 40.000</span>
+                                <span id="ldrFormTotalText" class="text-xl sm:text-2xl font-mono font-extrabold text-sky-600 tabular-nums">Rp 40.000</span>
                             </div>
-                            <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-xs shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
+                            <button type="submit" class="w-full sm:w-auto min-h-[42px] px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-600 hover:to-indigo-700 text-white font-extrabold text-xs shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
                                 <i class="fa-brands fa-whatsapp text-base"></i>
                                 <span>Simpan Nota & Kirim WA</span>
                             </button>
@@ -317,13 +335,13 @@
                 </div>
 
                 <!-- Right Column: Live Digital Nota Preview & Daily Summary (5 Cols) -->
-                <div class="lg:col-span-5 space-y-5">
-                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-                        <div class="flex items-center justify-between mb-3">
+                <div class="lg:col-span-5 space-y-4 sm:space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 sm:p-5">
+                        <div class="flex items-center justify-between gap-2 mb-3">
                             <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                                 <i class="fa-solid fa-receipt text-sky-500"></i> Pratinjau Ringkasan Order
                             </h3>
-                            <span id="previewPaymentBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">LUNAS</span>
+                            <span id="previewPaymentBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 shrink-0">LUNAS</span>
                         </div>
                         <div class="relative h-28 w-full rounded-xl overflow-hidden mb-3 border border-slate-200">
                             <img id="prvServiceImage" src="assets/images/srv-kiloan.jpg" alt="Layanan Laundry" class="w-full h-full object-cover">
@@ -331,20 +349,20 @@
                                 <span id="prvServiceBadge" class="text-[11px] font-extrabold text-white tracking-wide">Cuci Komplit Setrika</span>
                             </div>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
-                            <div class="flex justify-between"><span class="text-slate-500">Pelanggan:</span><span id="prvCustomer" class="font-bold text-slate-900">Ibu Nadia Kirana</span></div>
-                            <div class="flex justify-between"><span class="text-slate-500">Layanan:</span><span id="prvService" class="font-bold text-sky-700">Cuci Komplit Setrika</span></div>
-                            <div class="flex justify-between"><span class="text-slate-500">Kuantitas:</span><span id="prvQty" class="font-mono font-bold tabular-nums">5 kg x Rp 8.000</span></div>
-                            <div class="flex justify-between"><span class="text-slate-500">Aroma Parfum:</span><span id="prvPerfume" class="font-semibold">Sakura Blossom</span></div>
-                            <div class="flex justify-between"><span class="text-slate-500">Lokasi Rak:</span><span id="prvRack" class="font-mono font-bold text-indigo-600 tabular-nums">RAK-A1</span></div>
+                        <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Pelanggan:</span><span id="prvCustomer" class="font-bold text-slate-900 text-right truncate">Ibu Nadia Kirana</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Layanan:</span><span id="prvService" class="font-bold text-sky-700 text-right truncate">Cuci Komplit Setrika</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Kuantitas:</span><span id="prvQty" class="font-mono font-bold tabular-nums text-right">5 kg x Rp 8.000</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Aroma Parfum:</span><span id="prvPerfume" class="font-semibold text-right">Sakura Blossom</span></div>
+                            <div class="flex justify-between gap-2"><span class="text-slate-500 shrink-0">Lokasi Rak:</span><span id="prvRack" class="font-mono font-bold text-indigo-600 tabular-nums text-right">RAK-A1</span></div>
                             <div class="border-t border-dashed border-slate-300 pt-2 flex justify-between items-baseline">
                                 <span class="font-bold text-slate-700">Total Tagihan:</span>
                                 <span id="prvTotal" class="font-mono font-extrabold text-base text-slate-900 tabular-nums">Rp 40.000</span>
                             </div>
                         </div>
 
-                        <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-start gap-3">
-                            <i class="fa-brands fa-whatsapp text-emerald-600 text-xl mt-0.5"></i>
+                        <div class="mt-3.5 sm:mt-4 p-3 sm:p-3.5 rounded-xl bg-emerald-50 border border-emerald-200/80 flex items-start gap-2.5 sm:gap-3">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-lg sm:text-xl mt-0.5 shrink-0"></i>
                             <div class="text-[11px] text-emerald-950 leading-relaxed">
                                 <p class="font-bold">Fitur Unggulan SmartWash:</p>
                                 <p>Begitu klik <strong>"Simpan Nota &amp; Kirim WA"</strong>, nota otomatis masuk ke kolom <strong>Antrean Masuk</strong> di Papan Kanban dan pelanggan menerima link pelacakan cucian tanpa perlu install aplikasi!</p>
@@ -354,20 +372,20 @@
                     </div>
 
                     <!-- Statistik Produksi Harian -->
-                    <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3 flex items-center gap-1.5"><i class="fa-solid fa-chart-simple"></i> Kapasitas Mesin & Produksi Hari Ini</h4>
-                        <div class="grid grid-cols-3 gap-3 text-center tabular-nums">
-                            <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                                <p class="text-lg font-mono font-extrabold text-white" id="statTotalKg">64.5 kg</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Total Kiloan Masuk</p>
+                    <div class="bg-slate-900 text-white rounded-2xl p-3.5 sm:p-5 shadow-sm">
+                        <h4 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-400 mb-2.5 sm:mb-3 flex items-center gap-1.5"><i class="fa-solid fa-chart-simple"></i> Kapasitas Mesin & Produksi Hari Ini</h4>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center tabular-nums">
+                            <div class="p-2.5 sm:p-3 rounded-xl bg-slate-800 border border-slate-700">
+                                <p class="text-sm sm:text-lg font-mono font-extrabold text-white" id="statTotalKg">64.5 kg</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5 leading-tight">Total Kiloan</p>
                             </div>
-                            <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                                <p class="text-lg font-mono font-extrabold text-sky-400" id="statActiveOrders">6 Nota</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Dalam Proses</p>
+                            <div class="p-2.5 sm:p-3 rounded-xl bg-slate-800 border border-slate-700">
+                                <p class="text-sm sm:text-lg font-mono font-extrabold text-sky-400" id="statActiveOrders">6 Nota</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5 leading-tight">Dalam Proses</p>
                             </div>
-                            <div class="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                                <p class="text-lg font-mono font-extrabold text-emerald-400">4 / 5</p>
-                                <p class="text-[10px] text-slate-400 mt-0.5">Mesin Cuci Aktif</p>
+                            <div class="p-2.5 sm:p-3 rounded-xl bg-slate-800 border border-slate-700">
+                                <p class="text-sm sm:text-lg font-mono font-extrabold text-emerald-400">4 / 5</p>
+                                <p class="text-[10px] text-slate-400 mt-0.5 leading-tight">Mesin Aktif</p>
                             </div>
                         </div>
                     </div>
@@ -376,51 +394,51 @@
             </div>
 
             <!-- ==================== MEDIA PROMOSI: KEUNGGULAN, ULASAN FOTO PELANGGAN & FAQ ==================== -->
-            <div class="max-w-6xl mx-auto mt-10 space-y-10 pb-10">
+            <div class="max-w-6xl mx-auto mt-6 sm:mt-10 space-y-6 sm:space-y-10 pb-8 sm:pb-10">
                 
                 <!-- 1. Standar Higienis & Keunggulan Outlet -->
-                <section class="bg-white rounded-3xl border border-slate-200 p-6 lg:p-8 shadow-sm">
-                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <section class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-6 lg:p-8 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
                         <div>
-                            <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">Standar Operasional Premium</span>
-                            <h2 class="text-xl lg:text-2xl font-extrabold text-slate-900 mt-2">Mengapa 1.800+ Keluarga Mempercayakan Pakaian ke SmartWash?</h2>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-sky-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">Standar Operasional Premium</span>
+                            <h2 class="text-lg sm:text-xl lg:text-2xl font-extrabold text-slate-900 mt-2">Mengapa 1.800+ Keluarga Mempercayakan Pakaian ke SmartWash?</h2>
                         </div>
                         <p class="text-xs text-slate-500 max-w-md">Setiap cucian diproses terpisah tanpa dicampur dengan pakaian pelanggan lain, menggunakan air terfiltrasi RO & deterjen ramah lingkungan.</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center text-base mb-3 shadow-sm">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 text-xs">
+                        <div class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center text-sm sm:text-base mb-2 sm:mb-3 shadow-sm">
                                 <i class="fa-solid fa-shield-virus"></i>
                             </div>
-                            <h3 class="font-extrabold text-sm text-slate-900">1 Mesin 1 Pelanggan</h3>
-                            <p class="text-slate-500 mt-1 leading-relaxed">Dijamin tidak dicampur dengan cucian orang lain. Lebih higienis, bebas tertukar, dan aman untuk kulit sensitif bayi.</p>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">1 Mesin 1 Pelanggan</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-snug sm:leading-relaxed">Dijamin tidak dicampur cucian lain. Lebih higienis, bebas tertukar &amp; aman untuk kulit bayi.</p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base mb-3 shadow-sm">
+                        <div class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-sm sm:text-base mb-2 sm:mb-3 shadow-sm">
                                 <i class="fa-solid fa-temperature-arrow-up"></i>
                             </div>
-                            <h3 class="font-extrabold text-sm text-slate-900">Setrika Uap Boiler Murni</h3>
-                            <p class="text-slate-500 mt-1 leading-relaxed">Menggunakan uap panas bertekanan tanpa kontak pelat besi langsung—anti mengkilap dan aman untuk bahan sutra/batik.</p>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Setrika Uap Boiler</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-snug sm:leading-relaxed">Uap panas bertekanan tanpa kontak pelat besi langsung—anti mengkilap, aman untuk sutra/batik.</p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base mb-3 shadow-sm">
+                        <div class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-sm sm:text-base mb-2 sm:mb-3 shadow-sm">
                                 <i class="fa-brands fa-whatsapp"></i>
                             </div>
-                            <h3 class="font-extrabold text-sm text-slate-900">Notifikasi WA Real-Time</h3>
-                            <p class="text-slate-500 mt-1 leading-relaxed">Nota digital dan pemberitahuan cucian selesai otomatis dikirim ke WhatsApp lengkap dengan lokasi rak penyimpanan.</p>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Notifikasi WA Live</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-snug sm:leading-relaxed">Nota digital &amp; notif cucian selesai otomatis dikirim ke WA lengkap dengan lokasi rak.</p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-base mb-3 shadow-sm">
+                        <div class="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-sm sm:text-base mb-2 sm:mb-3 shadow-sm">
                                 <i class="fa-solid fa-truck-fast"></i>
                             </div>
-                            <h3 class="font-extrabold text-sm text-slate-900">Gratis Antar-Jemput</h3>
-                            <p class="text-slate-500 mt-1 leading-relaxed">Kurir siaga menjemput cucian kotor dan mengantar kembali dalam kondisi rapi terbungkus plastik vakum (radius 5 km).</p>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">Gratis Antar-Jemput</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-500 mt-1 leading-snug sm:leading-relaxed">Kurir siaga menjemput &amp; mengantar kembali rapi terbungkus vakum (radius 5 km).</p>
                         </div>
                     </div>
                 </section>
 
                 <!-- 1.5 DOKUMENTASI WORKSHOP LAUNDRY & HIGIENIS MESIN (VIDEO) -->
-                <section class="bg-slate-900 rounded-3xl border border-slate-800 p-6 lg:p-8 shadow-lg text-white">
+                <section class="bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-800 p-4 sm:p-6 lg:p-8 shadow-lg text-white">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 pb-4 border-b border-slate-800">
                         <div>
                             <span class="font-mono text-[11px] font-bold text-sky-400 uppercase tracking-wider">[VIDEO DOKUMENTASI] HIGIENIS 1 MESIN 1 NOTA</span>
@@ -445,11 +463,11 @@
                     </div>
 
                     <div class="border border-slate-800 bg-black rounded-2xl overflow-hidden shadow-2xl">
-                        <div class="relative bg-black h-64 sm:h-[340px] overflow-hidden">
+                        <div class="relative bg-black h-56 sm:h-[340px] overflow-hidden">
                             <video id="laundryVideoPlayer" class="w-full h-full object-cover" autoplay loop muted playsinline poster="assets/images/srv-kiloan.jpg" src="assets/videos/video-mesin-laundry.mp4"></video>
-                            <div class="absolute bottom-3 left-3 bg-slate-950/90 backdrop-blur-md px-3.5 py-1.5 border border-slate-700 rounded-lg font-mono text-xs text-sky-400 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-                                <span id="laundryVideoCaption">PROSES PENCUCIAN // MESIN FRONT-LOADING BERPUTAR &amp; TIDAK DICAMPUR</span>
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-auto bg-slate-950/90 backdrop-blur-md px-3 py-1.5 border border-slate-700 rounded-lg font-mono text-[10px] sm:text-xs text-sky-400 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0"></span>
+                                <span id="laundryVideoCaption" class="truncate sm:whitespace-normal">PROSES PENCUCIAN // MESIN FRONT-LOADING BERPUTAR &amp; TIDAK DICAMPUR</span>
                             </div>
                         </div>
                         <!-- 3 Quality Specs -->
@@ -474,7 +492,7 @@
                 </section>
 
                 <!-- 2. Galeri Ulasan & Foto Hasil Cucian Pelanggan Asli -->
-                <section id="section-ulasan" class="bg-white rounded-3xl border border-slate-200 p-6 lg:p-8 shadow-sm">
+                <section id="section-ulasan" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-6 lg:p-8 shadow-sm">
                     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
                         <div>
                             <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">Bukti Kualitas &amp; Testimoni (Simulasi)*</span>
@@ -723,7 +741,7 @@
                 </section>
 
                 <!-- 3. Interactive FAQ Accordion Section -->
-                <section id="section-faq" class="bg-white rounded-3xl border border-slate-200 p-6 lg:p-8 shadow-sm">
+                <section id="section-faq" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-6 lg:p-8 shadow-sm">
                     <div id="faq"></div>
                     <div class="max-w-3xl mx-auto">
                         <div class="text-center mb-6">
@@ -800,7 +818,7 @@
                                     <!-- FOOTER SMARTWASH LAUNDRY -->
                     <footer id="kontak-footer" class="bg-slate-900 text-slate-300 rounded-2xl border border-slate-800 overflow-hidden shadow-lg mt-8">
                         <!-- 1. Top Modern Laundry CTA Banner -->
-                        <div class="border-b border-slate-800 bg-gradient-to-r from-slate-900 via-sky-950/40 to-slate-900 p-6 lg:p-7">
+                        <div class="border-b border-slate-800 bg-gradient-to-r from-slate-900 via-sky-950/40 to-slate-900 p-4 sm:p-6 lg:p-7">
                             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs font-mono font-semibold mb-3">
                                 <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
                                 <span>Operasional Binatu Cepat &amp; Transparan</span>
@@ -828,7 +846,7 @@
                         </div>
 
                         <!-- 2. Four Columns Grid -->
-                        <div class="p-6 lg:p-8">
+                        <div class="p-4 sm:p-6 lg:p-8">
                             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                                 <!-- Kolom 1: Brand & Sosial Media -->
                                 <div class="space-y-3.5">
@@ -939,90 +957,90 @@
         </main>
 
         <!-- ==================== TAB 2: PAPAN KANBAN STATUS CUCIAN (OPERASIONAL) ==================== -->
-        <main id="view-kanban" class="hidden flex-1 flex flex-col overflow-hidden p-4 lg:p-5">
-            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <main id="view-kanban" class="hidden flex-1 min-w-0 flex flex-col lg:overflow-hidden p-3 sm:p-4 lg:p-5">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2.5 shrink-0">
                 <div>
-                    <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-table-columns text-sky-600"></i> Papan Kanban Operasional Produksi Laundry</h2>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2"><i class="fa-solid fa-table-columns text-sky-600"></i> Papan Kanban Operasional Produksi Laundry</h2>
                     <p class="text-xs text-slate-500">Klik tombol <strong>"Majukan Status"</strong> pada kartu untuk memindahkan cucian ke tahap berikutnya secara real-time.</p>
                 </div>
-                <button onclick="switchLaundryTab('kasir')" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                <button onclick="switchLaundryTab('kasir')" class="w-full sm:w-auto min-h-[38px] justify-center px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
                     <i class="fa-solid fa-plus"></i> Input Cucian Baru
                 </button>
             </div>
 
             <!-- 5 Columns Kanban Board -->
-            <div class="flex-1 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3.5 overflow-x-auto overflow-y-hidden pb-2">
+            <div class="flex-1 flex flex-col md:grid md:grid-cols-3 xl:grid-cols-5 gap-3 lg:gap-3.5 md:overflow-x-auto lg:overflow-y-hidden pb-2">
                 <!-- Column 1 -->
-                <div class="bg-slate-200/70 rounded-2xl p-3 flex flex-col h-full border border-slate-300/80 min-w-[240px]">
+                <div class="bg-slate-200/70 rounded-2xl p-2.5 sm:p-3 flex flex-col lg:h-full border border-slate-300/80 md:min-w-[240px]">
                     <div class="flex items-center justify-between mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span> 1. Antrean Masuk
                         </span>
                         <span id="count-col-1" class="px-2 py-0.5 rounded-full bg-white text-slate-700 font-mono text-[11px] font-bold shadow-sm tabular-nums">0</span>
                     </div>
-                    <div id="kanban-col-1" class="flex-1 overflow-y-auto space-y-2.5 custom-scroll pr-1"></div>
+                    <div id="kanban-col-1" class="flex-1 lg:overflow-y-auto space-y-2 sm:space-y-2.5 custom-scroll lg:pr-1"></div>
                 </div>
 
                 <!-- Column 2 -->
-                <div class="bg-sky-100/70 rounded-2xl p-3 flex flex-col h-full border border-sky-200 min-w-[240px]">
+                <div class="bg-sky-100/70 rounded-2xl p-2.5 sm:p-3 flex flex-col lg:h-full border border-sky-200 md:min-w-[240px]">
                     <div class="flex items-center justify-between mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-sky-950 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse"></span> 2. Sedang Dicuci
                         </span>
                         <span id="count-col-2" class="px-2 py-0.5 rounded-full bg-white text-sky-700 font-mono text-[11px] font-bold shadow-sm tabular-nums">0</span>
                     </div>
-                    <div id="kanban-col-2" class="flex-1 overflow-y-auto space-y-2.5 custom-scroll pr-1"></div>
+                    <div id="kanban-col-2" class="flex-1 lg:overflow-y-auto space-y-2 sm:space-y-2.5 custom-scroll lg:pr-1"></div>
                 </div>
 
                 <!-- Column 3 -->
-                <div class="bg-indigo-100/60 rounded-2xl p-3 flex flex-col h-full border border-indigo-200 min-w-[240px]">
+                <div class="bg-indigo-100/60 rounded-2xl p-2.5 sm:p-3 flex flex-col lg:h-full border border-indigo-200 md:min-w-[240px]">
                     <div class="flex items-center justify-between mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> 3. Sedang Disetrika
                         </span>
                         <span id="count-col-3" class="px-2 py-0.5 rounded-full bg-white text-indigo-700 font-mono text-[11px] font-bold shadow-sm tabular-nums">0</span>
                     </div>
-                    <div id="kanban-col-3" class="flex-1 overflow-y-auto space-y-2.5 custom-scroll pr-1"></div>
+                    <div id="kanban-col-3" class="flex-1 lg:overflow-y-auto space-y-2 sm:space-y-2.5 custom-scroll lg:pr-1"></div>
                 </div>
 
                 <!-- Column 4 -->
-                <div class="bg-amber-100/60 rounded-2xl p-3 flex flex-col h-full border border-amber-200 min-w-[240px]">
+                <div class="bg-amber-100/60 rounded-2xl p-2.5 sm:p-3 flex flex-col lg:h-full border border-amber-200 md:min-w-[240px]">
                     <div class="flex items-center justify-between mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-amber-950 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> 4. Siap Diambil (Rak)
                         </span>
                         <span id="count-col-4" class="px-2 py-0.5 rounded-full bg-white text-amber-800 font-mono text-[11px] font-bold shadow-sm tabular-nums">0</span>
                     </div>
-                    <div id="kanban-col-4" class="flex-1 overflow-y-auto space-y-2.5 custom-scroll pr-1"></div>
+                    <div id="kanban-col-4" class="flex-1 lg:overflow-y-auto space-y-2 sm:space-y-2.5 custom-scroll lg:pr-1"></div>
                 </div>
 
                 <!-- Column 5 -->
-                <div class="bg-emerald-100/60 rounded-2xl p-3 flex flex-col h-full border border-emerald-200 min-w-[240px]">
+                <div class="bg-emerald-100/60 rounded-2xl p-2.5 sm:p-3 flex flex-col lg:h-full border border-emerald-200 md:min-w-[240px]">
                     <div class="flex items-center justify-between mb-2.5 px-1">
                         <span class="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 5. Selesai / Diambil
                         </span>
                         <span id="count-col-5" class="px-2 py-0.5 rounded-full bg-white text-emerald-800 font-mono text-[11px] font-bold shadow-sm tabular-nums">0</span>
                     </div>
-                    <div id="kanban-col-5" class="flex-1 overflow-y-auto space-y-2.5 custom-scroll pr-1"></div>
+                    <div id="kanban-col-5" class="flex-1 lg:overflow-y-auto space-y-2 sm:space-y-2.5 custom-scroll lg:pr-1"></div>
                 </div>
             </div>
         </main>
 
         <!-- ==================== TAB 3: PORTAL CEK STATUS CUCIAN PELANGGAN (TANPA LOGIN) ==================== -->
-        <main id="view-portal" class="hidden flex-1 overflow-y-auto p-4 lg:p-8 custom-scroll">
-            <div class="max-w-2xl mx-auto space-y-6">
+        <main id="view-portal" class="hidden flex-1 min-w-0 lg:overflow-y-auto p-3 sm:p-4 lg:p-8 custom-scroll">
+            <div class="max-w-2xl mx-auto space-y-4 sm:space-y-6">
                 <!-- Public Header Card -->
-                <div class="bg-gradient-to-br from-sky-600 via-indigo-600 to-slate-900 text-white rounded-3xl p-6 lg:p-8 shadow-xl relative overflow-hidden">
+                <div class="bg-gradient-to-br from-sky-600 via-indigo-600 to-slate-900 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl relative overflow-hidden">
                     <div class="relative z-10">
-                        <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">Portal Pelanggan SmartWash (Tanpa Login)</span>
-                        <h2 class="text-2xl font-extrabold mt-2 flex items-center gap-2"><i class="fa-solid fa-satellite-dish text-sky-300"></i> Lacak Status Cucian Anda Secara Real-Time</h2>
+                        <span class="px-2.5 sm:px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider inline-block">Portal Pelanggan SmartWash (Tanpa Login)</span>
+                        <h2 class="text-lg sm:text-2xl font-extrabold mt-2 flex items-center gap-2"><i class="fa-solid fa-satellite-dish text-sky-300"></i> Lacak Status Cucian Anda Secara Real-Time</h2>
                         <p class="text-xs text-sky-100 mt-1">Masukkan Nomor Nota yang tertera pada struk WhatsApp Anda atau klik contoh nomor nota di bawah:</p>
 
                         <!-- Search Box -->
                         <div class="mt-4 flex flex-col sm:flex-row gap-2">
                             <input id="trackInputId" type="text" value="INV-LDR-089" placeholder="Ketik Nomor Nota (contoh: INV-LDR-089)" class="flex-1 px-4 py-3 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm focus:outline-none tabular-nums">
-                            <button onclick="searchCustomerTracking()" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition shrink-0 shadow-lg">
+                            <button onclick="searchCustomerTracking()" class="min-h-[42px] px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition shrink-0 shadow-lg">
                                 <i class="fa-solid fa-magnifying-glass mr-1"></i> Cek Status Sekarang
                             </button>
                         </div>
@@ -1030,16 +1048,16 @@
                         <!-- Quick-Click Sample Nota Pills -->
                         <div class="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] tabular-nums">
                             <span class="text-sky-200 font-medium">Klik Contoh Nota:</span>
-                            <button onclick="quickTrack('INV-LDR-089')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-089</button>
-                            <button onclick="quickTrack('INV-LDR-090')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-090</button>
-                            <button onclick="quickTrack('INV-LDR-091')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-091</button>
-                            <button onclick="quickTrack('INV-LDR-092')" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-092</button>
+                            <button onclick="quickTrack('INV-LDR-089')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-089</button>
+                            <button onclick="quickTrack('INV-LDR-090')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-090</button>
+                            <button onclick="quickTrack('INV-LDR-091')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-091</button>
+                            <button onclick="quickTrack('INV-LDR-092')" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-mono font-bold transition">INV-LDR-092</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Tracking Result Card -->
-                <div id="trackingResultBox" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-6">
+                <div id="trackingResultBox" class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4 sm:space-y-6">
                     <!-- Populated via JS -->
                 </div>
             </div>
@@ -1048,17 +1066,17 @@
     </div>
 
     <!-- ==================== MODAL: NOTA DIGITAL WHATSAPP & STRUK THERMAL QR ==================== -->
-    <div id="waReceiptModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div id="waReceiptModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-4">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 flex flex-col max-h-[92vh]">
-            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between no-print">
-                <div class="flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-                    <span class="text-xs font-bold">Nota Digital WhatsApp Terkirim & Struk Thermal QR</span>
+            <div class="px-4 sm:px-5 py-3 sm:py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2 no-print shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-lg shrink-0"></i>
+                    <span class="text-xs font-bold truncate">Nota Digital WhatsApp Terkirim & Struk Thermal QR</span>
                 </div>
-                <button onclick="closeWaModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="closeWaModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white shrink-0"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <div class="p-5 overflow-y-auto custom-scroll grid grid-cols-1 md:grid-cols-2 gap-5 bg-slate-100">
+            <div class="p-3.5 sm:p-5 overflow-y-auto custom-scroll grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 bg-slate-100 flex-1">
                 <!-- Left: WhatsApp Bubble Preview -->
                 <div class="no-print">
                     <p class="text-[11px] font-bold uppercase text-slate-500 mb-2 flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-emerald-600"></i> Pratinjau Pesan WhatsApp ke Pelanggan</p>
@@ -1106,11 +1124,11 @@
                 </div>
             </div>
 
-            <div class="p-3.5 bg-white border-t border-slate-200 flex flex-wrap justify-end gap-2 no-print">
-                <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5">
+            <div class="p-3 sm:p-3.5 bg-white border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-2 no-print shrink-0">
+                <button onclick="window.print()" class="w-full sm:w-auto min-h-[38px] justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5">
                     <i class="fa-solid fa-print"></i> Cetak Struk 58mm
                 </button>
-                <button onclick="closeWaModalAndGoKanban()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 shadow">
+                <button onclick="closeWaModalAndGoKanban()" class="w-full sm:w-auto min-h-[38px] justify-center px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center gap-1.5 shadow">
                     <span>Lihat di Papan Kanban</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
@@ -1119,7 +1137,7 @@
     </div>
 
     <!-- Toast -->
-    <div id="toastLaundry" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-sky-500/40 flex items-center gap-3 text-xs font-bold opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <div id="toastLaundry" class="fixed bottom-4 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-sky-500/40 flex items-center gap-3 text-xs font-bold opacity-0 pointer-events-none transition-all duration-300 z-50">
         <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
         <span id="toastLaundryMsg">Notifikasi WA terkirim!</span>
     </div>
@@ -1268,11 +1286,15 @@
             ['kasir', 'kanban', 'portal'].forEach(t => {
                 document.getElementById('view-' + t).classList.add('hidden');
                 const btn = document.getElementById('tabBtn-' + t);
-                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white shrink-0 whitespace-nowrap';
+                if (btn) btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:text-white shrink-0 whitespace-nowrap';
+                const mobBtn = document.getElementById('mobileTabBtn-' + t);
+                if (mobBtn) mobBtn.className = 'min-h-[36px] px-2 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 text-slate-300 hover:bg-slate-800 whitespace-nowrap';
             });
             document.getElementById('view-' + tab).classList.remove('hidden');
             const activeBtn = document.getElementById('tabBtn-' + tab);
-            activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow shrink-0 whitespace-nowrap';
+            if (activeBtn) activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-sky-500 text-slate-950 shadow shrink-0 whitespace-nowrap';
+            const activeMobBtn = document.getElementById('mobileTabBtn-' + tab);
+            if (activeMobBtn) activeMobBtn.className = 'min-h-[36px] px-2 py-1.5 rounded-xl text-[11px] font-bold transition flex items-center justify-center gap-1 bg-sky-500 text-slate-950 shadow whitespace-nowrap';
 
             if (tab === 'kanban') renderKanbanBoard();
             if (tab === 'portal') searchCustomerTracking();
@@ -1354,6 +1376,8 @@
 
             document.getElementById('nextInvoiceLabel').textContent = `INV-LDR-0${nextOrderNum}`;
             document.getElementById('kanbanTotalBadge').textContent = laundryOrders.length;
+            const mobKBadge = document.getElementById('mobileKanbanBadge');
+            if (mobKBadge) mobKBadge.textContent = laundryOrders.length;
             document.getElementById('statActiveOrders').textContent = `${laundryOrders.filter(o => o.stage < 5).length} Nota`;
 
             openWaModal(newOrder);
@@ -1403,29 +1427,29 @@
                     let actionBtn = '';
                     if (o.stage < 4) {
                         actionBtn = `
-                        <button onclick="advanceOrderStage('${o.id}')" class="w-full mt-2.5 py-2 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition">
+                        <button onclick="advanceOrderStage('${o.id}')" class="w-full min-h-[36px] mt-2.5 py-2 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center gap-1.5 transition">
                             <span>Majukan Status</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </button>`;
                     } else if (o.stage === 4) {
                         actionBtn = `
                         <div class="grid grid-cols-2 gap-1.5 mt-2.5">
-                            <button onclick="sendReadyWa('${o.id}')" class="py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                            <button onclick="sendReadyWa('${o.id}')" class="min-h-[36px] py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
                                 <i class="fa-brands fa-whatsapp"></i> Kirim WA
                             </button>
-                            <button onclick="advanceOrderStage('${o.id}')" class="py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
+                            <button onclick="advanceOrderStage('${o.id}')" class="min-h-[36px] py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-white font-bold text-[10px] flex items-center justify-center gap-1 transition">
                                 <i class="fa-solid fa-check text-emerald-400"></i> Diambil
                             </button>
                         </div>`;
                     } else {
                         actionBtn = `
-                        <button onclick="quickTrackFromKanban('${o.id}')" class="w-full mt-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]">
+                        <button onclick="quickTrackFromKanban('${o.id}')" class="w-full min-h-[36px] mt-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]">
                             Selesai & Diserahkan
                         </button>`;
                     }
 
                     return `
-                    <div class="bg-white rounded-xl p-3 border border-slate-200/90 shadow-sm hover:shadow-md transition">
+                    <div class="bg-white rounded-xl p-2.5 sm:p-3 border border-slate-200/90 shadow-sm hover:shadow-md transition">
                         <div class="flex items-center justify-between gap-1 mb-2">
                             <span onclick="quickTrackFromKanban('${o.id}')" class="font-mono font-extrabold text-[11px] text-sky-700 hover:underline cursor-pointer tabular-nums">${o.id}</span>
                             <span class="px-2 py-0.5 rounded text-[9px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
@@ -1448,6 +1472,8 @@
                 }).join('');
             }
             document.getElementById('kanbanTotalBadge').textContent = laundryOrders.length;
+            const mobKBadge = document.getElementById('mobileKanbanBadge');
+            if (mobKBadge) mobKBadge.textContent = laundryOrders.length;
         }
 
         function advanceOrderStage(orderId) {
@@ -1509,24 +1535,24 @@
             }).join('');
 
             box.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
-                    <div class="flex items-center gap-3">
-                        <img src="${srvImg}" alt="${ord.service}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0">
-                        <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${srvImg}" alt="${ord.service}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover border border-slate-200 shadow-sm shrink-0">
+                        <div class="min-w-0">
                             <span class="text-[11px] font-bold text-slate-400 uppercase">Hasil Pelacakan Nota</span>
-                            <div class="flex items-center gap-2 mt-0.5">
-                                <h3 class="text-xl font-mono font-extrabold text-sky-600 tabular-nums">${ord.id}</h3>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ord.payment}</span>
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 mt-0.5">
+                                <h3 class="text-lg sm:text-xl font-mono font-extrabold text-sky-600 tabular-nums">${ord.id}</h3>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-extrabold ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${ord.payment}</span>
                             </div>
                         </div>
                     </div>
-                    <div class="text-right">
-                        <span class="text-[11px] text-slate-400 block">Lokasi Rak Simpan</span>
-                        <span class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block mt-0.5 tabular-nums">${ord.rack}</span>
+                    <div class="flex sm:block items-center justify-between sm:text-right bg-indigo-50/70 sm:bg-transparent px-3 py-2 sm:p-0 rounded-xl border sm:border-0 border-indigo-100 shrink-0">
+                        <span class="text-[11px] text-slate-500 sm:text-slate-400 block">Lokasi Rak Simpan</span>
+                        <span class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block sm:mt-0.5 tabular-nums">${ord.rack}</span>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200/80 tabular-nums">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-xs bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-200/80 tabular-nums">
                     <div>
                         <span class="text-[10px] text-slate-400 block">Nama Pelanggan</span>
                         <span class="font-bold text-slate-800">${ord.customer}</span>
@@ -1649,12 +1675,12 @@
             if (open) {
                 backdrop.classList.remove('opacity-0', 'pointer-events-none');
                 backdrop.classList.add('opacity-100', 'pointer-events-auto');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
                 document.body.classList.add('overflow-hidden');
             } else {
                 backdrop.classList.add('opacity-0', 'pointer-events-none');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
                 document.body.classList.remove('overflow-hidden');
             }
         }

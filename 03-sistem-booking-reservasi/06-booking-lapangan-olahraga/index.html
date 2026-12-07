@@ -104,7 +104,8 @@
             }
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
             scroll-behavior: smooth;
         }
     </style>
@@ -112,12 +113,12 @@
 <body class="antialiased selection:bg-lime-400 selection:text-slate-950 min-h-screen flex flex-col">
 
     <!-- TOP FLOATING DEMO BAR -->
-    <div class="sticky top-0 z-50 bg-slate-950/95 border-b border-slate-800 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between text-xs sm:text-sm">
-            <a href="../../index.html" class="inline-flex items-center gap-2 font-semibold text-lime-400 hover:text-lime-300 transition-colors group">
-                <span class="bg-lime-500/10 border border-lime-500/30 px-3 py-1 rounded-lg group-hover:bg-lime-500/20 transition inline-flex items-center gap-2">
-                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
-                    <span class="hidden sm:inline">Katalog Portofolio UMKM</span><span class="sm:hidden text-xs">Katalog UMKM</span>
+    <div class="relative z-50 bg-slate-950/95 border-b border-slate-800 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 sm:h-11 flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <a href="../../index.html" class="inline-flex items-center gap-1.5 sm:gap-2 font-semibold text-lime-400 hover:text-lime-300 transition-colors group whitespace-nowrap">
+                <span class="bg-lime-500/10 border border-lime-500/30 px-2.5 sm:px-3 py-1 rounded-lg group-hover:bg-lime-500/20 transition inline-flex items-center gap-1.5 sm:gap-2">
+                    <i class="fa-solid fa-arrow-left text-[10px] sm:text-[11px]"></i>
+                    <span class="hidden sm:inline">Katalog Portofolio UMKM</span><span class="sm:hidden text-[11px]">Katalog UMKM</span>
                 </span>
             </a>
             <div class="hidden md:flex items-center gap-2 text-slate-300">
@@ -126,8 +127,8 @@
                 <span class="text-slate-600">•</span>
                 <span class="text-white font-semibold">Court Booking Matrix & Instant QRIS Lock</span>
             </div>
-            <div class="flex items-center gap-2">
-                <button onclick="fillQuickDemo()" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="fillQuickDemo()" class="bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-bolt"></i> Simulasi Cepat
                 </button>
             </div>
@@ -135,14 +136,14 @@
     </div>
 
     <!-- MAIN NAVBAR -->
-    <header class="bg-slate-900/95 border-b border-slate-800 sticky top-11 z-40 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <header class="bg-slate-900/95 border-b border-slate-800 sticky top-0 z-40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-20 flex items-center justify-between gap-2">
             <!-- Brand -->
-            <div class="flex items-center gap-3.5">
-                <img src="assets/logo.svg" alt="ArenaKita Sport Logo" class="w-12 h-12 rounded-2xl shadow-lg shadow-lime-500/15 shrink-0">
-                <div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">Arena<span class="text-lime-400">Kita</span></span>
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <img src="assets/logo.svg" alt="ArenaKita Sport Logo" class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl shadow-lg shadow-lime-500/15 shrink-0">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 sm:gap-2.5">
+                        <span class="font-display font-bold text-lg sm:text-2xl tracking-tight text-white">Arena<span class="text-lime-400">Kita</span></span>
                         <span class="hidden sm:flex bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md tracking-wider items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE MATRIX
                         </span>
@@ -171,18 +172,18 @@
             </nav>
 
             <!-- Right Actions -->
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <button onclick="openCheckBookingModal()" class="hidden sm:flex bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition items-center gap-2">
                     <i class="fa-solid fa-qrcode text-lime-400"></i>
                     <span>Cek E-Tiket</span>
                 </button>
-                <a href="#booking-summary-panel" class="lg:hidden relative bg-lime-400 text-slate-950 font-bold px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-lime-500/20">
+                <a href="#booking-summary-panel" class="lg:hidden relative bg-lime-400 text-slate-950 font-bold px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-lime-500/20 whitespace-nowrap">
                     <i class="fa-solid fa-cart-shopping"></i>
                     <span id="mobileCartBadge">0 Slot</span>
                 </a>
                 <!-- Mobile Hamburger Toggle Button -->
-                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 text-lime-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Navigasi">
-                    <i class="fa-solid fa-bars text-lg"></i>
+                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-800 border border-slate-700 text-lime-400 hover:bg-slate-700 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Navigasi">
+                    <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                 </button>
             </div>
         </div>
@@ -298,62 +299,62 @@
     </div>
 
     <!-- HERO SECTION -->
-    <section class="relative overflow-hidden court-grid-bg border-b border-slate-800/80 pt-8 pb-10">
+    <section class="relative overflow-hidden court-grid-bg border-b border-slate-800/80 pt-6 pb-8 sm:pt-8 sm:pb-10">
         <!-- Decorative Glow -->
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute top-12 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
                 <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3.5 py-1.5 rounded-full text-xs font-semibold text-lime-400 mb-4">
-                        <i class="fa-solid fa-bolt"></i>
+                    <div class="inline-flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl sm:rounded-full text-[10px] sm:text-xs font-semibold text-lime-400 mb-3 sm:mb-4 leading-snug">
+                        <i class="fa-solid fa-bolt shrink-0"></i>
                         <span>TANPA CHAT ADMIN LAMA • KLIK JAM KOSONG • BAYAR QRIS • LANGSUNG MAIN!</span>
                     </div>
-                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+                    <h1 class="font-display text-[26px] sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
                         Booking Lapangan Olahraga <span class="text-transparent bg-clip-text bg-gradient-to-r from-lime-400 via-emerald-400 to-teal-300">Real-Time 24 Jam</span>
                     </h1>
-                    <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p class="mt-2.5 sm:mt-3 text-slate-300 text-xs sm:text-base leading-relaxed">
                         Cek ketersediaan jam secara langsung di bawah ini. Pilih beberapa jam sekaligus, tambahkan sewa raket/rompi/fotografer, dan kunci jadwal tim Anda dengan opsi <strong>DP 50%</strong> atau <strong>Lunas 100%</strong>.
                     </p>
 
                     <!-- Venue Quick Badges -->
-                    <div class="mt-5 flex flex-wrap items-center gap-2.5 text-xs text-slate-300">
-                        <span class="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                    <div class="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs text-slate-300">
+                        <span class="bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg flex items-center gap-1.5">
                             <i class="fa-solid fa-star text-amber-400"></i> <strong>4.9/5.0</strong> (1.840+ Review Tim)
                         </span>
-                        <span class="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                            <i class="fa-solid fa-location-dot text-lime-400"></i> Jl. Arteri Permata Hijau No. 88, Jakarta Selatan
+                        <span class="bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-lime-400"></i> Permata Hijau No. 88, Jaksel
                         </span>
-                        <span class="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
-                            <i class="fa-solid fa-clock text-emerald-400"></i> Buka Tiap Hari: <strong>07:00 – 23:00 WIB</strong>
+                        <span class="bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock text-emerald-400"></i> Buka: <strong>07:00 – 23:00 WIB</strong>
                         </span>
-                        <span class="bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                        <span class="bg-slate-900/90 border border-slate-800 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg flex items-center gap-1.5">
                             <i class="fa-solid fa-shower text-sky-400"></i> Hot Shower & Locker VIP
                         </span>
                     </div>
                 </div>
 
                 <!-- Live Occupancy Stat Card -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 lg:w-80 shrink-0 shadow-xl">
-                    <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs uppercase tracking-wider font-bold text-slate-400">Status Venue Hari Ini</span>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5 lg:w-80 shrink-0 shadow-xl">
+                    <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider font-bold text-slate-400">Status Venue Hari Ini</span>
+                        <span class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Buka Normal
                         </span>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 text-center my-3">
-                        <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700/60">
-                            <div id="statAvailableCount" class="font-display font-bold text-xl text-emerald-400">24</div>
-                            <div class="text-[11px] text-slate-400">Slot Kosong</div>
+                    <div class="grid grid-cols-3 gap-2 text-center my-2.5 sm:my-3">
+                        <div class="bg-slate-800/70 p-2 sm:p-2.5 rounded-xl border border-slate-700/60">
+                            <div id="statAvailableCount" class="font-display font-bold text-lg sm:text-xl text-emerald-400">24</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Slot Kosong</div>
                         </div>
-                        <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700/60">
-                            <div id="statBookedCount" class="font-display font-bold text-xl text-rose-400">12</div>
-                            <div class="text-[11px] text-slate-400">Sudah Dipesan</div>
+                        <div class="bg-slate-800/70 p-2 sm:p-2.5 rounded-xl border border-slate-700/60">
+                            <div id="statBookedCount" class="font-display font-bold text-lg sm:text-xl text-rose-400">12</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Terisi</div>
                         </div>
-                        <div class="bg-slate-800/70 p-2.5 rounded-xl border border-slate-700/60">
-                            <div id="statSelectedCount" class="font-display font-bold text-xl text-amber-400">0</div>
-                            <div class="text-[11px] text-slate-400">Dipilih Anda</div>
+                        <div class="bg-slate-800/70 p-2 sm:p-2.5 rounded-xl border border-slate-700/60">
+                            <div id="statSelectedCount" class="font-display font-bold text-lg sm:text-xl text-amber-400">0</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Dipilih</div>
                         </div>
                     </div>
                     <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
@@ -365,87 +366,87 @@
     </section>
 
     <!-- MAIN INTERACTIVE BOOKING WORKSPACE -->
-    <main id="jadwal-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+    <main id="jadwal-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1 w-full">
         
         <!-- STEP 1: VENUE SELECTOR TABS -->
-        <div class="mb-6">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-                <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                    <span class="w-7 h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-sm inline-flex items-center justify-center">1</span>
+        <div class="mb-5 sm:mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2 mb-3">
+                <h2 class="text-base sm:text-xl font-bold text-white flex items-center gap-2">
+                    <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center shrink-0">1</span>
                     <span>Pilih Jenis Lapangan Olahraga</span>
                 </h2>
-                <span class="text-xs text-slate-400">Klik tab di bawah untuk mengganti cabang olahraga & melihat jadwal tiap court</span>
+                <span class="text-[11px] sm:text-xs text-slate-400">Klik tab di bawah untuk mengganti cabang olahraga & melihat jadwal tiap court</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="venueTabsContainer">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5" id="venueTabsContainer">
                 <!-- Padel -->
-                <button onclick="selectVenue('padel')" id="tab-padel" class="venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-gradient-to-br from-slate-800 to-slate-900 border-lime-400 shadow-lg shadow-lime-500/10">
-                    <div class="h-28 w-full rounded-xl overflow-hidden mb-3 relative bg-slate-950">
+                <button onclick="selectVenue('padel')" id="tab-padel" class="venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-gradient-to-br from-slate-800 to-slate-900 border-lime-400 shadow-lg shadow-lime-500/10">
+                    <div class="h-20 sm:h-28 w-full rounded-xl overflow-hidden mb-2 sm:mb-3 relative bg-slate-950">
                         <img src="assets/images/venue-padel.jpg" alt="Lapangan Padel Panoramic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-lime-400 text-slate-950">TRENDING #1</span>
-                        <span class="absolute bottom-2 left-2.5 text-xs font-semibold text-white flex items-center gap-1.5">
+                        <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-lime-400 text-slate-950">TRENDING #1</span>
+                        <span class="absolute bottom-1.5 left-2 sm:bottom-2 sm:left-2.5 text-[10px] sm:text-xs font-semibold text-white flex items-center gap-1">
                             <i class="fa-solid fa-table-tennis-paddle-ball text-lime-400"></i> 2 Court WPT
                         </span>
                     </div>
-                    <div class="font-bold text-white text-sm sm:text-base group-hover:text-lime-300 transition">Lapangan Padel</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Panoramic Glass 12mm Indoor</div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-700/70 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Mulai dari</span>
+                    <div class="font-bold text-white text-xs sm:text-base group-hover:text-lime-300 transition leading-tight">Lapangan Padel</div>
+                    <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5 truncate">Panoramic Glass 12mm Indoor</div>
+                    <div class="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs">
+                        <span class="text-slate-400 text-[10px] sm:text-xs">Mulai dari</span>
                         <span class="font-mono font-bold text-lime-400">Rp 250.000<span class="text-[10px] font-sans font-normal text-slate-400">/jam</span></span>
                     </div>
                 </button>
 
                 <!-- Mini Soccer -->
-                <button onclick="selectVenue('minisoccer')" id="tab-minisoccer" class="venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
-                    <div class="h-28 w-full rounded-xl overflow-hidden mb-3 relative bg-slate-950">
+                <button onclick="selectVenue('minisoccer')" id="tab-minisoccer" class="venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
+                    <div class="h-20 sm:h-28 w-full rounded-xl overflow-hidden mb-2 sm:mb-3 relative bg-slate-950">
                         <img src="assets/images/venue-minisoccer.jpg" alt="Mini Soccer Sintetis FIFA" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/90 text-slate-950">FIFA TURF</span>
-                        <span class="absolute bottom-2 left-2.5 text-xs font-semibold text-white flex items-center gap-1.5">
+                        <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-emerald-500/90 text-slate-950">FIFA TURF</span>
+                        <span class="absolute bottom-1.5 left-2 sm:bottom-2 sm:left-2.5 text-[10px] sm:text-xs font-semibold text-white flex items-center gap-1">
                             <i class="fa-regular fa-futbol text-emerald-400"></i> 2 Pitch 7v7
                         </span>
                     </div>
-                    <div class="font-bold text-white text-sm sm:text-base group-hover:text-lime-300 transition">Mini Soccer Sintetis</div>
-                    <div class="text-xs text-slate-400 mt-0.5">Rumput Sintetis FIFA 7v7 / 8v8</div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Mulai dari</span>
+                    <div class="font-bold text-white text-xs sm:text-base group-hover:text-lime-300 transition leading-tight">Mini Soccer Sintetis</div>
+                    <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5 truncate">Rumput Sintetis FIFA 7v7</div>
+                    <div class="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs">
+                        <span class="text-slate-400 text-[10px] sm:text-xs">Mulai dari</span>
                         <span class="font-mono font-bold text-lime-400">Rp 350.000<span class="text-[10px] font-sans font-normal text-slate-400">/jam</span></span>
                     </div>
                 </button>
 
                 <!-- Futsal -->
-                <button onclick="selectVenue('futsal')" id="tab-futsal" class="venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
-                    <div class="h-28 w-full rounded-xl overflow-hidden mb-3 relative bg-slate-950">
+                <button onclick="selectVenue('futsal')" id="tab-futsal" class="venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
+                    <div class="h-20 sm:h-28 w-full rounded-xl overflow-hidden mb-2 sm:mb-3 relative bg-slate-950">
                         <img src="assets/images/venue-futsal.jpg" alt="Lapangan Futsal Vinyl" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-sky-400 text-slate-950">3 INDOOR</span>
-                        <span class="absolute bottom-2 left-2.5 text-xs font-semibold text-white flex items-center gap-1.5">
+                        <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-sky-400 text-slate-950">3 INDOOR</span>
+                        <span class="absolute bottom-1.5 left-2 sm:bottom-2 sm:left-2.5 text-[10px] sm:text-xs font-semibold text-white flex items-center gap-1">
                             <i class="fa-solid fa-futbol text-sky-400"></i> Vinyl 8mm
                         </span>
                     </div>
-                    <div class="font-bold text-white text-sm sm:text-base group-hover:text-lime-300 transition">Lapangan Futsal Vinyl</div>
-                    <div class="text-xs text-slate-400 mt-0.5">3 Lapangan Vinyl Pro 8mm</div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Mulai dari</span>
+                    <div class="font-bold text-white text-xs sm:text-base group-hover:text-lime-300 transition leading-tight">Lapangan Futsal Vinyl</div>
+                    <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5 truncate">3 Lapangan Vinyl Pro 8mm</div>
+                    <div class="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs">
+                        <span class="text-slate-400 text-[10px] sm:text-xs">Mulai dari</span>
                         <span class="font-mono font-bold text-lime-400">Rp 120.000<span class="text-[10px] font-sans font-normal text-slate-400">/jam</span></span>
                     </div>
                 </button>
 
                 <!-- Badminton -->
-                <button onclick="selectVenue('badminton')" id="tab-badminton" class="venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
-                    <div class="h-28 w-full rounded-xl overflow-hidden mb-3 relative bg-slate-950">
+                <button onclick="selectVenue('badminton')" id="tab-badminton" class="venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700">
+                    <div class="h-20 sm:h-28 w-full rounded-xl overflow-hidden mb-2 sm:mb-3 relative bg-slate-950">
                         <img src="assets/images/venue-badminton.jpg" alt="Lapangan Badminton BWF" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent"></div>
-                        <span class="absolute top-2 right-2 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-purple-400 text-slate-950">6 LINE BWF</span>
-                        <span class="absolute bottom-2 left-2.5 text-xs font-semibold text-white flex items-center gap-1.5">
+                        <span class="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-purple-400 text-slate-950">6 LINE BWF</span>
+                        <span class="absolute bottom-1.5 left-2 sm:bottom-2 sm:left-2.5 text-[10px] sm:text-xs font-semibold text-white flex items-center gap-1">
                             <i class="fa-solid fa-trophy text-purple-400"></i> Standar BWF
                         </span>
                     </div>
-                    <div class="font-bold text-white text-sm sm:text-base group-hover:text-lime-300 transition">Lapangan Badminton</div>
-                    <div class="text-xs text-slate-400 mt-0.5">6 Line Karpet Standar BWF</div>
-                    <div class="mt-3 pt-2.5 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400">Mulai dari</span>
+                    <div class="font-bold text-white text-xs sm:text-base group-hover:text-lime-300 transition leading-tight">Lapangan Badminton</div>
+                    <div class="text-[10px] sm:text-xs text-slate-400 mt-0.5 truncate">6 Line Karpet Standar BWF</div>
+                    <div class="mt-2 sm:mt-3 pt-2 sm:pt-2.5 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between text-[11px] sm:text-xs">
+                        <span class="text-slate-400 text-[10px] sm:text-xs">Mulai dari</span>
                         <span class="font-mono font-bold text-lime-400">Rp 65.000<span class="text-[10px] font-sans font-normal text-slate-400">/jam</span></span>
                     </div>
                 </button>
@@ -453,38 +454,38 @@
         </div>
 
         <!-- SELECTED VENUE HIGHLIGHT BANNER -->
-        <div id="venueDetailBanner" class="mb-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="venueDetailBanner" class="mb-5 sm:mb-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
             <!-- Populated dynamically via JS -->
         </div>
 
         <!-- WORKSPACE GRID: LEFT (DATE + TIME MATRIX + ADDONS) & RIGHT (STICKY BOOKING CART) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             <!-- LEFT 8 COLUMNS: DATE BAR + REAL-TIME COURT MATRIX + ADDONS -->
-            <div class="lg:col-span-8 space-y-7">
+            <div class="lg:col-span-8 space-y-5 sm:space-y-7">
                 
                 <!-- STEP 2: DATE SELECTOR BAR -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <h3 class="font-bold text-white flex items-center gap-2 text-base">
-                            <span class="w-7 h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-sm inline-flex items-center justify-center">2</span>
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4">
+                        <h3 class="font-bold text-white flex items-center gap-2 text-sm sm:text-base">
+                            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center shrink-0">2</span>
                             <span>Pilih Tanggal Main</span>
                         </h3>
-                        <div class="flex items-center gap-2">
-                            <label for="customDatePicker" class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1 text-lime-400"></i>Pilih Tanggal Lain:</label>
-                            <input type="date" id="customDatePicker" onchange="handleCustomDate(this.value)" class="bg-slate-800 border border-slate-700 text-white text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-lime-400 font-mono">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label for="customDatePicker" class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-calendar mr-1 text-lime-400"></i>Tanggal Lain:</label>
+                            <input type="date" id="customDatePicker" onchange="handleCustomDate(this.value)" class="bg-slate-800 border border-slate-700 text-white text-xs rounded-xl px-3 py-1.5 sm:py-2 focus:outline-none focus:border-lime-400 font-mono">
                         </div>
                     </div>
 
                     <!-- Quick Date Buttons -->
-                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="dateQuickButtons">
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5" id="dateQuickButtons">
                         <!-- Rendered via JS -->
                     </div>
                 </div>
 
                 <!-- STEP 3: INTERACTIVE REAL-TIME COURT VS HOURLY TIME SLOT MATRIX (07:00 - 23:00) -->
                 <div id="venue-matrix" class="relative -top-24"></div>
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
                         <div>
                             <h3 class="font-bold text-white flex items-center gap-2 text-base sm:text-lg">
@@ -541,63 +542,63 @@
                 </div>
 
                 <!-- STEP 4: ADD-ON EQUIPMENT RENTAL CHECKBOXES -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6">
-                    <div class="flex items-center justify-between mb-4">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3.5 sm:mb-4">
                         <div>
-                            <h3 class="font-bold text-white flex items-center gap-2 text-base sm:text-lg">
-                                <span class="w-7 h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-sm inline-flex items-center justify-center">4</span>
+                            <h3 class="font-bold text-white flex items-center gap-2 text-sm sm:text-lg">
+                                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-lime-400 text-slate-950 font-black text-xs sm:text-sm inline-flex items-center justify-center shrink-0">4</span>
                                 <span>Tambahan Sewa Perlengkapan & Dokumentasi (Opsional)</span>
                             </h3>
                             <p class="text-xs text-slate-400 mt-1">Perlengkapan disiapkan langsung di pinggir lapangan 10 menit sebelum jadwal main Anda dimulai.</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="addonsContainer">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5" id="addonsContainer">
                         <!-- Addon 1: Sewa Raket -->
-                        <label class="addon-card flex items-start gap-3.5 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
-                            <input type="checkbox" value="raket" onchange="toggleAddon('raket')" id="addon-raket" class="mt-1 w-4 h-4 accent-lime-400 rounded">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-sm text-white flex items-center gap-2"><i class="fa-solid fa-table-tennis-paddle-ball text-lime-400"></i> Sewa Raket Padel / Badminton</span>
-                                    <span class="text-xs font-mono font-bold text-lime-400">+Rp 35.000</span>
+                        <label class="addon-card flex items-start gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
+                            <input type="checkbox" value="raket" onchange="toggleAddon('raket')" id="addon-raket" class="mt-1 w-4 h-4 accent-lime-400 rounded shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5"><i class="fa-solid fa-table-tennis-paddle-ball text-lime-400"></i> Sewa Raket Padel / Badminton</span>
+                                    <span class="text-xs font-mono font-bold text-lime-400 whitespace-nowrap">+Rp 35.000</span>
                                 </div>
-                                <p class="text-xs text-slate-400 mt-1">Raket Carbon Pro + Grip Baru higienis siap pakai di lapangan.</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Raket Carbon Pro + Grip Baru higienis siap pakai di lapangan.</p>
                             </div>
                         </label>
 
                         <!-- Addon 2: Sewa Rompi Tim -->
-                        <label class="addon-card flex items-start gap-3.5 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
-                            <input type="checkbox" value="rompi" onchange="toggleAddon('rompi')" id="addon-rompi" class="mt-1 w-4 h-4 accent-lime-400 rounded">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-sm text-white flex items-center gap-2"><i class="fa-solid fa-shirt text-emerald-400"></i> Sewa Rompi Tim (2 Warna)</span>
-                                    <span class="text-xs font-mono font-bold text-lime-400">+Rp 25.000</span>
+                        <label class="addon-card flex items-start gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
+                            <input type="checkbox" value="rompi" onchange="toggleAddon('rompi')" id="addon-rompi" class="mt-1 w-4 h-4 accent-lime-400 rounded shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5"><i class="fa-solid fa-shirt text-emerald-400"></i> Sewa Rompi Tim (2 Warna)</span>
+                                    <span class="text-xs font-mono font-bold text-lime-400 whitespace-nowrap">+Rp 25.000</span>
                                 </div>
-                                <p class="text-xs text-slate-400 mt-1">1 Set isi 14 pcs rompi (Neon Green & Electric Blue) sudah laundry wangi.</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">1 Set isi 14 pcs rompi (Neon Green & Electric Blue) sudah laundry wangi.</p>
                             </div>
                         </label>
 
                         <!-- Addon 3: Sewa Fotografer -->
-                        <label class="addon-card flex items-start gap-3.5 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
-                            <input type="checkbox" value="fotografer" onchange="toggleAddon('fotografer')" id="addon-fotografer" class="mt-1 w-4 h-4 accent-lime-400 rounded">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-sm text-white flex items-center gap-2"><i class="fa-solid fa-camera text-amber-400"></i> Sewa Fotografer Lapangan</span>
-                                    <span class="text-xs font-mono font-bold text-lime-400">+Rp 150.000</span>
+                        <label class="addon-card flex items-start gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
+                            <input type="checkbox" value="fotografer" onchange="toggleAddon('fotografer')" id="addon-fotografer" class="mt-1 w-4 h-4 accent-lime-400 rounded shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5"><i class="fa-solid fa-camera text-amber-400"></i> Sewa Fotografer Lapangan</span>
+                                    <span class="text-xs font-mono font-bold text-lime-400 whitespace-nowrap">+Rp 150.000</span>
                                 </div>
-                                <p class="text-xs text-slate-400 mt-1">Kamera Mirrorless Telephoto + Minimal 60 Foto HD via Google Drive H+1.</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Kamera Mirrorless Telephoto + Minimal 60 Foto HD via Google Drive H+1.</p>
                             </div>
                         </label>
 
                         <!-- Addon 4: Air Mineral 1 Dus -->
-                        <label class="addon-card flex items-start gap-3.5 p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
-                            <input type="checkbox" value="air" onchange="toggleAddon('air')" id="addon-air" class="mt-1 w-4 h-4 accent-lime-400 rounded">
-                            <div class="flex-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-bold text-sm text-white flex items-center gap-2"><i class="fa-solid fa-bottle-water text-sky-400"></i> Air Mineral 1 Dus (24 Botol)</span>
-                                    <span class="text-xs font-mono font-bold text-lime-400">+Rp 45.000</span>
+                        <label class="addon-card flex items-start gap-2.5 sm:gap-3.5 p-3 sm:p-4 rounded-xl border border-slate-800 bg-slate-950/60 hover:border-lime-500/40 cursor-pointer transition select-none">
+                            <input type="checkbox" value="air" onchange="toggleAddon('air')" id="addon-air" class="mt-1 w-4 h-4 accent-lime-400 rounded shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1">
+                                    <span class="font-bold text-xs sm:text-sm text-white flex items-center gap-1.5"><i class="fa-solid fa-bottle-water text-sky-400"></i> Air Mineral 1 Dus (24 Botol)</span>
+                                    <span class="text-xs font-mono font-bold text-lime-400 whitespace-nowrap">+Rp 45.000</span>
                                 </div>
-                                <p class="text-xs text-slate-400 mt-1">Disajikan dalam Coolbox es batu di bench pemain.</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400 mt-1">Disajikan dalam Coolbox es batu di bench pemain.</p>
                             </div>
                         </label>
                     </div>
@@ -605,12 +606,12 @@
             </div>
 
             <!-- RIGHT 4 COLUMNS: STICKY BOOKING SUMMARY & INSTANT QRIS CHECKOUT -->
-            <div class="lg:col-span-4 lg:sticky lg:top-32" id="booking-summary-panel">
-                <div class="bg-slate-900 border-2 border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="lg:col-span-4 lg:sticky lg:top-24" id="booking-summary-panel">
+                <div class="bg-slate-900 border-2 border-slate-800 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
                     <!-- Header -->
-                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-5 border-b border-slate-700/80 flex items-center justify-between">
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 p-4 sm:p-5 border-b border-slate-700/80 flex items-center justify-between">
                         <div>
-                            <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
                                 <i class="fa-solid fa-receipt text-lime-400"></i> Ringkasan Booking
                             </h3>
                             <p class="text-xs text-slate-400" id="summaryDateLabel">Tanggal dipilih: Hari Ini</p>
@@ -620,7 +621,7 @@
                         </button>
                     </div>
 
-                    <div class="p-5 space-y-5">
+                    <div class="p-4 sm:p-5 space-y-4 sm:space-y-5">
                         <!-- Selected Slots List -->
                         <div>
                             <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center justify-between">
@@ -730,24 +731,24 @@
         </div>
 
         <!-- COMMUNITY SPARRING / MABAR BOARD SECTION -->
-        <section id="sparring-section" class="mt-14 pt-10 border-t border-slate-800/80">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <section id="sparring-section" class="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
                 <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-lime-400">FITUR KOMUNITAS OLAHRAGA</span>
-                    <h2 class="font-display text-2xl font-bold text-white mt-1">Papan Sparring & Open Play Mabar Minggu Ini</h2>
+                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-lime-400">FITUR KOMUNITAS OLAHRAGA</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-1">Papan Sparring & Open Play Mabar Minggu Ini</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">Tim yang sudah booking lapangan dan membuka undangan tanding persahabatan / patungan sewa lapangan.</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sparringCardsGrid">
                 <!-- Card 1 -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="bg-lime-400/15 text-lime-300 border border-lime-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Padel Open Play</span>
-                            <span class="text-slate-400 font-mono">Malam Ini • 19:00 - 21:00</span>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2.5 sm:mb-3">
+                            <span class="bg-lime-400/15 text-lime-300 border border-lime-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 text-[11px] sm:text-xs"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Padel Open Play</span>
+                            <span class="text-slate-400 font-mono text-[11px]">Malam Ini • 19:00 - 21:00</span>
                         </div>
-                        <h4 class="font-bold text-white text-base">Padel Vibes Jaksel (Upper Beginner)</h4>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Padel Vibes Jaksel (Upper Beginner)</h4>
                         <p class="text-xs text-slate-400 mt-1">Padel Court A Panoramic • Kurang 2 pemain lagi untuk Americano Mix Match. Raket tersedia.</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
@@ -759,13 +760,13 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="bg-emerald-400/15 text-emerald-300 border border-emerald-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5"><i class="fa-regular fa-futbol"></i> Cari Lawan Sparring</span>
-                            <span class="text-slate-400 font-mono">Besok • 20:00 - 22:00</span>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2.5 sm:mb-3">
+                            <span class="bg-emerald-400/15 text-emerald-300 border border-emerald-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 text-[11px] sm:text-xs"><i class="fa-regular fa-futbol"></i> Cari Lawan Sparring</span>
+                            <span class="text-slate-400 font-mono text-[11px]">Besok • 20:00 - 22:00</span>
                         </div>
-                        <h4 class="font-bold text-white text-base">Garuda Muda FC (Fun Match 7v7)</h4>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Garuda Muda FC (Fun Match 7v7)</h4>
                         <p class="text-xs text-slate-400 mt-1">Mini Soccer FIFA Pitch 1 • Cari lawan sparring santai, sudah termasuk wasit & fotografer lapangan.</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
@@ -777,13 +778,13 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs mb-3">
-                            <span class="bg-purple-400/15 text-purple-300 border border-purple-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5"><i class="fa-solid fa-trophy"></i> Mabar Badminton</span>
-                            <span class="text-slate-400 font-mono">Sabtu • 09:00 - 12:00</span>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs mb-2.5 sm:mb-3">
+                            <span class="bg-purple-400/15 text-purple-300 border border-purple-500/30 font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1.5 text-[11px] sm:text-xs"><i class="fa-solid fa-trophy"></i> Mabar Badminton</span>
+                            <span class="text-slate-400 font-mono text-[11px]">Sabtu • 09:00 - 12:00</span>
                         </div>
-                        <h4 class="font-bold text-white text-base">PB Djarum Muda Komunitas</h4>
+                        <h4 class="font-bold text-white text-sm sm:text-base">PB Djarum Muda Komunitas</h4>
                         <p class="text-xs text-slate-400 mt-1">Line 1 & Line 2 Karpet BWF • Sudah termasuk shuttlecock Yonex AS-30 sepuasnya + air mineral.</p>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
@@ -797,11 +798,11 @@
         </section>
 
         <!-- FACILITIES & PRICE TABLE SECTION -->
-        <section id="fasilitas-section" class="mt-14 pt-10 border-t border-slate-800/80">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5 space-y-4">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-lime-400">STANDAR INTERNASIONAL</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Kenapa Komunitas & Korporat Memilih ArenaKita?</h2>
+        <section id="fasilitas-section" class="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-slate-800/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+                <div class="lg:col-span-5 space-y-3.5 sm:space-y-4">
+                    <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-lime-400">STANDAR INTERNASIONAL</span>
+                    <h2 class="font-display text-xl sm:text-3xl font-bold text-white">Kenapa Komunitas & Korporat Memilih ArenaKita?</h2>
                     <p class="text-sm text-slate-400 leading-relaxed">
                         Seluruh lapangan kami dirawat setiap hari dengan standar turnamen profesional, pencahayaan anti-silau, dan ruang ganti ber-AC dengan shower air hangat.
                     </p>
@@ -831,12 +832,12 @@
 
                 <!-- Price Comparison Table -->
                 <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-                    <div class="p-4 sm:p-5 bg-slate-800/60 border-b border-slate-800 flex items-center justify-between">
+                    <div class="p-3.5 sm:p-5 bg-slate-800/60 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <h3 class="font-bold text-white text-sm sm:text-base"><i class="fa-solid fa-tags text-lime-400 mr-2"></i>Daftar Tarif Sewa Lapangan per Jam</h3>
-                        <span class="text-xs text-slate-400">Harga transparan • Bisa DP 50%</span>
+                        <span class="text-[11px] sm:text-xs text-slate-400">Harga transparan • Bisa DP 50%</span>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <table class="w-full min-w-[460px] text-left border-collapse text-xs sm:text-sm">
                             <thead>
                                 <tr class="border-b border-slate-800 text-slate-400 bg-slate-950/40">
                                     <th class="p-3.5 font-semibold">Cabang Lapangan</th>
@@ -875,96 +876,96 @@
 
     <!-- ULASAN MEMBER & FOTO PENGUNJUNG -->
         <!-- 04. VIDEO AKSI & STANDAR VENUE OLAHRAGA -->
-    <section id="video-venue" class="bg-arena-navy py-16 border-t border-slate-800/80">
+    <section id="video-venue" class="bg-arena-navy py-10 sm:py-16 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-slate-800">
                 <div>
-                    <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-lime-400 font-bold mb-2 bg-slate-900 px-3 py-1 border border-lime-400/30">
+                    <span class="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs uppercase tracking-widest text-lime-400 font-bold mb-2 bg-slate-900 px-2.5 sm:px-3 py-1 border border-lime-400/30">
                         <span class="w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
                         // 04. AKSI PERTANDINGAN & STANDAR KELAYAKAN VENUE
                     </span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">
+                    <h2 class="font-display text-xl sm:text-3xl lg:text-4xl font-bold text-white mt-1">
                         Aksi Lapangan &amp; Standar Kelas Turnamen
                     </h2>
                 </div>
-                <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
                     Lihat langsung atmosfer permainan di ArenaKita: kualitas pantulan bola di court padel panoramic dan empuknya rumput sintetis mini soccer berstandar FIFA.
                 </p>
             </div>
 
             <!-- Video Switcher Buttons -->
-            <div class="flex flex-wrap gap-3 mb-8">
+            <div class="flex flex-wrap gap-2 sm:gap-3 mb-5 sm:mb-8">
                 <button type="button" id="btnVenueSoccer" data-video="soccer"
-                    class="venue-video-btn active px-5 py-3 rounded-xl border border-lime-400 bg-lime-400/20 text-white font-mono text-xs sm:text-sm font-bold flex items-center gap-2.5 transition">
+                    class="venue-video-btn active px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-lime-400 bg-lime-400/20 text-white font-mono text-[11px] sm:text-sm font-bold flex items-center gap-2 transition">
                     <i class="fa-solid fa-futbol text-lime-400"></i>
-                    <span>AKSI 1: Mini Soccer Rumput Sintetis FIFA &amp; Futsal Vinyl</span>
+                    <span>AKSI 1: Mini Soccer FIFA &amp; Futsal Vinyl</span>
                 </button>
                 <button type="button" id="btnVenuePadel" data-video="padel"
-                    class="venue-video-btn px-5 py-3 rounded-xl border border-slate-700 bg-arena-card text-slate-300 hover:border-slate-500 font-mono text-xs sm:text-sm font-bold flex items-center gap-2.5 transition">
+                    class="venue-video-btn px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-700 bg-arena-card text-slate-300 hover:border-slate-500 font-mono text-[11px] sm:text-sm font-bold flex items-center gap-2 transition">
                     <i class="fa-solid fa-table-tennis-paddle-ball text-emerald-400"></i>
-                    <span>AKSI 2: Padel Panoramic Court &amp; Badminton BWF</span>
+                    <span>AKSI 2: Padel Panoramic &amp; Badminton BWF</span>
                 </button>
             </div>
 
             <!-- Video Player Card Container -->
             <div class="border border-slate-700/80 bg-arena-card rounded-2xl overflow-hidden shadow-2xl">
                 <!-- Top Status Bar -->
-                <div class="bg-slate-950 px-6 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                    <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-lime-400/20 text-lime-400 border border-lime-400/40 text-[11px] font-bold uppercase rounded-md">
+                <div class="bg-slate-950 px-3.5 sm:px-6 py-2.5 sm:py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 sm:gap-3 font-mono text-[11px] sm:text-xs">
+                    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                        <span class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 bg-lime-400/20 text-lime-400 border border-lime-400/40 text-[10px] sm:text-[11px] font-bold uppercase rounded-md shrink-0">
                             <span class="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span> LIVE ACTION
                         </span>
-                        <span class="text-slate-200 font-bold" id="venueVideoTitleBadge">MINI SOCCER RUMPUT SINTETIS 50MM // FIFA QUALITY</span>
+                        <span class="text-slate-200 font-bold truncate" id="venueVideoTitleBadge">MINI SOCCER RUMPUT SINTETIS 50MM // FIFA QUALITY</span>
                     </div>
-                    <div class="flex items-center gap-4 text-slate-400 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-400 text-[10px] sm:text-[11px]">
                         <span><i class="fa-solid fa-lightbulb text-lime-400 mr-1"></i> 500 Lux Stadium Lighting</span>
                         <span><i class="fa-solid fa-shield text-lime-400 mr-1"></i> Standar Federasi Resmi</span>
                     </div>
                 </div>
 
                 <!-- Video Element with Controls -->
-                <div class="relative aspect-video max-h-[500px] w-full bg-black overflow-hidden flex items-center justify-center">
+                <div class="relative aspect-video max-h-60 sm:max-h-[500px] w-full bg-black overflow-hidden flex items-center justify-center">
                     <video id="venueVideoPlayer" autoplay loop muted playsinline class="w-full h-full object-cover">
                         <source id="venueVideoSource" src="assets/videos/video-soccer.mp4" type="video/mp4">
                         Browser Anda tidak mendukung pemutar video MP4.
                     </video>
 
                     <!-- Overlay Controls (Play/Pause, Sound Toggle) -->
-                    <div class="absolute bottom-4 right-4 flex items-center gap-2 z-10">
+                    <div class="absolute bottom-2.5 sm:bottom-4 right-2.5 sm:right-4 flex items-center gap-2 z-10">
                         <button type="button" id="venueTogglePlayBtn" aria-label="Play atau Pause Video"
-                            class="w-10 h-10 rounded-full bg-slate-950/80 hover:bg-lime-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition shadow-lg backdrop-blur-sm">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-950/80 hover:bg-lime-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition shadow-lg backdrop-blur-sm">
                             <i class="fa-solid fa-pause text-xs" id="venuePlayIcon"></i>
                         </button>
                         <button type="button" id="venueToggleMuteBtn" aria-label="Nyalakan atau Matikan Suara"
-                            class="w-10 h-10 rounded-full bg-slate-950/80 hover:bg-lime-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition shadow-lg backdrop-blur-sm">
+                            class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-950/80 hover:bg-lime-500 hover:text-slate-950 text-white border border-slate-700 flex items-center justify-center transition shadow-lg backdrop-blur-sm">
                             <i class="fa-solid fa-volume-xmark text-xs" id="venueMuteIcon"></i>
                         </button>
                     </div>
 
                     <!-- Watermark Tag -->
-                    <div class="absolute top-4 left-4 bg-slate-950/85 backdrop-blur-sm px-3.5 py-1.5 rounded-lg border border-slate-700 text-[11px] font-mono text-lime-400 font-bold flex items-center gap-2">
+                    <div class="absolute top-2.5 sm:top-4 left-2.5 sm:left-4 bg-slate-950/85 backdrop-blur-sm px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-lg border border-slate-700 text-[10px] sm:text-[11px] font-mono text-lime-400 font-bold flex items-center gap-1.5 sm:gap-2">
                         <i class="fa-solid fa-trophy"></i>
                         <span>DOKUMENTASI ASLI ARENAKITA SPORT CENTER</span>
                     </div>
                 </div>
 
                 <!-- Structured Method Breakdown Underneath Video -->
-                <div class="p-6 sm:p-8 bg-arena-card border-t border-slate-800">
-                    <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="p-4 sm:p-8 bg-arena-card border-t border-slate-800">
+                    <div class="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <span class="font-mono text-xs text-lime-400 font-bold uppercase" id="venuePhaseTag">SPESIFIKASI VENUE // MINI SOCCER &amp; FUTSAL VINYL</span>
-                            <h3 class="font-display text-xl sm:text-2xl text-white font-bold mt-0.5" id="venueHeadingTitle">Standar Fasilitas Unggulan Lapangan ArenaKita</h3>
+                            <span class="font-mono text-[11px] sm:text-xs text-lime-400 font-bold uppercase" id="venuePhaseTag">SPESIFIKASI VENUE // MINI SOCCER &amp; FUTSAL VINYL</span>
+                            <h3 class="font-display text-lg sm:text-2xl text-white font-bold mt-0.5" id="venueHeadingTitle">Standar Fasilitas Unggulan Lapangan ArenaKita</h3>
                         </div>
-                        <span class="font-mono text-xs text-slate-400 bg-slate-900 px-3 py-1 border border-slate-800 rounded-lg">Fasilitas Resmi 2026</span>
+                        <span class="font-mono text-xs text-slate-400 bg-slate-900 px-3 py-1 border border-slate-800 rounded-lg self-start sm:self-auto">Fasilitas Resmi 2026</span>
                     </div>
 
                     <!-- Dynamic Steps Grid -->
-                    <div class="grid sm:grid-cols-3 gap-4" id="venueStepsContainer">
+                    <div class="grid sm:grid-cols-3 gap-3 sm:gap-4" id="venueStepsContainer">
                         <!-- Step 1 -->
-                        <div class="bg-slate-950/70 p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="font-mono text-2xl font-bold text-lime-400">01</span>
+                        <div class="bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
+                            <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                                <span class="font-mono text-xl sm:text-2xl font-bold text-lime-400">01</span>
                                 <span class="font-mono text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">RUMPUT FIFA</span>
                             </div>
                             <h4 class="font-bold text-white text-sm mb-1.5">Monofilament 50mm &amp; Infill Karet</h4>
@@ -974,9 +975,9 @@
                         </div>
 
                         <!-- Step 2 -->
-                        <div class="bg-slate-950/70 p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="font-mono text-2xl font-bold text-lime-400">02</span>
+                        <div class="bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
+                            <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                                <span class="font-mono text-xl sm:text-2xl font-bold text-lime-400">02</span>
                                 <span class="font-mono text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-2 py-0.5 rounded">LIGHTING</span>
                             </div>
                             <h4 class="font-bold text-white text-sm mb-1.5">Floodlight 500 Lux Anti-Glare</h4>
@@ -986,9 +987,9 @@
                         </div>
 
                         <!-- Step 3 -->
-                        <div class="bg-slate-950/70 p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="font-mono text-2xl font-bold text-lime-400">03</span>
+                        <div class="bg-slate-950/70 p-4 sm:p-5 rounded-xl border border-slate-800 relative group hover:border-lime-400/50 transition">
+                            <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                                <span class="font-mono text-xl sm:text-2xl font-bold text-lime-400">03</span>
                                 <span class="font-mono text-[10px] bg-slate-800 text-lime-400 border border-slate-700 px-2 py-0.5 rounded">FASILITAS</span>
                             </div>
                             <h4 class="font-bold text-white text-sm mb-1.5">Kamar Mandi Air Hangat &amp; Locker</h4>
@@ -1003,35 +1004,35 @@
     </section>
 
     <!-- 05. ULASAN MEMBER & FOTO PENGUNJUNG (CAROUSEL SLIDER) -->
-    <section id="ulasan-member" class="bg-arena-dark court-grid-bg py-16 border-t border-slate-800/80">
+    <section id="ulasan-member" class="bg-arena-dark court-grid-bg py-10 sm:py-16 border-t border-slate-800/80 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Header & Navigation Buttons -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-6 border-b border-slate-800">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 pb-4 sm:pb-6 border-b border-slate-800">
                 <div>
-                    <span class="font-mono text-xs text-lime-400 uppercase tracking-wider block mb-1">// 05. DOKUMENTASI AKTUAL &amp; BUKTI NYATA</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Ulasan Member &amp; Foto <span class="text-lime-400">Pengunjung Lapangan</span></h2>
+                    <span class="font-mono text-[11px] sm:text-xs text-lime-400 uppercase tracking-wider block mb-1">// 05. DOKUMENTASI AKTUAL &amp; BUKTI NYATA</span>
+                    <h2 class="font-display text-xl sm:text-3xl lg:text-4xl font-bold text-white mt-1">Ulasan Member &amp; Foto <span class="text-lime-400">Pengunjung Lapangan</span></h2>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="text-xs font-mono text-slate-400 mr-2 hidden sm:inline">Geser ulasan:</span>
                     <button type="button" id="venueReviewPrevBtn" aria-label="Ulasan sebelumnya"
-                        class="w-10 h-10 rounded-xl border border-slate-700 bg-arena-card hover:bg-lime-400 hover:text-slate-950 text-white flex items-center justify-center transition shadow-sm">
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-700 bg-arena-card hover:bg-lime-400 hover:text-slate-950 text-white flex items-center justify-center transition shadow-sm">
                         <i class="fa-solid fa-arrow-left text-sm"></i>
                     </button>
                     <button type="button" id="venueReviewNextBtn" aria-label="Ulasan berikutnya"
-                        class="w-10 h-10 rounded-xl border border-slate-700 bg-arena-card hover:bg-lime-400 hover:text-slate-950 text-white flex items-center justify-center transition shadow-sm">
+                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-700 bg-arena-card hover:bg-lime-400 hover:text-slate-950 text-white flex items-center justify-center transition shadow-sm">
                         <i class="fa-solid fa-arrow-right text-sm"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Carousel Viewport -->
-            <div class="overflow-hidden" id="venueReviewWrap">
+            <div class="overflow-hidden w-full" id="venueReviewWrap">
                 <div class="flex gap-6 transition-transform duration-500 ease-out" id="venueReviewTrack">
                     
                     <!-- Slide 1 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-padel.jpg" alt="Foto Pengunjung Padel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-lime-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Padel Panoramic 1</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1057,7 +1058,7 @@
                     <!-- Slide 2 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-futsal.jpg" alt="Foto Turnamen Futsal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-emerald-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Futsal Vinyl 2</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1083,7 +1084,7 @@
                     <!-- Slide 3 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-soccer.jpg" alt="Foto Mini Soccer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-amber-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Mini Soccer FIFA</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">4.9</span>
@@ -1109,7 +1110,7 @@
                     <!-- Slide 4 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-badminton.jpg" alt="Foto Badminton" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-sky-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Badminton BWF</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1135,7 +1136,7 @@
                     <!-- Slide 5 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-sparring.jpg" alt="Foto Sparring Mini Soccer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-lime-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Sparring Malam</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1161,7 +1162,7 @@
                     <!-- Slide 6 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-trophy.jpg" alt="Foto Trofi Turnamen" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-amber-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Turnamen Futsal</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1187,7 +1188,7 @@
                     <!-- Slide 7 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-nightgame.jpg" alt="Foto Badminton Night Game" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-sky-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">Badminton Prime</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">4.9</span>
@@ -1213,7 +1214,7 @@
                     <!-- Slide 8 -->
                     <div class="venue-review-slide w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] shrink-0 bg-arena-card border border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between group">
                         <div>
-                            <div class="relative h-44 overflow-hidden">
+                            <div class="relative h-40 sm:h-44 overflow-hidden">
                                 <img src="assets/images/rev-community.jpg" alt="Foto Padel Community" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                                 <span class="absolute bottom-2 left-2 bg-slate-950/85 text-lime-400 text-[10px] font-mono px-2.5 py-1 rounded-lg">After-Work Padel</span>
                                 <span class="absolute top-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-mono font-bold px-2 py-0.5 rounded">5.0</span>
@@ -1247,15 +1248,15 @@
     </section>
 
     <!-- FAQ (PERTANYAAN YANG SERING DITANYAKAN) -->
-    <section id="faq" class="bg-arena-navy py-16 border-t border-slate-800/80">
+    <section id="faq" class="bg-arena-navy py-10 sm:py-16 border-t border-slate-800/80">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-10">
-                <span class="font-mono text-xs text-lime-400 uppercase tracking-wider">Informasi Booking</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Pertanyaan yang Sering Ditanyakan</h2>
+            <div class="text-center mb-7 sm:mb-10">
+                <span class="font-mono text-[11px] sm:text-xs text-lime-400 uppercase tracking-wider">Informasi Booking</span>
+                <h2 class="font-display text-xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 sm:mt-2">Pertanyaan yang Sering Ditanyakan</h2>
             </div>
 
             <div class="space-y-3">
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition" open>
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition" open>
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>1. Apakah bisa reschedule atau batal setelah bayar DP?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1265,7 +1266,7 @@
                     </p>
                 </details>
 
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition">
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>2. Berapa minimal DP untuk mengunci slot jadwal?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1275,7 +1276,7 @@
                     </p>
                 </details>
 
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition">
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>3. Apa saja fasilitas yang tersedia di venue?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1285,7 +1286,7 @@
                     </p>
                 </details>
 
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition">
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>4. Kenapa harga malam (prime time) lebih mahal?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1295,7 +1296,7 @@
                     </p>
                 </details>
 
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition">
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>5. Bagaimana cara menggunakan E-Tiket QR saat datang ke venue?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1305,7 +1306,7 @@
                     </p>
                 </details>
 
-                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-5 open:border-lime-500/50 transition">
+                <details class="group bg-arena-card border border-slate-700/80 rounded-xl p-4 sm:p-5 open:border-lime-500/50 transition">
                     <summary class="flex items-center justify-between cursor-pointer font-bold text-sm text-white list-none">
                         <span>6. Apakah bisa sewa lapangan untuk turnamen atau acara perusahaan?</span>
                         <span class="font-mono text-xs px-2 py-0.5 bg-slate-800 rounded group-open:bg-lime-500 group-open:text-slate-950 transition">+</span>
@@ -1320,17 +1321,17 @@
 
     <!-- FOOTER -->
         <!-- FOOTER ARENAKITA SPORT CENTER -->
-    <footer id="kontak-footer" class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-16 text-xs">
+    <footer id="kontak-footer" class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-10 sm:mt-16 text-xs">
         <!-- 1. Top Modern Venue CTA Banner -->
-        <div class="border-b border-slate-800 bg-gradient-to-r from-slate-950 via-emerald-950/40 to-slate-950 py-10">
+        <div class="border-b border-slate-800 bg-gradient-to-r from-slate-950 via-emerald-950/40 to-slate-950 py-8 sm:py-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
                     <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-semibold mb-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-mono font-semibold mb-2.5 sm:mb-3">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span>Booking Online Lapangan (07:00 – 23:00 WIB)</span>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        <h3 class="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
                             Kunci Jadwal Main Tim Anda Sekarang
                         </h3>
                         <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed font-sans">
@@ -1447,16 +1448,16 @@
     <!-- ======================================================================= -->
     <!-- MODAL 1: QRIS PAYMENT SIMULATOR & OFFICIAL E-TICKET GENERATOR -->
     <!-- ======================================================================= -->
-    <div id="qrisModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-slate-700 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl my-8 relative">
+    <div id="qrisModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-slate-700 rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl my-auto relative">
             
             <!-- Modal Top Close -->
-            <button onclick="closeQrisModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center z-10">
+            <button onclick="closeQrisModal()" class="absolute top-3.5 right-3.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center z-10">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <!-- STEP A: QRIS PAYMENT SCREEN -->
-            <div id="modalStepPayment" class="p-6 sm:p-7">
+            <div id="modalStepPayment" class="p-4 sm:p-7">
                 <div class="flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-wider text-lime-400 mb-1">
                     <i class="fa-solid fa-shield-check"></i> GERBANG PEMBAYARAN OTOMATIS QRIS
                 </div>
@@ -1522,7 +1523,7 @@
             </div>
 
             <!-- STEP B: OFFICIAL E-TICKET BOOKING RESMI -->
-            <div id="modalStepTicket" class="hidden p-6 sm:p-7">
+            <div id="modalStepTicket" class="hidden p-4 sm:p-7">
                 <div class="text-center mb-4">
                     <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-2xl mb-2">
                         <i class="fa-solid fa-check-double"></i>
@@ -1862,9 +1863,9 @@
                 const btn = document.getElementById(`tab-${id}`);
                 if (!btn) return;
                 if (id === venueId) {
-                    btn.className = 'venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-gradient-to-br from-slate-800 to-slate-900 border-lime-400 shadow-lg shadow-lime-500/10';
+                    btn.className = 'venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-gradient-to-br from-slate-800 to-slate-900 border-lime-400 shadow-lg shadow-lime-500/10';
                 } else {
-                    btn.className = 'venue-tab text-left p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700';
+                    btn.className = 'venue-tab text-left p-2.5 sm:p-3.5 rounded-2xl border-2 transition-all relative overflow-hidden group bg-slate-900/90 border-slate-800 hover:border-slate-700';
                 }
             });
 
@@ -1963,14 +1964,14 @@
                     if (bookedBy) {
                         totalBooked++;
                         return `
-                            <div class="slot-card rounded-xl p-3 bg-rose-950/25 border border-rose-500/30 opacity-80 cursor-not-allowed flex flex-col justify-between select-none">
-                                <div class="flex items-center justify-between text-[11px]">
+                            <div class="slot-card rounded-xl p-2.5 sm:p-3 bg-rose-950/25 border border-rose-500/30 opacity-80 cursor-not-allowed flex flex-col justify-between select-none">
+                                <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
                                     <span class="font-mono font-bold text-rose-300">${h.label}</span>
-                                    <span class="bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded text-[10px] font-bold">PENUH</span>
+                                    <span class="bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold">PENUH</span>
                                 </div>
-                                <div class="my-1.5 text-xs font-bold text-slate-400 line-through">${formatRupiah(price)}</div>
-                                <div class="text-[11px] font-semibold text-rose-400 truncate flex items-center gap-1" title="Booked: ${bookedBy}">
-                                    <i class="fa-solid fa-lock text-[10px]"></i> Booked: ${bookedBy}
+                                <div class="my-1 sm:my-1.5 text-xs font-bold text-slate-400 line-through">${formatRupiah(price)}</div>
+                                <div class="text-[10px] sm:text-[11px] font-semibold text-rose-400 truncate flex items-center gap-1" title="Booked: ${bookedBy}">
+                                    <i class="fa-solid fa-lock text-[9px] shrink-0"></i> <span class="truncate">${bookedBy}</span>
                                 </div>
                             </div>
                         `;
@@ -1981,14 +1982,14 @@
                     if (isSelected) {
                         return `
                             <button type="button" onclick="toggleSlotSelection('${v.id}', '${court.id}', '${dateObj.iso}', ${h.start})"
-                                class="slot-card slot-selected text-left rounded-xl p-3 bg-gradient-to-br from-amber-400/25 via-amber-500/20 to-sky-500/20 border-2 border-amber-400 flex flex-col justify-between cursor-pointer">
-                                <div class="flex items-center justify-between text-[11px]">
+                                class="slot-card slot-selected text-left rounded-xl p-2.5 sm:p-3 bg-gradient-to-br from-amber-400/25 via-amber-500/20 to-sky-500/20 border-2 border-amber-400 flex flex-col justify-between cursor-pointer">
+                                <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
                                     <span class="font-mono font-extrabold text-white">${h.label}</span>
-                                    <span class="bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded text-[10px] font-extrabold">DIPILIH</span>
+                                    <span class="bg-amber-400 text-slate-950 px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-extrabold">DIPILIH</span>
                                 </div>
-                                <div class="my-1.5 text-sm font-extrabold text-amber-300">${formatRupiah(price)}</div>
-                                <div class="text-[11px] font-bold text-white flex items-center justify-between">
-                                    <span><i class="fa-solid fa-circle-check text-amber-400 mr-1"></i> Dipilih Anda</span>
+                                <div class="my-1 sm:my-1.5 text-xs sm:text-sm font-extrabold text-amber-300">${formatRupiah(price)}</div>
+                                <div class="text-[10px] sm:text-[11px] font-bold text-white flex items-center justify-between">
+                                    <span><i class="fa-solid fa-circle-check text-amber-400 mr-1"></i> Dipilih</span>
                                     <span class="text-[10px] underline text-amber-200">Batal</span>
                                 </div>
                             </button>
@@ -1997,16 +1998,16 @@
 
                     return `
                         <button type="button" onclick="toggleSlotSelection('${v.id}', '${court.id}', '${dateObj.iso}', ${h.start})"
-                            class="slot-card slot-available text-left rounded-xl p-3 bg-emerald-950/25 hover:bg-emerald-900/40 border border-emerald-500/40 hover:border-lime-400 flex flex-col justify-between cursor-pointer group">
-                            <div class="flex items-center justify-between text-[11px]">
+                            class="slot-card slot-available text-left rounded-xl p-2.5 sm:p-3 bg-emerald-950/25 hover:bg-emerald-900/40 border border-emerald-500/40 hover:border-lime-400 flex flex-col justify-between cursor-pointer group">
+                            <div class="flex items-center justify-between gap-1 text-[10px] sm:text-[11px]">
                                 <span class="font-mono font-bold text-white group-hover:text-lime-300">${h.label}</span>
                                 ${h.isPrime 
                                     ? '<span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded text-[9px] font-bold">PRIME</span>' 
                                     : '<span class="bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded text-[9px] font-bold">SIANG</span>'}
                             </div>
-                            <div class="my-1.5 text-sm font-extrabold text-emerald-400 group-hover:text-lime-300">${formatRupiah(price)}</div>
-                            <div class="text-[11px] font-semibold text-emerald-300 flex items-center justify-between">
-                                <span><span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1"></span>Tersedia</span>
+                            <div class="my-1 sm:my-1.5 text-xs sm:text-sm font-extrabold text-emerald-400 group-hover:text-lime-300">${formatRupiah(price)}</div>
+                            <div class="text-[10px] sm:text-[11px] font-semibold text-emerald-300 flex items-center justify-between">
+                                <span><span class="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 mr-1"></span>Tersedia</span>
                                 <span class="text-[10px] text-lime-400 opacity-0 group-hover:opacity-100 transition font-bold">+ Pilih</span>
                             </div>
                         </button>
@@ -2014,15 +2015,15 @@
                 }).join('');
 
                 return `
-                    <div class="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-800">
-                            <div class="flex items-center gap-2.5">
-                                <span class="w-3 h-3 rounded-full bg-lime-400"></span>
-                                <h4 class="font-display font-bold text-base text-white">${court.name}</h4>
+                    <div class="bg-slate-950/60 border border-slate-800/90 rounded-2xl p-3 sm:p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 sm:pb-3 mb-3 sm:mb-3.5 border-b border-slate-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-lime-400 shrink-0"></span>
+                                <h4 class="font-display font-bold text-sm sm:text-base text-white">${court.name}</h4>
                             </div>
-                            <span class="text-xs text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800">${court.surface}</span>
+                            <span class="text-[11px] sm:text-xs text-slate-400 bg-slate-900 px-2.5 py-1 rounded-lg border border-slate-800 self-start sm:self-auto">${court.surface}</span>
                         </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-2.5">
                             ${slotsHtml}
                         </div>
                     </div>
@@ -2607,9 +2608,9 @@
             if (currentVenueSlide < 0) currentVenueSlide = 0;
 
             const firstSlide = venueReviewSlides[0];
-            const slideWidth = firstSlide.offsetWidth;
-            const gap = 24;
-            const moveX = currentVenueSlide * (slideWidth + gap);
+            const slideWidth = firstSlide.getBoundingClientRect().width;
+            const computedGap = parseFloat(window.getComputedStyle(venueReviewTrack).gap) || 24;
+            const moveX = currentVenueSlide * (slideWidth + computedGap);
 
             venueReviewTrack.style.transform = `translateX(-${moveX}px)`;
 

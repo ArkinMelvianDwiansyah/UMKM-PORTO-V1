@@ -50,29 +50,35 @@
   </script>
   <style>
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       scroll-behavior: smooth;
+    }
+    #mobileDrawer:not(.translate-x-full) {
+      visibility: visible !important;
     }
   </style>
 </head>
 <body class="bg-concrete-950 text-slate-200 font-sans antialiased selection:bg-safety-500 selection:text-concrete-950 min-h-screen flex flex-col">
 
   <!-- Top Demo Bar (Quality Rule #1) -->
-  <aside class="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-semibold tracking-wide flex flex-wrap items-center justify-between border-b border-amber-600 z-50">
-    <div class="flex items-center gap-2">
-      <span class="bg-slate-950 text-amber-400 px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider">Demo B2B</span>
-      <span>Contoh Tampilan Portofolio Corporate Kontraktor Sipil — <strong>JalaninWeb</strong> (Data &amp; Entitas Fiktif)</span>
+  <aside class="bg-amber-500 text-slate-950 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold tracking-wide flex items-center justify-between gap-2 border-b border-amber-600 z-50">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <span class="bg-slate-950 text-amber-400 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono uppercase tracking-wider shrink-0">Demo B2B</span>
+      <span class="hidden sm:inline">Contoh Tampilan Portofolio Corporate Kontraktor Sipil — <strong>JalaninWeb</strong> (Data &amp; Entitas Fiktif)</span>
+      <span class="sm:hidden truncate font-medium">Sipil &bull; <strong>JalaninWeb</strong></span>
     </div>
-    <a href="../../index.html" class="inline-flex items-center gap-1.5 underline hover:text-slate-900 font-bold ml-auto sm:ml-0">
-      <i class="fa-solid fa-arrow-left"></i> Kembali ke Katalog Portofolio
+    <a href="../../index.html" class="inline-flex items-center gap-1 sm:gap-1.5 underline hover:text-slate-900 font-bold shrink-0 whitespace-nowrap">
+      <i class="fa-solid fa-arrow-left text-[9px] sm:text-[10px]"></i>
+      <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden">Katalog UMKM</span>
     </a>
   </aside>
 
   <!-- Navigation -->
   <header class="bg-concrete-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/logo.svg" alt="Logo PT Bumi Karya Konstruksi" class="h-11 w-auto">
+        <img src="assets/logo.svg" alt="Logo PT Bumi Karya Konstruksi" class="h-9 sm:h-11 w-auto">
       </a>
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
         <a href="index.html" class="hover:text-safety-500 transition-colors">Beranda</a>
@@ -180,7 +186,7 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="relative py-20 bg-concrete-900 border-b border-slate-800 overflow-hidden">
+  <section class="relative py-10 sm:py-20 bg-concrete-900 border-b border-slate-800 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <img src="assets/images/berita-2.jpg" alt="Rapat Koordinasi Pengadaan" class="w-full h-full object-cover opacity-20 filter grayscale">
       <div class="absolute inset-0 bg-gradient-to-r from-concrete-950 via-concrete-950/90 to-concrete-900/60"></div>
@@ -195,21 +201,21 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-safety-400 text-xs font-mono uppercase tracking-wider mb-4">
         <i class="fa-solid fa-headset"></i> Divisi Estimasi &amp; Hubungan Klien B2B
       </div>
-      <h1 class="font-condensed font-black text-4xl sm:text-6xl text-white uppercase tracking-tight max-w-3xl leading-none mb-6">
+      <h1 class="font-condensed font-black text-2xl sm:text-4xl lg:text-6xl text-white uppercase tracking-tight max-w-3xl leading-tight sm:leading-none mb-3 sm:mb-6">
         Pusat Tender &amp; <span class="text-safety-500">Permintaan Penawaran</span>
       </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+      <p class="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
         Ajukan kerangka acuan kerja (KAK), gambar rancang bangun (DED), atau jadwal aanwijzing melalui wizard RFQ 3 langkah kami untuk respons cepat dari tim estimator berlisensi.
       </p>
     </div>
   </section>
 
   <!-- Office & Facility Cards -->
-  <section class="py-12 bg-concrete-950 border-b border-slate-800">
+  <section class="py-8 sm:py-12 bg-concrete-950 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <div class="p-6 rounded-xl bg-concrete-900 border border-slate-800">
+        <div class="p-4 sm:p-6 rounded-xl bg-concrete-900 border border-slate-800">
           <div class="w-10 h-10 rounded-lg bg-safety-500/10 text-safety-500 flex items-center justify-center font-bold text-xl mb-3">
             <i class="fa-solid fa-building"></i>
           </div>
@@ -223,7 +229,7 @@
           </div>
         </div>
 
-        <div class="p-6 rounded-xl bg-concrete-900 border border-slate-800">
+        <div class="p-4 sm:p-6 rounded-xl bg-concrete-900 border border-slate-800">
           <div class="w-10 h-10 rounded-lg bg-safety-500/10 text-safety-500 flex items-center justify-center font-bold text-xl mb-3">
             <i class="fa-solid fa-industry"></i>
           </div>
@@ -237,7 +243,7 @@
           </div>
         </div>
 
-        <div class="p-6 rounded-xl bg-concrete-900 border border-slate-800">
+        <div class="p-4 sm:p-6 rounded-xl bg-concrete-900 border border-slate-800">
           <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xl mb-3">
             <i class="fa-brands fa-whatsapp"></i>
           </div>
@@ -260,17 +266,17 @@
   </section>
 
   <!-- Core Interactive Feature: 3-Step RFQ Wizard (Rule #11 & #12) -->
-  <main id="rfq" class="py-16 bg-concrete-950 flex-1">
+  <main id="rfq" class="py-10 sm:py-16 bg-concrete-950 flex-1">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="bg-concrete-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
         
         <!-- Wizard Header -->
-        <div class="p-6 sm:p-8 bg-concrete-950 border-b border-slate-800">
+        <div class="p-4 sm:p-4 sm:p-6 lg:p-8 bg-concrete-950 border-b border-slate-800">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span class="text-xs font-mono text-safety-500 uppercase tracking-widest">Sistem Pengajuan Mandiri</span>
-              <h2 class="font-condensed font-black text-2xl sm:text-3xl text-white uppercase tracking-tight">
+              <h2 class="font-condensed font-black text-xl sm:text-3xl text-white uppercase tracking-tight">
                 Wizard Permintaan Penawaran (RFQ)
               </h2>
             </div>
@@ -285,7 +291,7 @@
             <div id="stepIndicator2" class="h-2 rounded-full bg-slate-800 transition-all"></div>
             <div id="stepIndicator3" class="h-2 rounded-full bg-slate-800 transition-all"></div>
           </div>
-          <div class="grid grid-cols-3 gap-2 mt-2 text-[11px] font-mono text-slate-400">
+          <div class="grid grid-cols-3 gap-2 mt-2 text-[10px] sm:text-[11px] font-mono text-slate-400">
             <span id="stepLabel1" class="text-safety-500 font-bold">1. Lingkup Proyek</span>
             <span id="stepLabel2">2. Skala &amp; Lokasi</span>
             <span id="stepLabel3">3. Dokumen &amp; Kontak</span>
@@ -293,7 +299,7 @@
         </div>
 
         <!-- Wizard Form Container -->
-        <form id="rfqWizardForm" onsubmit="handleWizardSubmit(event)" class="p-6 sm:p-10 space-y-6">
+        <form id="rfqWizardForm" onsubmit="handleWizardSubmit(event)" class="p-4 sm:p-6 lg:p-10 space-y-6">
           
           <!-- STEP 1: Lingkup & Sektor -->
           <div id="wizardStep1" class="space-y-6">
@@ -440,7 +446,7 @@
               <label class="block text-xs font-semibold text-slate-300 mb-1">
                 Unggah Dokumen RKS / BoQ / DED (Format PDF / ZIP / DWG)
               </label>
-              <div class="p-6 rounded-xl border-2 border-dashed border-slate-700 hover:border-safety-500 text-center bg-concrete-950 cursor-pointer transition-all" onclick="simulateUpload()">
+              <div class="p-4 sm:p-6 rounded-xl border-2 border-dashed border-slate-700 hover:border-safety-500 text-center bg-concrete-950 cursor-pointer transition-all" onclick="simulateUpload()">
                 <i class="fa-solid fa-cloud-arrow-up text-3xl text-safety-500 mb-2"></i>
                 <p id="uploadStatusText" class="text-xs text-slate-300 font-semibold">Klik di sini untuk memilih dokumen teknis (Simulasi)</p>
                 <p class="text-[10px] text-slate-500 mt-1">Maksimal ukuran berkas 50 MB • Seluruh berkas dilindungi perjanjian kerahasiaan NDA</p>
@@ -468,11 +474,11 @@
         </form>
 
         <!-- RFQ Result Modal / Notice -->
-        <div id="rfqConfirmationModal" class="hidden p-5 sm:p-8 bg-concrete-900 border-t border-slate-800 text-center">
+        <div id="rfqConfirmationModal" class="hidden p-5 sm:p-4 sm:p-8 bg-concrete-900 border-t border-slate-800 text-center">
           <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl sm:text-3xl mx-auto mb-4">
             <i class="fa-solid fa-circle-check"></i>
           </div>
-          <h3 class="font-condensed font-black text-2xl sm:text-3xl text-white uppercase tracking-tight mb-2">
+          <h3 class="font-condensed font-black text-xl sm:text-3xl text-white uppercase tracking-tight mb-2">
             Permintaan RFQ Berhasil Disusun!
           </h3>
           <p id="rfqSummaryText" class="text-xs text-slate-300 max-w-lg mx-auto mb-6 leading-relaxed">
@@ -595,33 +601,33 @@
 
   <!-- Footer B2B Relevan -->
     <!-- Footer B2B Kontraktor Sipil & Rekayasa -->
-  <footer class="bg-concrete-950 border-t border-slate-800 pt-16 pb-10 text-xs text-slate-400">
+  <footer class="bg-concrete-950 border-t border-slate-800 pt-10 sm:pt-16 pb-8 sm:pb-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Top Credentials Strip (K3 & Mutu Standar Konstruksi) -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12 border-b border-slate-800">
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 pb-8 sm:pb-12 border-b border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-award text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 9001:2015</span>
             <span class="block text-[10px] text-slate-400 font-mono">Manajemen Mutu Konstruksi*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-helmet-safety text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 45001:2018</span>
             <span class="block text-[10px] text-slate-400 font-mono">Sistem Manajemen K3 (SMK3)*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-leaf text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 14001:2015</span>
             <span class="block text-[10px] text-slate-400 font-mono">Manajemen Lingkungan Proyek*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-shield-halved text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">Kualifikasi CSMS</span>
@@ -631,7 +637,7 @@
       </div>
 
       <!-- Main Navigation & Tender Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-12 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-8 sm:py-12 border-b border-slate-800">
         
         <!-- Col 1: Identity & Engineering Profile (span 4) -->
         <div class="lg:col-span-4 space-y-4">
@@ -726,7 +732,7 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center md:text-left">
         <div>
           &copy; 2026 PT Bumi Karya Konstruksi. Seluruh Hak Cipta Dilindungi Undang-Undang.
         </div>
@@ -749,7 +755,7 @@
       if (open) {
         backdrop.classList.remove('opacity-0', 'pointer-events-none');
         backdrop.classList.add('opacity-100', 'pointer-events-auto');
-        drawer.classList.remove('translate-x-full');
+        drawer.classList.remove('translate-x-full', 'invisible');
         document.body.classList.add('overflow-hidden');
       } else {
         backdrop.classList.add('opacity-0', 'pointer-events-none');

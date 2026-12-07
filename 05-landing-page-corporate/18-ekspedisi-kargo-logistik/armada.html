@@ -59,7 +59,8 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       scroll-behavior: smooth;
     }
   </style>
@@ -67,13 +68,15 @@
 <body class="bg-maritime-950 text-slate-100 font-sans antialiased selection:bg-cargo-500 selection:text-white min-h-screen flex flex-col">
 
   <!-- Top Demo Bar (Mandatory Rule #1) -->
-  <aside class="bg-cargo-600 text-white px-3 sm:px-4 py-2 text-xs font-semibold tracking-wide flex items-center justify-between gap-2 border-b border-cargo-700 z-50">
-    <div class="flex items-center gap-2">
-      <span class="bg-maritime-950 text-cargo-400 px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider">Demo B2B</span>
-      <span>Contoh Tampilan / Demo Portofolio JalaninWeb — <strong>Ekspedisi &amp; Logistik Kargo</strong> (Data &amp; Entitas Fiktif)</span>
+  <aside class="bg-cargo-600 text-white px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold tracking-wide flex items-center justify-between gap-2 border-b border-cargo-700 z-50">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <span class="bg-maritime-950 text-cargo-400 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono uppercase tracking-wider shrink-0">Demo B2B</span>
+      <span class="hidden sm:inline">Contoh Tampilan / Demo Portofolio JalaninWeb — <strong>Ekspedisi &amp; Logistik Kargo</strong> (Data &amp; Entitas Fiktif)</span>
+      <span class="sm:hidden truncate"><strong>SLN Cargo</strong></span>
     </div>
-    <a href="../../index.html" class="inline-flex items-center gap-1.5 underline hover:text-amber-200 font-bold ml-auto sm:ml-0">
-      <i class="fa-solid fa-arrow-left"></i> <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden">Katalog UMKM</span></a>
+    <a href="../../index.html" class="inline-flex items-center gap-1 sm:gap-1.5 underline hover:text-amber-200 font-bold shrink-0 whitespace-nowrap">
+      <i class="fa-solid fa-arrow-left text-[9px] sm:text-[10px]"></i> <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden">Katalog UMKM</span>
+    </a>
   </aside>
 
   <!-- Top Utility Strip -->
@@ -96,18 +99,18 @@
   <!-- Main Navigation Header -->
   <header class="sticky top-0 z-40 bg-maritime-900/95 backdrop-blur-md border-b border-maritime-800 shadow-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+      <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Logo -->
         <a href="index.html" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-cargo-500 rounded p-1">
-          <div class="w-12 h-12 flex items-center justify-center shrink-0 bg-maritime-950 rounded-lg border border-maritime-700 group-hover:border-cargo-500 transition-colors">
-            <img src="assets/favicon.svg" alt="SLN Cargo Icon" class="w-8 h-8">
+          <div class="w-9 h-9 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 bg-maritime-950 rounded-lg border border-maritime-700 group-hover:border-cargo-500 transition-colors">
+            <img src="assets/favicon.svg" alt="SLN Cargo Icon" class="w-6 h-6 sm:w-8 sm:h-8">
           </div>
           <div class="flex flex-col">
-            <span class="text-[10px] font-mono tracking-widest text-cargo-400 uppercase font-bold">PT Samudera Logistik Nusantara</span>
-            <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1 font-display">
+            <span class="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest text-cargo-400 uppercase font-bold truncate">PT Samudera Logistik Nusantara</span>
+            <span class="text-base sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-1 font-display leading-tight">
               SLN <span class="text-cargo-500">CARGO</span>
             </span>
-            <span class="text-[9px] text-slate-400 tracking-wider font-mono">FREIGHT FORWARDING &amp; TRUCKING</span>
+            <span class="hidden sm:block text-[9px] text-slate-400 tracking-wider font-mono">FREIGHT FORWARDING &amp; TRUCKING</span>
           </div>
         </a>
 
@@ -150,7 +153,7 @@
 
   <!-- Mobile Drawer Backdrop & Drawer -->
   <div id="mobileBackdrop" class="fixed inset-0 bg-maritime-950/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
-  <div id="mobileDrawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-maritime-900 border-l border-maritime-800 z-50 p-6 flex flex-col justify-between overflow-y-auto transform translate-x-full invisible transition-transform duration-300 ease-in-out shadow-2xl">
+  <div id="mobileDrawer" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-maritime-900 border-l border-maritime-800 z-50 p-4 sm:p-6 flex flex-col justify-between overflow-y-auto transform translate-x-full invisible transition-transform duration-300 ease-in-out shadow-2xl">
     <div>
       <div class="flex items-center justify-between pb-6 border-b border-maritime-800">
         <div class="flex items-center gap-2.5">
@@ -205,7 +208,7 @@
   <main class="flex-grow">
     
     <!-- Hero / Header Page -->
-    <section class="bg-maritime-900 border-b border-maritime-800 py-16 relative overflow-hidden">
+    <section class="bg-maritime-900 border-b border-maritime-800 py-10 sm:py-16 relative overflow-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4" aria-label="Breadcrumb">
@@ -213,25 +216,25 @@
           <span>/</span>
           <span class="text-cargo-400 font-bold">Armada &amp; Kapasitas</span>
         </nav>
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-display">
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white font-display">
           Armada Truk Ekspedisi &amp; Standar Kapasitas
         </h1>
-        <p class="text-base sm:text-lg text-slate-300 max-w-3xl mt-4 leading-relaxed">
+        <p class="text-sm sm:text-lg text-slate-300 max-w-3xl mt-3 sm:mt-4 leading-relaxed">
           Mengoperasikan lebih dari 85 unit armada milik sendiri yang tersertifikasi uji KIR Dishub secara berkala, dilengkapi sistem pelacakan GPS satelit 24/7, dan dirawat di workshop terpadu Tanjung Perak.
         </p>
       </div>
     </section>
 
     <!-- DETAILED ARMADA GALLERY & SPECS -->
-    <section class="py-20 bg-maritime-950 border-b border-maritime-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section class="py-10 sm:py-20 bg-maritime-950 border-b border-maritime-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-16">
         
         <!-- Fleet Item 1: Tronton Wingbox -->
-        <div id="wingbox" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-6 sm:p-8 hover:border-cargo-500/50 transition-all">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div id="wingbox" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-4 sm:p-4 sm:p-6 lg:p-8 hover:border-cargo-500/50 transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="rounded-xl overflow-hidden relative border border-maritime-700 shadow-xl">
-                <img src="assets/images/truck-wingbox.jpg" alt="Tronton Wingbox 6x2" class="w-full h-72 object-cover">
+                <img src="assets/images/truck-wingbox.jpg" alt="Tronton Wingbox 6x2" class="w-full h-52 sm:h-72 object-cover">
                 <span class="absolute top-3 left-3 bg-cargo-600 text-white text-xs font-mono font-bold px-3 py-1 rounded">
                   45 m³ Volume
                 </span>
@@ -282,11 +285,11 @@
         </div>
 
         <!-- Fleet Item 2: Fuso Heavy Duty -->
-        <div id="fuso" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-6 sm:p-8 hover:border-cargo-500/50 transition-all">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div id="fuso" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-4 sm:p-4 sm:p-6 lg:p-8 hover:border-cargo-500/50 transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="rounded-xl overflow-hidden relative border border-maritime-700 shadow-xl">
-                <img src="assets/images/truck-fuso.jpg" alt="Truk Fuso Box Heavy Duty" class="w-full h-72 object-cover">
+                <img src="assets/images/truck-fuso.jpg" alt="Truk Fuso Box Heavy Duty" class="w-full h-52 sm:h-72 object-cover">
                 <span class="absolute top-3 left-3 bg-cargo-600 text-white text-xs font-mono font-bold px-3 py-1 rounded">
                   30 m³ Volume
                 </span>
@@ -337,11 +340,11 @@
         </div>
 
         <!-- Fleet Item 3: CDD (Colt Diesel Double) -->
-        <div id="cdd" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-6 sm:p-8 hover:border-cargo-500/50 transition-all">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div id="cdd" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-4 sm:p-4 sm:p-6 lg:p-8 hover:border-cargo-500/50 transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="rounded-xl overflow-hidden relative border border-maritime-700 shadow-xl">
-                <img src="assets/images/truck-cdd.jpg" alt="Colt Diesel Double CDD" class="w-full h-72 object-cover">
+                <img src="assets/images/truck-cdd.jpg" alt="Colt Diesel Double CDD" class="w-full h-52 sm:h-72 object-cover">
                 <span class="absolute top-3 left-3 bg-cargo-600 text-white text-xs font-mono font-bold px-3 py-1 rounded">
                   14–24 m³ Volume
                 </span>
@@ -392,11 +395,11 @@
         </div>
 
         <!-- Fleet Item 4: Trailer Container 20ft / 40ft -->
-        <div id="trailer" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-6 sm:p-8 hover:border-cargo-500/50 transition-all">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div id="trailer" class="bg-maritime-900 border border-maritime-800 rounded-2xl p-4 sm:p-4 sm:p-6 lg:p-8 hover:border-cargo-500/50 transition-all">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
             <div class="lg:col-span-5">
               <div class="rounded-xl overflow-hidden relative border border-maritime-700 shadow-xl">
-                <img src="assets/images/truck-trailer.jpg" alt="Trailer Kontainer 40ft Flatbed" class="w-full h-72 object-cover">
+                <img src="assets/images/truck-trailer.jpg" alt="Trailer Kontainer 40ft Flatbed" class="w-full h-52 sm:h-72 object-cover">
                 <span class="absolute top-3 left-3 bg-cargo-600 text-white text-xs font-mono font-bold px-3 py-1 rounded">
                   33–67 m³ Volume
                 </span>
@@ -450,14 +453,14 @@
     </section>
 
     <!-- FLEET COMPARISON TABLE -->
-    <section class="py-20 bg-maritime-900 border-b border-maritime-800">
+    <section class="py-10 sm:py-20 bg-maritime-900 border-b border-maritime-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-6 sm:mb-12">
           <span class="text-xs font-mono text-cargo-400 uppercase tracking-widest font-bold block mb-2">
             Matriks Perbandingan Teknis
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display">
+          <h2 class="text-xl sm:text-3xl font-extrabold text-white font-display">
             Tabel Komparasi Kapasitas &amp; Dimensi
           </h2>
         </div>
@@ -467,70 +470,70 @@
             <table class="w-full text-left text-xs font-sans">
               <thead class="bg-maritime-800 text-slate-200 font-mono uppercase text-[11px] border-b border-maritime-700">
                 <tr>
-                  <th class="px-5 py-4">Tipe Armada</th>
-                  <th class="px-5 py-4">Muatan Tonase</th>
-                  <th class="px-5 py-4">Kapasitas Volume</th>
-                  <th class="px-5 py-4">Dimensi Bak (P x L x T)</th>
-                  <th class="px-5 py-4">Kapasitas Palet</th>
-                  <th class="px-5 py-4">Sistem Akses Bongkar</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Tipe Armada</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Muatan Tonase</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Kapasitas Volume</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Dimensi Bak (P x L x T)</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Kapasitas Palet</th>
+                  <th class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">Sistem Akses Bongkar</th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-maritime-850 font-mono text-slate-300">
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">Blind Van / CDE Engkel</td>
-                  <td class="px-5 py-4 text-emerald-400">0.8 – 2.0 Ton</td>
-                  <td class="px-5 py-4">6 – 9 m³</td>
-                  <td class="px-5 py-4">3.1m × 1.6m × 1.6m</td>
-                  <td class="px-5 py-4">2 – 4 Palet</td>
-                  <td class="px-5 py-4 text-slate-400">Pintu Belakang Manual</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">Blind Van / CDE Engkel</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">0.8 – 2.0 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">6 – 9 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">3.1m × 1.6m × 1.6m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">2 – 4 Palet</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Pintu Belakang Manual</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">Colt Diesel Double (CDD) Standard</td>
-                  <td class="px-5 py-4 text-emerald-400">4.0 – 4.5 Ton</td>
-                  <td class="px-5 py-4">14 m³</td>
-                  <td class="px-5 py-4">4.3m × 2.0m × 2.0m</td>
-                  <td class="px-5 py-4">6 – 8 Palet</td>
-                  <td class="px-5 py-4 text-slate-400">Pintu Belakang &amp; Samping</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">Colt Diesel Double (CDD) Standard</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">4.0 – 4.5 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">14 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">4.3m × 2.0m × 2.0m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">6 – 8 Palet</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Pintu Belakang &amp; Samping</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">CDD Long Box Chasis Panjang</td>
-                  <td class="px-5 py-4 text-emerald-400">5.0 – 5.5 Ton</td>
-                  <td class="px-5 py-4">24 m³</td>
-                  <td class="px-5 py-4">5.5m × 2.0m × 2.2m</td>
-                  <td class="px-5 py-4">10 – 12 Palet</td>
-                  <td class="px-5 py-4 text-slate-400">Pintu Belakang &amp; Samping</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">CDD Long Box Chasis Panjang</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">5.0 – 5.5 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">24 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">5.5m × 2.0m × 2.2m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">10 – 12 Palet</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Pintu Belakang &amp; Samping</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">Fuso Heavy Duty 6 Roda</td>
-                  <td class="px-5 py-4 text-emerald-400">8.0 – 10.0 Ton</td>
-                  <td class="px-5 py-4">30 m³</td>
-                  <td class="px-5 py-4">7.2m × 2.3m × 2.2m</td>
-                  <td class="px-5 py-4">16 – 18 Palet</td>
-                  <td class="px-5 py-4 text-slate-400">Bak Terbuka / Box Besi</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">Fuso Heavy Duty 6 Roda</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">8.0 – 10.0 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">30 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">7.2m × 2.3m × 2.2m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">16 – 18 Palet</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Bak Terbuka / Box Besi</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50 bg-maritime-900/30">
-                  <td class="px-5 py-4 font-bold text-cargo-400">Tronton Wingbox 6x2 Hidrolik</td>
-                  <td class="px-5 py-4 text-emerald-400 font-bold">15.0 – 18.0 Ton</td>
-                  <td class="px-5 py-4 text-cargo-400 font-bold">45 m³</td>
-                  <td class="px-5 py-4">9.5m × 2.4m × 2.5m</td>
-                  <td class="px-5 py-4 font-bold">26 – 30 Palet</td>
-                  <td class="px-5 py-4 text-white">Full Hidrolik 3 Sisi (Kiri-Kanan-Belakang)</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-cargo-400">Tronton Wingbox 6x2 Hidrolik</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400 font-bold">15.0 – 18.0 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-cargo-400 font-bold">45 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">9.5m × 2.4m × 2.5m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold">26 – 30 Palet</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-white">Full Hidrolik 3 Sisi (Kiri-Kanan-Belakang)</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">Trailer 20ft Flatbed / Skeletal</td>
-                  <td class="px-5 py-4 text-emerald-400">20.0 – 22.0 Ton</td>
-                  <td class="px-5 py-4">33 m³</td>
-                  <td class="px-5 py-4">6.0m × 2.4m × 2.6m</td>
-                  <td class="px-5 py-4">1x 20ft Peti Kemas</td>
-                  <td class="px-5 py-4 text-slate-400">Crane Pelabuhan / Reach Stacker</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">Trailer 20ft Flatbed / Skeletal</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">20.0 – 22.0 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">33 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">6.0m × 2.4m × 2.6m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">1x 20ft Peti Kemas</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Crane Pelabuhan / Reach Stacker</td>
                 </tr>
                 <tr class="hover:bg-maritime-900/50">
-                  <td class="px-5 py-4 font-bold text-white">Trailer 40ft High Cube (HC)</td>
-                  <td class="px-5 py-4 text-emerald-400">25.0 – 28.0 Ton</td>
-                  <td class="px-5 py-4">67 m³</td>
-                  <td class="px-5 py-4">12.1m × 2.4m × 2.9m</td>
-                  <td class="px-5 py-4">1x 40ft / 2x 20ft</td>
-                  <td class="px-5 py-4 text-slate-400">Crane Pelabuhan / Twist-Lock ISO</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap font-bold text-white">Trailer 40ft High Cube (HC)</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-emerald-400">25.0 – 28.0 Ton</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">67 m³</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">12.1m × 2.4m × 2.9m</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap">1x 40ft / 2x 20ft</td>
+                  <td class="px-3 py-3 sm:px-5 sm:py-4 whitespace-nowrap text-slate-400">Crane Pelabuhan / Twist-Lock ISO</td>
                 </tr>
               </tbody>
             </table>
@@ -541,21 +544,21 @@
     </section>
 
     <!-- FLEET TECHNOLOGY & SAFETY STANDARDS -->
-    <section id="gps-tracking" class="py-20 bg-maritime-950 border-b border-maritime-800 scroll-mt-20">
+    <section id="gps-tracking" class="py-10 sm:py-20 bg-maritime-950 border-b border-maritime-800 scroll-mt-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
           <span class="text-xs font-mono text-cargo-400 uppercase tracking-widest font-bold block mb-2">
             Keamanan Muatan Industri
           </span>
-          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white font-display">
+          <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white font-display">
             Teknologi Fleet Tracking &amp; Standar K3
           </h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           
-          <div class="bg-maritime-900 border border-maritime-800 p-6 rounded-xl space-y-3">
+          <div class="bg-maritime-900 border border-maritime-800 p-4 sm:p-6 rounded-xl space-y-3">
             <div class="w-12 h-12 rounded-lg bg-maritime-950 border border-maritime-700 flex items-center justify-center text-cargo-400 text-xl">
               <i class="fa-solid fa-satellite-dish"></i>
             </div>
@@ -565,7 +568,7 @@
             </p>
           </div>
 
-          <div class="bg-maritime-900 border border-maritime-800 p-6 rounded-xl space-y-3">
+          <div class="bg-maritime-900 border border-maritime-800 p-4 sm:p-6 rounded-xl space-y-3">
             <div class="w-12 h-12 rounded-lg bg-maritime-950 border border-maritime-700 flex items-center justify-center text-cargo-400 text-xl">
               <i class="fa-solid fa-id-card-clip"></i>
             </div>
@@ -575,7 +578,7 @@
             </p>
           </div>
 
-          <div class="bg-maritime-900 border border-maritime-800 p-6 rounded-xl space-y-3">
+          <div class="bg-maritime-900 border border-maritime-800 p-4 sm:p-6 rounded-xl space-y-3">
             <div class="w-12 h-12 rounded-lg bg-maritime-950 border border-maritime-700 flex items-center justify-center text-cargo-400 text-xl">
               <i class="fa-solid fa-wrench"></i>
             </div>
@@ -591,22 +594,22 @@
     </section>
 
     <!-- DEPO & CROSS DOCKING HUBS -->
-    <section class="py-16 bg-maritime-900 border-b border-maritime-800">
+    <section class="py-10 sm:py-16 bg-maritime-900 border-b border-maritime-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
           <span class="text-xs font-mono text-cargo-400 uppercase tracking-widest font-bold block mb-2">Fasilitas Pergudangan &amp; Transit</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white font-display">Depo Utama &amp; Jaringan Storing Pelabuhan</h2>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-white font-display">Depo Utama &amp; Jaringan Storing Pelabuhan</h2>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div id="depo-surabaya" class="bg-maritime-950 border border-maritime-800 rounded-xl p-6 space-y-3 scroll-mt-24">
-            <div class="flex items-center justify-between pb-3 border-b border-maritime-800">
+          <div id="depo-surabaya" class="bg-maritime-950 border border-maritime-800 rounded-xl p-4 sm:p-6 space-y-3 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-maritime-800">
               <h3 class="text-lg font-bold text-white font-display">Depo Perak 12.000 m² (Surabaya)</h3>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">Hub Timur</span>
             </div>
             <p class="text-xs text-slate-300 leading-relaxed">Depo transit peti kemas dan pergudangan cross-docking Ring 1 Pelabuhan Tanjung Perak dengan forklift 3–7 Ton dan jangkauan kapal 24/7.</p>
           </div>
-          <div id="depo-priok" class="bg-maritime-950 border border-maritime-800 rounded-xl p-6 space-y-3 scroll-mt-24">
-            <div class="flex items-center justify-between pb-3 border-b border-maritime-800">
+          <div id="depo-priok" class="bg-maritime-950 border border-maritime-800 rounded-xl p-4 sm:p-6 space-y-3 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-maritime-800">
               <h3 class="text-lg font-bold text-white font-display">Depo Priok 8.500 m² (Jakarta Utara)</h3>
               <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-amber-950 text-amber-400 border border-amber-800">Hub Barat</span>
             </div>
@@ -620,33 +623,33 @@
 
   <!-- Comprehensive Logistics Footer (Single Source of Truth) -->
     <!-- Comprehensive Corporate Logistics Footer -->
-  <footer class="bg-[#071322] border-t border-maritime-800/80 text-slate-300 pt-16 pb-10 text-xs">
+  <footer class="bg-[#071322] border-t border-maritime-800/80 text-slate-300 pt-10 sm:pt-16 pb-8 sm:pb-10 text-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Top Accreditation & Trust Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12 border-b border-maritime-800/60">
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 pb-8 sm:pb-12 border-b border-maritime-800/60">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
           <i class="fa-solid fa-anchor text-cargo-400 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-bold font-display text-[11px] uppercase tracking-wider">Anggota Resmi ALFI/ILFA</span>
             <span class="block text-[10px] text-slate-400 font-mono">No. Reg: ID-SUB/428 (Contoh)*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
           <i class="fa-solid fa-truck-ramp-box text-cargo-400 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-bold font-display text-[11px] uppercase tracking-wider">Mitra Asosiasi APTI</span>
             <span class="block text-[10px] text-slate-400 font-mono">Armada Truk Antar Pulau</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
           <i class="fa-solid fa-shield-halved text-cargo-400 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-bold font-display text-[11px] uppercase tracking-wider">Marine Cargo Insurance</span>
             <span class="block text-[10px] text-slate-400 font-mono">Institute Cargo Clauses (A)</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-maritime-900/40 border border-maritime-800/50">
           <i class="fa-solid fa-certificate text-cargo-400 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-bold font-display text-[11px] uppercase tracking-wider">ISO 9001:2015 Mutu Kargo</span>
@@ -656,7 +659,7 @@
       </div>
 
       <!-- Main Navigation & Hubs Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-12 border-b border-maritime-800/60">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-8 sm:py-12 border-b border-maritime-800/60">
         
         <!-- Col 1: Identity & Corporate Profile (span 4) -->
         <div class="lg:col-span-4 space-y-4">
@@ -753,7 +756,7 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center md:text-left">
         <div>
           &copy; 2026 PT Samudera Logistik Nusantara. Seluruh Hak Cipta Dilindungi Undang-Undang.
         </div>
@@ -774,11 +777,11 @@
   </footer>
 
   <!-- Floating WhatsApp Action Button -->
-  <a href="https://wa.me/6285286825838?text=Halo%20SLN%20Cargo,%20saya%20ingin%20sewa%20armada%20truk" target="_blank" rel="noopener" class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-emerald-600/50 hover:scale-105 transition-all group" aria-label="Hubungi WhatsApp SLN Cargo">
-    <i class="fa-brands fa-whatsapp text-2xl group-hover:rotate-12 transition-transform"></i>
-    <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+  <a href="https://wa.me/6285286825838?text=Halo%20SLN%20Cargo,%20saya%20ingin%20sewa%20armada%20truk" target="_blank" rel="noopener" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white w-11 h-11 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-2xl shadow-emerald-600/50 hover:scale-105 transition-all group" aria-label="Hubungi WhatsApp SLN Cargo">
+    <i class="fa-brands fa-whatsapp text-xl sm:text-2xl group-hover:rotate-12 transition-transform"></i>
+    <span class="absolute -top-0.5 -right-0.5 sm:-top-1 sm:-right-1 flex h-3 w-3 sm:h-3.5 sm:w-3.5">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border border-maritime-950"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 sm:h-3.5 sm:w-3.5 bg-emerald-500 border border-maritime-950"></span>
     </span>
   </a>
 
@@ -799,7 +802,7 @@
         <div id="rfqInd2" class="py-1.5 rounded bg-slate-800 text-slate-400">2. Volume &amp; Rit</div>
         <div id="rfqInd3" class="py-1.5 rounded bg-slate-800 text-slate-400">3. Kontak PIC</div>
       </div>
-      <div class="p-6">
+      <div class="p-4 sm:p-6">
         <div id="rfqStep1" class="space-y-4">
           <div>
             <label for="rfqRute" class="block text-xs font-mono font-semibold text-slate-300 mb-1">Rute Pengiriman yang Dibutuhkan</label>

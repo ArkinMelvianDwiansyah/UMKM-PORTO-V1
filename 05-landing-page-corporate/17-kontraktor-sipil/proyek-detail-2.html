@@ -50,29 +50,35 @@
   </script>
   <style>
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       scroll-behavior: smooth;
+    }
+    #mobileDrawer:not(.translate-x-full) {
+      visibility: visible !important;
     }
   </style>
 </head>
 <body class="bg-concrete-950 text-slate-200 font-sans antialiased selection:bg-safety-500 selection:text-concrete-950 min-h-screen flex flex-col">
 
   <!-- Top Demo Bar (Quality Rule #1) -->
-  <aside class="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-semibold tracking-wide flex flex-wrap items-center justify-between border-b border-amber-600 z-50">
-    <div class="flex items-center gap-2">
-      <span class="bg-slate-950 text-amber-400 px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider">Demo B2B</span>
-      <span>Contoh Tampilan Portofolio Corporate Kontraktor Sipil — <strong>JalaninWeb</strong> (Data &amp; Entitas Fiktif)</span>
+  <aside class="bg-amber-500 text-slate-950 px-3 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-semibold tracking-wide flex items-center justify-between gap-2 border-b border-amber-600 z-50">
+    <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+      <span class="bg-slate-950 text-amber-400 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-mono uppercase tracking-wider shrink-0">Demo B2B</span>
+      <span class="hidden sm:inline">Contoh Tampilan Portofolio Corporate Kontraktor Sipil — <strong>JalaninWeb</strong> (Data &amp; Entitas Fiktif)</span>
+      <span class="sm:hidden truncate font-medium">Sipil &bull; <strong>JalaninWeb</strong></span>
     </div>
-    <a href="../../index.html" class="inline-flex items-center gap-1.5 underline hover:text-slate-900 font-bold ml-auto sm:ml-0">
-      <i class="fa-solid fa-arrow-left"></i> Kembali ke Katalog Portofolio
+    <a href="../../index.html" class="inline-flex items-center gap-1 sm:gap-1.5 underline hover:text-slate-900 font-bold shrink-0 whitespace-nowrap">
+      <i class="fa-solid fa-arrow-left text-[9px] sm:text-[10px]"></i>
+      <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden">Katalog UMKM</span>
     </a>
   </aside>
 
   <!-- Navigation -->
   <header class="bg-concrete-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="assets/logo.svg" alt="Logo PT Bumi Karya Konstruksi" class="h-11 w-auto">
+        <img src="assets/logo.svg" alt="Logo PT Bumi Karya Konstruksi" class="h-9 sm:h-11 w-auto">
       </a>
       <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
         <a href="index.html" class="hover:text-safety-500 transition-colors">Beranda</a>
@@ -185,7 +191,7 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="relative py-20 bg-concrete-900 border-b border-slate-800 overflow-hidden">
+  <section class="relative py-10 sm:py-20 bg-concrete-900 border-b border-slate-800 overflow-hidden">
     <div class="absolute inset-0 z-0">
       <img src="assets/images/proyek-gudang-cikarang.jpg" alt="Gudang Logistik Cikarang" class="w-full h-full object-cover opacity-25 filter grayscale">
       <div class="absolute inset-0 bg-gradient-to-r from-concrete-950 via-concrete-950/90 to-concrete-900/60"></div>
@@ -202,10 +208,10 @@
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-safety-400 text-xs font-mono uppercase tracking-wider mb-4">
         <i class="fa-solid fa-award"></i> Studi Kasus Rekayasa Industri • Selesai 2024
       </div>
-      <h1 class="font-condensed font-black text-4xl sm:text-6xl text-white uppercase tracking-tight max-w-4xl leading-none mb-6">
+      <h1 class="font-condensed font-black text-2xl sm:text-4xl lg:text-6xl text-white uppercase tracking-tight max-w-4xl leading-tight sm:leading-none mb-3 sm:mb-6">
         Kompleks Pergudangan Logistik Modern Cikarang Delta (42.000 m²)
       </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+      <p class="text-slate-300 text-sm sm:text-lg max-w-2xl leading-relaxed">
         Pembangunan fasilitas pergudangan modern berstandar internasional dengan struktur baja bentang bebas 45 meter, lantai beton superflat FM2 untuk operasional forklift lorong sempit (VNA), dan 36 loading bay hidrolik.
       </p>
     </div>
@@ -214,29 +220,29 @@
   <!-- Project Summary Bar -->
   <section class="py-8 bg-concrete-950 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div class="p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+        <div class="p-3 sm:p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
           <span class="absolute top-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Contoh</span>
-          <p class="text-xs font-mono text-safety-500 uppercase">Nilai Kontrak</p>
-          <p class="font-condensed font-bold text-2xl text-white">Rp 185 Milyar</p>
+          <p class="text-[10px] sm:text-xs font-mono text-safety-500 uppercase mt-3 sm:mt-0">Nilai Kontrak</p>
+          <p class="font-condensed font-bold text-lg sm:text-2xl text-white break-words">Rp 185 Milyar</p>
           <p class="text-[11px] text-slate-400 mt-1">Design &amp; Build Terpadu</p>
         </div>
-        <div class="p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
+        <div class="p-3 sm:p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
           <span class="absolute top-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Contoh</span>
-          <p class="text-xs font-mono text-safety-500 uppercase">Durasi Pengerjaan</p>
-          <p class="font-condensed font-bold text-2xl text-white">10 Bulan</p>
+          <p class="text-[10px] sm:text-xs font-mono text-safety-500 uppercase mt-3 sm:mt-0">Durasi Pengerjaan</p>
+          <p class="font-condensed font-bold text-lg sm:text-2xl text-white break-words">10 Bulan</p>
           <p class="text-[11px] text-slate-400 mt-1">Fast-Track Turnaround</p>
         </div>
-        <div class="p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
+        <div class="p-3 sm:p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
           <span class="absolute top-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Contoh</span>
-          <p class="text-xs font-mono text-safety-500 uppercase">Pemilik Fasilitas</p>
-          <p class="font-condensed font-bold text-xl text-white">PT Delta Logistik (Fiktif)</p>
+          <p class="text-[10px] sm:text-xs font-mono text-safety-500 uppercase mt-3 sm:mt-0">Pemilik Fasilitas</p>
+          <p class="font-condensed font-bold text-base sm:text-xl text-white break-words">PT Delta Logistik (Fiktif)</p>
           <p class="text-[11px] text-slate-400 mt-1">Pengembang Kawasan Industri</p>
         </div>
-        <div class="p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
+        <div class="p-3 sm:p-4 rounded-lg bg-concrete-900 border border-slate-800 relative">
           <span class="absolute top-2 right-2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">Contoh</span>
-          <p class="text-xs font-mono text-safety-500 uppercase">Pencapaian HSE</p>
-          <p class="font-condensed font-bold text-2xl text-emerald-400">820.000 Jam</p>
+          <p class="text-[10px] sm:text-xs font-mono text-safety-500 uppercase mt-3 sm:mt-0">Pencapaian HSE</p>
+          <p class="font-condensed font-bold text-lg sm:text-2xl text-emerald-400 break-words">820.000 Jam</p>
           <p class="text-[11px] text-slate-400 mt-1">Zero LTI &amp; Incident-Free</p>
         </div>
       </div>
@@ -244,17 +250,17 @@
   </section>
 
   <!-- Deep Engineering Details -->
-  <main class="py-16 bg-concrete-950 flex-1">
+  <main class="py-10 sm:py-16 bg-concrete-950 flex-1">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       
       <!-- Challenges & Solutions -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
-        <div class="p-8 rounded-xl bg-concrete-900 border border-slate-800">
+        <div class="p-4 sm:p-8 rounded-xl bg-concrete-900 border border-slate-800">
           <div class="w-10 h-10 rounded-lg bg-red-500/10 text-red-400 flex items-center justify-center font-bold text-xl mb-4">
             <i class="fa-solid fa-triangle-exclamation"></i>
           </div>
-          <h2 class="font-condensed font-bold text-2xl text-white uppercase tracking-wider mb-4">
+          <h2 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase tracking-wider mb-4">
             Tantangan Teknis Fasilitas Logistik
           </h2>
           <ul class="space-y-4 text-xs text-slate-300 leading-relaxed">
@@ -273,11 +279,11 @@
           </ul>
         </div>
 
-        <div class="p-8 rounded-xl bg-concrete-900 border border-slate-800">
+        <div class="p-4 sm:p-8 rounded-xl bg-concrete-900 border border-slate-800">
           <div class="w-10 h-10 rounded-lg bg-safety-500/10 text-safety-500 flex items-center justify-center font-bold text-xl mb-4">
             <i class="fa-solid fa-lightbulb"></i>
           </div>
-          <h2 class="font-condensed font-bold text-2xl text-white uppercase tracking-wider mb-4">
+          <h2 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase tracking-wider mb-4">
             Solusi Rekayasa Nilai &amp; Eksekusi
           </h2>
           <ul class="space-y-4 text-xs text-slate-300 leading-relaxed">
@@ -299,25 +305,25 @@
       </div>
 
       <!-- Scope of Work Breakdown -->
-      <div class="bg-concrete-900 border border-slate-800 rounded-xl p-8">
-        <h2 class="font-condensed font-bold text-2xl text-white uppercase tracking-wider mb-6">
+      <div class="bg-concrete-900 border border-slate-800 rounded-xl p-4 sm:p-8">
+        <h2 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase tracking-wider mb-6">
           Volume Pekerjaan Utama yang Terselesaikan
         </h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 font-mono text-xs">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 font-mono text-xs">
           <div class="p-4 rounded bg-concrete-950 border border-slate-800">
-            <p class="text-safety-500 font-bold text-xl mb-1">42.000 m²</p>
+            <p class="text-safety-500 font-bold text-base sm:text-xl mb-1 break-words">42.000 m²</p>
             <p class="text-slate-300 font-sans">Lantai Superflat FM2 TR34</p>
           </div>
           <div class="p-4 rounded bg-concrete-950 border border-slate-800">
-            <p class="text-safety-500 font-bold text-xl mb-1">1.850 Ton</p>
+            <p class="text-safety-500 font-bold text-base sm:text-xl mb-1 break-words">1.850 Ton</p>
             <p class="text-slate-300 font-sans">Rangka Baja WF Bentang 45m</p>
           </div>
           <div class="p-4 rounded bg-concrete-950 border border-slate-800">
-            <p class="text-safety-500 font-bold text-xl mb-1">36 Unit</p>
+            <p class="text-safety-500 font-bold text-base sm:text-xl mb-1 break-words">36 Unit</p>
             <p class="text-slate-300 font-sans">Hydraulic Dock Leveler 16T</p>
           </div>
           <div class="p-4 rounded bg-concrete-950 border border-slate-800">
-            <p class="text-safety-500 font-bold text-xl mb-1">18.000 m²</p>
+            <p class="text-safety-500 font-bold text-base sm:text-xl mb-1 break-words">18.000 m²</p>
             <p class="text-slate-300 font-sans">Apron Rigid Pavement Heavy-Duty</p>
           </div>
         </div>
@@ -325,7 +331,7 @@
 
       <!-- Technical Gallery (Local Images) -->
       <div class="space-y-4">
-        <h2 class="font-condensed font-bold text-2xl text-white uppercase tracking-wider">
+        <h2 class="font-condensed font-bold text-xl sm:text-2xl text-white uppercase tracking-wider">
           Dokumentasi Fasilitas Gudang &amp; Lantai Industri
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -358,7 +364,7 @@
         <a href="proyek.html" class="inline-flex items-center gap-2 text-slate-400 hover:text-white font-condensed font-bold uppercase text-sm">
           <i class="fa-solid fa-arrow-left"></i> Kembali ke Daftar Proyek
         </a>
-        <div class="flex gap-4">
+        <div class="flex flex-wrap justify-center sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto">
           <a href="proyek-detail-1.html" class="inline-flex items-center gap-2 bg-concrete-800 hover:bg-concrete-700 text-white font-condensed font-bold text-sm px-5 py-2.5 rounded uppercase border border-slate-700 transition-all">
             <i class="fa-solid fa-arrow-left"></i> Proyek Sebelumnya: Tol Lingkar
           </a>
@@ -373,33 +379,33 @@
 
   <!-- Footer B2B Relevan -->
     <!-- Footer B2B Kontraktor Sipil & Rekayasa -->
-  <footer class="bg-concrete-950 border-t border-slate-800 pt-16 pb-10 text-xs text-slate-400">
+  <footer class="bg-concrete-950 border-t border-slate-800 pt-10 sm:pt-16 pb-8 sm:pb-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Top Credentials Strip (K3 & Mutu Standar Konstruksi) -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pb-12 border-b border-slate-800">
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 pb-8 sm:pb-12 border-b border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-award text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 9001:2015</span>
             <span class="block text-[10px] text-slate-400 font-mono">Manajemen Mutu Konstruksi*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-helmet-safety text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 45001:2018</span>
             <span class="block text-[10px] text-slate-400 font-mono">Sistem Manajemen K3 (SMK3)*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-leaf text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">ISO 14001:2015</span>
             <span class="block text-[10px] text-slate-400 font-mono">Manajemen Lingkungan Proyek*</span>
           </div>
         </div>
-        <div class="flex items-center gap-3 p-3 rounded-lg bg-concrete-900 border border-slate-800">
+        <div class="flex items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-lg bg-concrete-900 border border-slate-800">
           <i class="fa-solid fa-shield-halved text-safety-500 text-lg shrink-0"></i>
           <div>
             <span class="block text-white font-condensed font-bold text-sm uppercase tracking-wide">Kualifikasi CSMS</span>
@@ -409,7 +415,7 @@
       </div>
 
       <!-- Main Navigation & Tender Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-12 border-b border-slate-800">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 py-8 sm:py-12 border-b border-slate-800">
         
         <!-- Col 1: Identity & Engineering Profile (span 4) -->
         <div class="lg:col-span-4 space-y-4">
@@ -499,7 +505,7 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="pt-6 sm:pt-8 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-400 text-center md:text-left">
         <div>
           &copy; 2026 PT Bumi Karya Konstruksi. Seluruh Hak Cipta Dilindungi Undang-Undang.
         </div>
@@ -522,7 +528,7 @@
       if (open) {
         backdrop.classList.remove('opacity-0', 'pointer-events-none');
         backdrop.classList.add('opacity-100', 'pointer-events-auto');
-        drawer.classList.remove('translate-x-full');
+        drawer.classList.remove('translate-x-full', 'invisible');
         document.body.classList.add('overflow-hidden');
       } else {
         backdrop.classList.add('opacity-0', 'pointer-events-none');

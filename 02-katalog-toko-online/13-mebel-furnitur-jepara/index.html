@@ -61,7 +61,8 @@
             outline-offset: 2px;
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
             scroll-behavior: smooth;
         }
     </style>
@@ -69,19 +70,19 @@
 <body class="font-sans antialiased selection:bg-teak selection:text-sand">
 
     <!-- TOP PORTFOLIO DEMO BAR -->
-    <div class="bg-teak text-sand border-b border-teak-light text-xs py-2 sm:py-2.5 px-3 sm:px-4 relative z-50">
+    <div class="bg-teak text-sand border-b border-teak-light text-xs py-1.5 sm:py-2.5 px-3 sm:px-4 relative z-50">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
-            <a href="../../index.html" class="inline-flex items-center gap-2 font-semibold text-sand hover:text-brass transition-colors whitespace-nowrap shrink-0">
+            <a href="../../index.html" class="inline-flex items-center gap-1.5 sm:gap-2 font-semibold text-sand hover:text-brass transition-colors whitespace-nowrap shrink-0">
                 <i class="fa-solid fa-arrow-left text-[11px] text-brass"></i>
-                <span class="hidden sm:inline">Kembali ke Katalog Portofolio UMKM</span><span class="sm:hidden text-xs">Katalog UMKM</span>
+                <span class="hidden sm:inline">Kembali ke Katalog Portofolio UMKM</span><span class="sm:hidden text-[11px]">Katalog UMKM</span>
             </a>
-            <div class="flex items-center gap-4 text-sand/80 shrink-0">
+            <div class="flex items-center gap-3 sm:gap-4 text-sand/80 shrink-0">
                 <span class="hidden md:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full bg-brass"></span>
                     Demo #13 &bull; Scandinavian–Javanese Architectural Craft
                 </span>
-                <button type="button" onclick="toggleCartDrawer(true)" class="bg-brass text-white px-3 py-1 text-[11px] font-semibold uppercase tracking-wider hover:bg-brass-hover transition whitespace-nowrap shrink-0">
-                    Simulasi Ongkir Truk
+                <button type="button" onclick="toggleCartDrawer(true)" class="bg-brass text-white px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider hover:bg-brass-hover transition whitespace-nowrap shrink-0">
+                    <span class="hidden sm:inline">Simulasi Ongkir Truk</span><span class="sm:hidden">Ongkir Truk</span>
                 </button>
             </div>
         </div>
@@ -89,8 +90,8 @@
 
     <!-- STICKY HEADER & CART TRIGGER -->
     <header class="sticky top-0 z-40 bg-sand/95 backdrop-blur-md border-b border-sand-line">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-2 sm:gap-6">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-20 gap-2 sm:gap-6">
                 <!-- Local Vector Logo -->
                 <a href="#" class="flex items-center shrink-0 focus:outline-none">
                     <img src="assets/logo.svg" alt="KayuArta Jepara Heritage & Living" class="h-8 sm:h-11 w-auto max-w-[140px] sm:max-w-none block">
@@ -122,8 +123,8 @@
                     </button>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobileMenuBtn" onclick="toggleMobileDrawer(true)" type="button" aria-label="Buka Menu" class="lg:hidden p-2.5 border border-sand-line text-teak hover:bg-sand-dark shrink-0">
-                        <i class="fa-solid fa-bars text-lg"></i>
+                    <button id="mobileMenuBtn" onclick="toggleMobileDrawer(true)" type="button" aria-label="Buka Menu" class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 border border-sand-line text-teak hover:bg-sand-dark flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                     </button>
                 </div>
             </div>
@@ -212,48 +213,48 @@
 
     <!-- HERO SECTION: ARCHITECTURAL FURNITURE LOOKBOOK -->
     <section class="border-b border-sand-line">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12 lg:py-16">
             <!-- Top Spec Strip -->
-            <div class="grid grid-cols-2 md:grid-cols-4 border border-sand-line bg-sand-card mb-10 divide-y md:divide-y-0 md:divide-x divide-sand-line text-xs font-mono">
-                <div class="p-3.5 flex items-center justify-between">
-                    <span class="text-teak-muted">ORIGIN</span>
-                    <strong class="text-teak">TAHUNAN, JEPARA</strong>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-[1px] bg-sand-line border border-sand-line mb-6 sm:mb-10 text-[11px] sm:text-xs font-mono">
+                <div class="bg-sand-card p-2.5 sm:p-3 flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:justify-between">
+                    <span class="text-teak-muted text-[10px] sm:text-[11px]">ORIGIN</span>
+                    <strong class="text-teak leading-snug">TAHUNAN, JEPARA</strong>
                 </div>
-                <div class="p-3.5 flex items-center justify-between">
-                    <span class="text-teak-muted">KILN-DRIED MC</span>
-                    <strong class="text-teak">10% – 12% EXPORT</strong>
+                <div class="bg-sand-card p-2.5 sm:p-3 flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:justify-between">
+                    <span class="text-teak-muted text-[10px] sm:text-[11px]">KILN-DRIED MC</span>
+                    <strong class="text-teak leading-snug">10% – 12% EXPORT</strong>
                 </div>
-                <div class="p-3.5 flex items-center justify-between">
-                    <span class="text-teak-muted">LEGALITAS KAYU</span>
-                    <strong class="text-brass">SVLK / PERHUTANI TPK</strong>
+                <div class="bg-sand-card p-2.5 sm:p-3 flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:justify-between">
+                    <span class="text-teak-muted text-[10px] sm:text-[11px]">LEGALITAS KAYU</span>
+                    <strong class="text-brass leading-snug">SVLK / PERHUTANI TPK</strong>
                 </div>
-                <div class="p-3.5 flex items-center justify-between">
-                    <span class="text-teak-muted">PENGIRIMAN</span>
-                    <strong class="text-teak">TRUK EKSPEDISI MEBEL</strong>
+                <div class="bg-sand-card p-2.5 sm:p-3 flex flex-col items-start gap-0.5 xl:flex-row xl:items-center xl:justify-between">
+                    <span class="text-teak-muted text-[10px] sm:text-[11px]">PENGIRIMAN</span>
+                    <strong class="text-teak leading-snug">TRUK EKSPEDISI MEBEL</strong>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
                 <!-- Left Column (6 Cols) -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-sand-dark border border-sand-line text-teak text-xs font-mono uppercase tracking-widest">
+                <div class="lg:col-span-6 space-y-4 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-sand-dark border border-sand-line text-teak text-[10px] sm:text-xs font-mono uppercase tracking-widest">
                         <span>KOLEKSI ARSITEKTURAL 2025 &bull; DIRECT ARTISAN PRICE</span>
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] text-teak leading-[1.08]">
+                    <h1 class="font-serif text-[28px] sm:text-4xl lg:text-5xl xl:text-[54px] text-teak leading-[1.1]">
                         Kriya Kayu Jati Jepara dengan <span class="italic font-normal text-brass">Garis Ruang Modern.</span>
                     </h1>
 
-                    <p class="text-base text-teak-muted leading-relaxed">
-                        Dikerjakan langsung di bengkel kayu kami di Desa Tahunan, Jepara. Menggabungkan teknik sambungan purus-lubang tradisional (*mortise &amp; tenon joinery*) dengan proporsi desain Skandinavia yang hangat. Pilih tingkat kekeringan kayu <strong class="text-teak">Jati TPK Perhutani Grade A</strong> dan sesuaikan warna *finishing* di setiap unit.
+                    <p class="text-sm sm:text-base text-teak-muted leading-relaxed">
+                        Dikerjakan langsung di bengkel kayu kami di Desa Tahunan, Jepara. Menggabungkan teknik sambungan purus-lubang tradisional (<em>mortise &amp; tenon joinery</em>) dengan proporsi desain Skandinavia yang hangat. Pilih tingkat kekeringan kayu <strong class="text-teak">Jati TPK Perhutani Grade A</strong> dan sesuaikan warna <em>finishing</em> di setiap unit.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#katalog-koleksi" class="inline-flex items-center gap-3 bg-teak hover:bg-teak-light text-sand text-xs sm:text-sm font-bold uppercase tracking-wider px-7 py-4 transition">
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-4 pt-1 sm:pt-2">
+                        <a href="#katalog-koleksi" class="inline-flex items-center gap-2.5 sm:gap-3 bg-teak hover:bg-teak-light text-sand text-xs sm:text-sm font-bold uppercase tracking-wider px-5 sm:px-7 py-3 sm:py-4 transition">
                             <span>Jelajahi 11 Koleksi Mebel</span>
                             <i class="fa-solid fa-arrow-down text-brass text-xs"></i>
                         </a>
-                        <button type="button" onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-3 bg-sand-card hover:bg-sand-dark text-teak border border-sand-line text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-4 transition">
+                        <button type="button" onclick="toggleCartDrawer(true)" class="inline-flex items-center gap-2.5 sm:gap-3 bg-sand-card hover:bg-sand-dark text-teak border border-sand-line text-xs sm:text-sm font-bold uppercase tracking-wider px-4 sm:px-6 py-3 sm:py-4 transition">
                             <i class="fa-solid fa-calculator text-brass"></i>
                             <span>Cek Ongkir Truk Mebel</span>
                         </button>
@@ -262,15 +263,15 @@
 
                 <!-- Right Column: Lookbook Hero Frame (6 Cols) -->
                 <div class="lg:col-span-6">
-                    <div class="bg-sand-card border border-sand-line p-3 sm:p-4">
-                        <div class="relative aspect-[16/11] overflow-hidden border border-sand-line">
+                    <div class="bg-sand-card border border-sand-line p-2.5 sm:p-4">
+                        <div class="relative aspect-[16/11] max-h-64 sm:max-h-none overflow-hidden border border-sand-line">
                             <img src="assets/images/hero-living.jpg" alt="Interior Ruang Makan & Ruang Tamu Kayu Jati Jepara" class="w-full h-full object-cover">
-                            <div class="absolute bottom-4 left-4 right-4 bg-sand-card/95 backdrop-blur-md border border-sand-line p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="absolute bottom-2.5 sm:bottom-4 left-2.5 sm:left-4 right-2.5 sm:right-4 bg-sand-card/95 backdrop-blur-md border border-sand-line p-2.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                                 <div>
-                                    <span class="font-mono text-[10px] uppercase tracking-widest text-brass font-semibold">SERI UNGGULAN: PENDOPO DINING</span>
-                                    <p class="font-serif text-lg text-teak font-semibold">Meja Makan Solid Jati TPK Tanpa Sambungan Laminasi</p>
+                                    <span class="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-brass font-semibold">SERI UNGGULAN: PENDOPO DINING</span>
+                                    <p class="font-serif text-sm sm:text-lg text-teak font-semibold leading-snug">Meja Makan Solid Jati TPK Tanpa Sambungan Laminasi</p>
                                 </div>
-                                <span class="font-mono text-xs bg-teak text-sand px-3 py-1.5 whitespace-nowrap">
+                                <span class="font-mono text-[10px] sm:text-xs bg-teak text-sand px-2.5 sm:px-3 py-1 sm:py-1.5 whitespace-nowrap self-start sm:self-auto">
                                     GARANSI 10 TAHUN
                                 </span>
                             </div>
@@ -282,16 +283,16 @@
     </section>
 
     <!-- SECTION 1: INTERACTIVE CATALOG WITH ROOM FILTER, STATUS FILTER & WOOD CUSTOMIZER -->
-    <section id="katalog-koleksi" class="relative py-16 lg:py-24 border-b border-sand-line">
+    <section id="katalog-koleksi" class="relative py-10 sm:py-16 lg:py-24 border-b border-sand-line">
         <div id="katalog-furnitur" class="absolute -top-24"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Section Header -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-sand-line">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-sand-line">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-brass font-semibold mb-2">01 / KATALOG KOLEKSI &amp; KONFIGURATOR KAYU</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teak">Pilih Warna Finishing &amp; Grade Kayu di Setiap Produk</h2>
+                    <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brass font-semibold mb-1.5 sm:mb-2">01 / KATALOG KOLEKSI &amp; KONFIGURATOR KAYU</p>
+                    <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl text-teak">Pilih Warna Finishing &amp; Grade Kayu di Setiap Produk</h2>
                 </div>
-                <div class="bg-sand-card border border-sand-line p-3.5 text-xs flex flex-wrap items-center gap-4">
+                <div class="bg-sand-card border border-sand-line p-3 sm:p-3.5 text-[11px] sm:text-xs flex flex-wrap items-center gap-2.5 sm:gap-4">
                     <span class="font-mono uppercase font-semibold text-teak">Pilihan Warna Finishing:</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full inline-block border border-teak/30" style="background:#C68B59"></span>Natural Teak</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full inline-block border border-teak/30" style="background:#7A4B2A"></span>Walnut Brown</span>
@@ -301,22 +302,22 @@
             </div>
 
             <!-- Filter Bar: Room Category + Stock Status -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 my-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 my-5 sm:my-8">
                 <!-- Room Filter Buttons -->
-                <div class="flex flex-wrap gap-2" id="roomFilterContainer">
-                    <button type="button" onclick="setRoomFilter('all')" data-room="all" class="room-filter-btn bg-teak text-sand border border-teak px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                <div class="flex flex-wrap gap-1.5 sm:gap-2" id="roomFilterContainer">
+                    <button type="button" onclick="setRoomFilter('all')" data-room="all" class="room-filter-btn bg-teak text-sand border border-teak px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition">
                         Semua Koleksi (11)
                     </button>
-                    <button type="button" onclick="setRoomFilter('Ruang Tamu')" data-room="Ruang Tamu" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    <button type="button" onclick="setRoomFilter('Ruang Tamu')" data-room="Ruang Tamu" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition">
                         Ruang Tamu
                     </button>
-                    <button type="button" onclick="setRoomFilter('Ruang Makan')" data-room="Ruang Makan" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    <button type="button" onclick="setRoomFilter('Ruang Makan')" data-room="Ruang Makan" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition">
                         Ruang Makan
                     </button>
-                    <button type="button" onclick="setRoomFilter('Kamar Tidur')" data-room="Kamar Tidur" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    <button type="button" onclick="setRoomFilter('Kamar Tidur')" data-room="Kamar Tidur" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition">
                         Kamar Tidur
                     </button>
-                    <button type="button" onclick="setRoomFilter('Kursi Cafe & Hotel')" data-room="Kursi Cafe & Hotel" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition">
+                    <button type="button" onclick="setRoomFilter('Kursi Cafe & Hotel')" data-room="Kursi Cafe & Hotel" class="room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition">
                         Kursi Cafe &amp; Hotel
                     </button>
                 </div>
@@ -333,42 +334,42 @@
             </div>
 
             <!-- Lookbook Product Grid -->
-            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 <!-- Rendered via JS -->
             </div>
         </div>
     </section>
 
     <!-- SECTION 2: PERBANDINGAN GRADE KAYU JATI & PROSES KILN-DRY WORKSHOP -->
-    <section id="standar-kayu" class="py-16 lg:py-24 bg-sand-dark border-b border-sand-line">
+    <section id="standar-kayu" class="py-10 sm:py-16 lg:py-24 bg-sand-dark border-b border-sand-line">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-6 space-y-5">
-                    <p class="font-mono text-xs uppercase tracking-widest text-brass font-semibold">02 / TRANSPARANSI MATERIAL KAYU</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teak">Perbedaan Jati TPK Perhutani Grade A vs Grade B</h2>
-                    <p class="text-sm text-teak-muted leading-relaxed">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
+                <div class="lg:col-span-6 space-y-4 sm:space-y-5">
+                    <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brass font-semibold">02 / TRANSPARANSI MATERIAL KAYU</p>
+                    <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl text-teak">Perbedaan Jati TPK Perhutani Grade A vs Grade B</h2>
+                    <p class="text-xs sm:text-sm text-teak-muted leading-relaxed">
                         Di KayuArta Jepara, kami tidak pernah mencampur kayu jati muda berkadar air tinggi. Anda bebas menentukan sendiri spesifikasi bahan baku sesuai anggaran hunian maupun proyek komersial Anda.
                     </p>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                        <div class="bg-sand-card border border-sand-line p-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-1 sm:pt-2">
+                        <div class="bg-sand-card border border-sand-line p-4 sm:p-5">
                             <span class="font-mono text-[10px] uppercase bg-teak text-sand px-2 py-0.5">GRADE A &bull; TPK PERHUTANI</span>
-                            <h3 class="font-serif text-xl text-teak font-semibold mt-2">100% Teras Jati Tua Lepas Putih</h3>
-                            <ul class="mt-3 space-y-2 text-xs text-teak-muted">
+                            <h3 class="font-serif text-lg sm:text-xl text-teak font-semibold mt-2">100% Teras Jati Tua Lepas Putih</h3>
+                            <ul class="mt-2.5 sm:mt-3 space-y-1.5 sm:space-y-2 text-xs text-teak-muted">
                                 <li>&bull; Umur pohon tebangan resmi 40–60 tahun.</li>
-                                <li>&bull; Bebas gubal putih (*0% sapwood*), tahan rayap alami seumur hidup.</li>
+                                <li>&bull; Bebas gubal putih (<em>0% sapwood</em>), tahan rayap alami seumur hidup.</li>
                                 <li>&bull; Serat padat beraturan &amp; minyak alami jati tinggi.</li>
                                 <li>&bull; <strong>Garansi Konstruksi Resmi 10 Tahun.</strong></li>
                             </ul>
                         </div>
 
-                        <div class="bg-sand-card border border-sand-line p-5">
+                        <div class="bg-sand-card border border-sand-line p-4 sm:p-5">
                             <span class="font-mono text-[10px] uppercase bg-brass text-white px-2 py-0.5">GRADE B &bull; JATI RAKYAT TUA</span>
-                            <h3 class="font-serif text-xl text-teak font-semibold mt-2">Ekonomis untuk Proyek Cafe &amp; Kos</h3>
-                            <ul class="mt-3 space-y-2 text-xs text-teak-muted">
+                            <h3 class="font-serif text-lg sm:text-xl text-teak font-semibold mt-2">Ekonomis untuk Proyek Cafe &amp; Kos</h3>
+                            <ul class="mt-2.5 sm:mt-3 space-y-1.5 sm:space-y-2 text-xs text-teak-muted">
                                 <li>&bull; Kayu jati kampung pilihan berumur 20–25 tahun.</li>
-                                <li>&bull; Sudah melewati oven pengering (*Kiln-Dry MC 12%*) selama 14 hari.</li>
-                                <li>&bull; Diobat anti-bubuk (*Lentrek treatment*) sebelum perakitan.</li>
+                                <li>&bull; Sudah melewati oven pengering (<em>Kiln-Dry MC 12%</em>) selama 14 hari.</li>
+                                <li>&bull; Diobat anti-bubuk (<em>Lentrek treatment</em>) sebelum perakitan.</li>
                                 <li>&bull; <strong>Garansi Konstruksi Resmi 3 Tahun.</strong></li>
                             </ul>
                         </div>
@@ -376,16 +377,16 @@
                 </div>
 
                 <div id="bengkel-jepara" class="lg:col-span-6">
-                    <div class="bg-sand-card border border-sand-line p-4">
-                        <div class="aspect-[16/10] overflow-hidden border border-sand-line">
+                    <div class="bg-sand-card border border-sand-line p-3 sm:p-4">
+                        <div class="aspect-[16/10] max-h-56 sm:max-h-none overflow-hidden border border-sand-line">
                             <img src="assets/images/workshop-artisan.jpg" alt="Pengerjaan mebel di bengkel kayu Jepara" class="w-full h-full object-cover">
                         </div>
-                        <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="pt-3 sm:pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                             <div>
                                 <span class="font-mono text-[10px] uppercase text-brass font-semibold">WORKSHOP DESA TAHUNAN, JEPARA</span>
-                                <p class="font-serif text-xl text-teak font-semibold">Laporan Foto &amp; Video Progress Pengerjaan Setiap Minggu</p>
+                                <p class="font-serif text-base sm:text-xl text-teak font-semibold">Laporan Foto &amp; Video Progress Pengerjaan Setiap Minggu</p>
                             </div>
-                            <span class="font-mono text-xs border border-sand-line bg-sand px-3 py-1.5 text-teak">
+                            <span class="font-mono text-xs border border-sand-line bg-sand px-3 py-1.5 text-teak self-start sm:self-auto shrink-0">
                                 QC 4 TAHAP
                             </span>
                         </div>
@@ -396,25 +397,25 @@
     </section>
 
     <!-- SECTION 2.5: DOKUMENTASI WORKSHOP & INSTALASI INTERIOR (VIDEO) -->
-    <section class="py-16 bg-[#1f1712] text-[#d1c4b8] border-b border-[#3b2f27]">
+    <section class="py-10 sm:py-16 bg-[#1f1712] text-[#d1c4b8] border-b border-[#3b2f27]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-5 sm:mb-8">
                 <div>
-                    <span class="font-mono text-xs text-brass uppercase tracking-widest">[02.5] KRIYA BENGKEL &amp; LIVING SPACE</span>
-                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-[#fbf7f2] mt-1">Dokumentasi Pengamplasan Kayu &amp; Living Room</h3>
+                    <span class="font-mono text-[11px] sm:text-xs text-brass uppercase tracking-widest">[02.5] KRIYA BENGKEL &amp; LIVING SPACE</span>
+                    <h3 class="font-serif font-bold text-xl sm:text-3xl text-[#fbf7f2] mt-1">Dokumentasi Pengamplasan Kayu &amp; Living Room</h3>
                     <p class="text-xs sm:text-sm text-[#b5a698] mt-1 max-w-xl">
                         Saksikan ketelitian tangan ahli kriya kayu Jepara dalam memahat, mengamplas halus pori kayu, serta keindahan produk akhir saat menghiasi interior hunian.
                     </p>
                 </div>
                 <!-- Video Switcher -->
-                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
                     <button type="button" data-video="assets/videos/video-workshop-kayu.mp4" data-caption="KRIYA BENGKEL TAHUNAN // TAHAP PENGAMPLASAN PORI KAYU JATI SOLID"
-                        class="mebel-video-btn active px-4 py-2 bg-brass text-white font-bold border border-brass transition flex items-center gap-2">
+                        class="mebel-video-btn active px-3 sm:px-4 py-1.5 sm:py-2 bg-brass text-white font-bold border border-brass transition flex items-center gap-2">
                         <i class="fa-solid fa-play text-[10px]"></i>
                         <span>Bengkel &amp; Amplas Kayu</span>
                     </button>
                     <button type="button" data-video="assets/videos/video-interior-furnitur.mp4" data-caption="INTERIOR LIVING SPACE // MEBEL JATI SOLID TERPASANG MEWAH &amp; HANGAT"
-                        class="mebel-video-btn px-4 py-2 bg-[#2a201a] text-[#b5a698] hover:text-white font-medium border border-[#4a3b31] transition flex items-center gap-2">
+                        class="mebel-video-btn px-3 sm:px-4 py-1.5 sm:py-2 bg-[#2a201a] text-[#b5a698] hover:text-white font-medium border border-[#4a3b31] transition flex items-center gap-2">
                         <i class="fa-solid fa-film text-[10px]"></i>
                         <span>Instalasi Living Room</span>
                     </button>
@@ -422,28 +423,28 @@
             </div>
 
             <div class="border border-[#4a3b31] bg-black overflow-hidden shadow-2xl">
-                <div class="relative bg-black h-80 sm:h-[460px] overflow-hidden">
+                <div class="relative bg-black h-52 sm:h-[460px] overflow-hidden">
                     <video id="mebelVideoPlayer" class="w-full h-full object-cover" autoplay loop muted playsinline poster="assets/images/workshop-artisan.jpg" src="assets/videos/video-workshop-kayu.mp4"></video>
-                    <div class="absolute bottom-4 left-4 bg-[#1c1612]/90 backdrop-blur-md px-4 py-2 border border-[#4a3b31] font-mono text-xs text-amber-300 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                        <span id="mebelVideoCaption">KRIYA BENGKEL TAHUNAN // TAHAP PENGAMPLASAN PORI KAYU JATI SOLID</span>
+                    <div class="absolute bottom-2.5 sm:bottom-4 left-2.5 sm:left-4 right-2.5 sm:right-auto bg-[#1c1612]/90 backdrop-blur-md px-2.5 sm:px-4 py-1.5 sm:py-2 border border-[#4a3b31] font-mono text-[10px] sm:text-xs text-amber-300 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+                        <span id="mebelVideoCaption" class="truncate">KRIYA BENGKEL TAHUNAN // TAHAP PENGAMPLASAN PORI KAYU JATI SOLID</span>
                     </div>
                 </div>
                 <!-- 3 Quality Benchmarks -->
-                <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#3b2f27] bg-[#1c1612] p-6 sm:p-8">
-                    <div class="p-4 space-y-1.5">
+                <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#3b2f27] bg-[#1c1612] p-3.5 sm:p-8">
+                    <div class="p-3 sm:p-4 space-y-1">
                         <span class="font-mono text-xs text-brass font-bold tracking-wider">STANDAR // 01</span>
-                        <h4 class="font-serif text-lg font-bold text-[#fbf7f2]">Kayu Jati Solid TPK Perhutani</h4>
+                        <h4 class="font-serif text-base sm:text-lg font-bold text-[#fbf7f2]">Kayu Jati Solid TPK Perhutani</h4>
                         <p class="text-[#b5a698] text-xs leading-relaxed">Legal Wood resmi Indonesia dengan umur tebang di atas 40 tahun, kepadatan serat tinggi tanpa gubal muda.</p>
                     </div>
-                    <div class="p-4 space-y-1.5">
+                    <div class="p-3 sm:p-4 space-y-1">
                         <span class="font-mono text-xs text-emerald-400 font-bold tracking-wider">STANDAR // 02</span>
-                        <h4 class="font-serif text-lg font-bold text-[#fbf7f2]">Oven Kiln-Dry MC 10%–12%</h4>
+                        <h4 class="font-serif text-base sm:text-lg font-bold text-[#fbf7f2]">Oven Kiln-Dry MC 10%–12%</h4>
                         <p class="text-[#b5a698] text-xs leading-relaxed">Pengeringan ruang oven terkontrol selama 14 hari penuh untuk menjamin mebel tidak retak atau melengkung saat cuaca kering/dingin.</p>
                     </div>
-                    <div class="p-4 space-y-1.5">
+                    <div class="p-3 sm:p-4 space-y-1">
                         <span class="font-mono text-xs text-amber-300 font-bold tracking-wider">STANDAR // 03</span>
-                        <h4 class="font-serif text-lg font-bold text-[#fbf7f2]">Packing Truk Palet Kayu &amp; Busa</h4>
+                        <h4 class="font-serif text-base sm:text-lg font-bold text-[#fbf7f2]">Packing Truk Palet Kayu &amp; Busa</h4>
                         <p class="text-[#b5a698] text-xs leading-relaxed">Setiap sudut dilapisi foam sheet tebal, single face cardboard, dan palet kayu kokoh untuk pengiriman kargo antarkota aman tanpa baret.</p>
                     </div>
                 </div>
@@ -452,13 +453,13 @@
     </section>
 
     <!-- SECTION 3: CUSTOM SIZE & PROJECT REQUEST FORM TO WHATSAPP -->
-    <section id="custom-order" class="py-16 lg:py-24 border-b border-sand-line">
+    <section id="custom-order" class="py-10 sm:py-16 lg:py-24 border-b border-sand-line">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-sand-card border border-sand-line p-6 sm:p-10">
-                <div class="border-b border-sand-line pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="bg-sand-card border border-sand-line p-4 sm:p-10">
+                <div class="border-b border-sand-line pb-4 sm:pb-6 mb-5 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-widest text-brass font-semibold">03 / LAYANAN CUSTOM BESPOKE &amp; B2B</span>
-                        <h2 class="font-serif text-3xl text-teak mt-1">Formulir Request Ukuran Custom &amp; Gambar Kerja</h2>
+                        <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brass font-semibold">03 / LAYANAN CUSTOM BESPOKE &amp; B2B</span>
+                        <h2 class="font-serif text-xl sm:text-3xl text-teak mt-1">Formulir Request Ukuran Custom &amp; Gambar Kerja</h2>
                     </div>
                     <p class="text-xs text-teak-muted max-w-xs font-mono">
                         Punya referensi desain dari Pinterest atau gambar kerja arsitek? Kirimkan dimensi spesifik Anda ke kepala tukang kami.
@@ -523,12 +524,12 @@
     </section>
 
     <!-- SECTION 4: ULASAN PEMBELI & FOTO REAL PICT TERPASANG DI RUMAH KLIEN -->
-    <section id="ulasan-pembeli" class="py-16 lg:py-24 bg-sand-dark border-b border-sand-line">
+    <section id="ulasan-pembeli" class="py-10 sm:py-16 lg:py-24 bg-sand-dark border-b border-sand-line">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-sand-line">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-sand-line">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-brass font-semibold mb-2">04 / ARSIP INSTALASI &amp; TESTIMONI KLIEN</p>
-                    <h2 class="font-serif text-3xl sm:text-4xl text-teak">Ulasan Pembeli &amp; Foto Real Pict Terpasang di Rumah Klien</h2>
+                    <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brass font-semibold mb-1.5 sm:mb-2">04 / ARSIP INSTALASI &amp; TESTIMONI KLIEN</p>
+                    <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl text-teak">Ulasan Pembeli &amp; Foto Real Pict Terpasang di Rumah Klien</h2>
                     <p class="text-sm text-teak-muted mt-1 max-w-xl">
                         Dokumentasi asli pengiriman tim ekspedisi truk kami saat mebel kayu jati selesai dirakit di kediaman klien, kafe, dan resort.
                     </p>
@@ -556,7 +557,7 @@
             </div>
 
             <!-- 8 Buyer Real-Pict Review Cards (Paginated 4 per page) -->
-            <div id="mebelReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+            <div id="mebelReviewsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8 mt-6 sm:mt-10">
                 <!-- Buyer Card 1 (Page 1 - Makan) -->
                 <article class="mebel-review-card bg-sand-card border border-sand-line flex flex-col justify-between" data-category="makan" data-page="1">
                     <div>
@@ -569,8 +570,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-1.jpg" alt="Ibu Larasati Kusuma" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Ibu Larasati Kusuma — Pondok Indah</h3>
@@ -596,8 +597,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-2.jpg" alt="Bpk. Hendra Kusuma" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Bpk. Hendra Kusuma — BSD City</h3>
@@ -623,8 +624,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-4.jpg" alt="Aruna Coffee & Living Space" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Aruna Coffee &amp; Living Space — Bandung</h3>
@@ -650,8 +651,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-3.jpg" alt="Ibu Tari Prameswari" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Ibu Tari Prameswari — Canggu</h3>
@@ -677,8 +678,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-5.jpg" alt="dr. Rian Pratama" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">dr. Rian Pratama — CitraLand</h3>
@@ -704,8 +705,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-6.jpg" alt="Dimas Nugroho, ST" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Dimas Nugroho, ST — Arsitek Studio</h3>
@@ -731,8 +732,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-7.jpg" alt="Maya Savitri" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Maya Savitri — Kota Lama</h3>
@@ -758,8 +759,8 @@
                                 <i class="fa-solid fa-star mr-1"></i>5.0 / 5.0
                             </span>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-sand-line">
+                        <div class="p-4 sm:p-6">
+                            <div class="flex items-center gap-3 sm:gap-3.5 pb-3 sm:pb-4 mb-3 sm:mb-4 border-b border-sand-line">
                                 <img src="assets/images/cust-8.jpg" alt="Bpk. Wisnu Wardhana" class="w-12 h-12 rounded-full object-cover border border-brass shrink-0">
                                 <div>
                                     <h3 class="font-serif text-xl font-semibold text-teak">Bpk. Wisnu Wardhana — Kemang</h3>
@@ -777,12 +778,12 @@
     </section>
 
     <!-- SECTION 5: PERTANYAAN YANG SERING DITANYAKAN (FAQ ACCORDION) -->
-    <section id="faq" class="py-16 lg:py-24 border-b border-sand-line">
+    <section id="faq" class="py-10 sm:py-16 lg:py-24 border-b border-sand-line">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <p class="font-mono text-xs uppercase tracking-widest text-brass font-semibold mb-2">05 / PANDUAN PEMESANAN &amp; JAMINAN MUTU</p>
-                <h2 class="font-serif text-3xl sm:text-4xl text-teak">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
-                <p class="text-sm text-teak-muted mt-2">
+            <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+                <p class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-brass font-semibold mb-1.5 sm:mb-2">05 / PANDUAN PEMESANAN &amp; JAMINAN MUTU</p>
+                <h2 class="font-serif text-xl sm:text-3xl lg:text-4xl text-teak">Pertanyaan yang Sering Ditanyakan (FAQ)</h2>
+                <p class="text-xs sm:text-sm text-teak-muted mt-2">
                     Penjelasan teknis mengenai kekeringan kayu jati oven, garansi konstruksi, prosedur pengiriman truk mebel, dan sistem pembayaran.
                 </p>
             </div>
@@ -790,67 +791,67 @@
             <div class="space-y-3">
                 <!-- FAQ 1 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(0)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(0)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>1. Bagaimana jaminan kayu jati tidak melengkung, retak, atau dimakan bubuk kayu?</span>
                         <i id="mebelFaqIcon0" class="fa-solid fa-minus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody0" class="px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
-                        <p>Seluruh papan kayu jati di bengkel kami wajib melewati proses pengeringan ruang oven uap (<strong>Kiln-Dry Chamber</strong>) selama 12–14 hari hingga kadar air mencapai standar ekspor <strong>MC 10%–12%</strong>, serta diberikan cairan anti-hama kayu (*Lentrek treatment*) sebelum masuk tahap perakitan.</p>
+                    <div id="mebelFaqBody0" class="px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
+                        <p>Seluruh papan kayu jati di bengkel kami wajib melewati proses pengeringan ruang oven uap (<strong>Kiln-Dry Chamber</strong>) selama 12–14 hari hingga kadar air mencapai standar ekspor <strong>MC 10%–12%</strong>, serta diberikan cairan anti-hama kayu (<em>Lentrek treatment</em>) sebelum masuk tahap perakitan.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 2 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(1)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>2. Berapa lama garansi konstruksi mebel yang diberikan oleh KayuArta Jepara?</span>
                         <i id="mebelFaqIcon1" class="fa-solid fa-plus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody1" class="hidden px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
+                    <div id="mebelFaqBody1" class="hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
                         <p>Untuk produk berbahan <strong>Jati Rakyat Tua Grade B</strong> kami memberikan <strong>Garansi Konstruksi Resmi 3 Tahun</strong>, sedangkan untuk <strong>Jati Perhutani TPK Grade A (Lepas Putih)</strong> dilindungi <strong>Garansi Konstruksi 10 Tahun</strong> yang mencakup perbaikan gratis atau penggantian unit apabila sambungan purus-lubang goyang atau papan membelah alami.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 3 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(2)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>3. Mengapa pengiriman menggunakan Ekspedisi Truk Mebel Jepara dan apakah diantar sampai ke dalam rumah?</span>
                         <i id="mebelFaqIcon2" class="fa-solid fa-plus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody2" class="hidden px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
-                        <p>Furnitur kayu solid memiliki bobot dan dimensi besar sehingga jauh lebih aman dan hemat dikirim menggunakan <strong>Truk Ekspedisi Khusus Mebel Jepara</strong> (dihitung per volume m&sup3;, bukan per kilogram). Kru supir dan kernet truk kami akan menurunkan barang, membuka pelindung *foam sheet*, serta <strong>merakit mebel langsung di ruangan rumah Anda tanpa biaya tambahan</strong>.</p>
+                    <div id="mebelFaqBody2" class="hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
+                        <p>Furnitur kayu solid memiliki bobot dan dimensi besar sehingga jauh lebih aman dan hemat dikirim menggunakan <strong>Truk Ekspedisi Khusus Mebel Jepara</strong> (dihitung per volume m&sup3;, bukan per kilogram). Kru supir dan kernet truk kami akan menurunkan barang, membuka pelindung <em>foam sheet</em>, serta <strong>merakit mebel langsung di ruangan rumah Anda tanpa biaya tambahan</strong>.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 4 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(3)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>4. Bagaimana prosedur pemesanan ukuran custom dan sistem pembayaran DP 50%?</span>
                         <i id="mebelFaqIcon3" class="fa-solid fa-plus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody3" class="hidden px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
-                        <p>Untuk pesanan *Pre-Order Custom 14 Hari*, pembayaran dilakukan dalam 2 tahap yang aman: <strong>DP 50%</strong> saat gambar kerja 3D disetujui untuk memulai pemotongan kayu, dan <strong>Pelunasan 50%</strong> setelah mebel selesai difinishing (melalui video call inspeksi di gudang Jepara) atau saat truk ekspedisi tiba di lokasi Anda.</p>
+                    <div id="mebelFaqBody3" class="hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
+                        <p>Untuk pesanan <em>Pre-Order Custom 14 Hari</em>, pembayaran dilakukan dalam 2 tahap yang aman: <strong>DP 50%</strong> saat gambar kerja 3D disetujui untuk memulai pemotongan kayu, dan <strong>Pelunasan 50%</strong> setelah mebel selesai difinishing (melalui video call inspeksi di gudang Jepara) atau saat truk ekspedisi tiba di lokasi Anda.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 5 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(4)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>5. Apakah pembeli bisa berkunjung langsung ke Workshop Tahunan Jepara atau meminta sampel kayu?</span>
                         <i id="mebelFaqIcon4" class="fa-solid fa-plus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody4" class="hidden px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
-                        <p>Sangat bisa. Anda dapat mengunjungi bengkel produksi kami di Jl. Raya Jepara–Kudus KM 6 (Desa Tahunan) maupun galeri sampel di Kemang Timur Jakarta. Untuk proyek interior luar kota, kami juga dapat mengirimkan kotak *Sample Kit* berisi 4 potongan blok kayu jati dengan 4 warna finishing berbeda ke alamat Anda.</p>
+                    <div id="mebelFaqBody4" class="hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
+                        <p>Sangat bisa. Anda dapat mengunjungi bengkel produksi kami di Jl. Raya Jepara–Kudus KM 6 (Desa Tahunan) maupun galeri sampel di Kemang Timur Jakarta. Untuk proyek interior luar kota, kami juga dapat mengirimkan kotak <em>Sample Kit</em> berisi 4 potongan blok kayu jati dengan 4 warna finishing berbeda ke alamat Anda.</p>
                     </div>
                 </div>
 
                 <!-- FAQ 6 -->
                 <div class="bg-sand-card border border-sand-line">
-                    <button type="button" onclick="toggleMebelFaq(5)" class="w-full px-6 py-4 text-left flex items-center justify-between font-bold text-teak text-sm">
+                    <button type="button" onclick="toggleMebelFaq(5)" class="w-full px-4 sm:px-6 py-3.5 sm:py-4 text-left flex items-center justify-between font-bold text-teak text-xs sm:text-sm">
                         <span>6. Bagaimana cara merawat permukaan meja makan dan sofa kayu jati agar tetap awet puluhan tahun?</span>
                         <i id="mebelFaqIcon5" class="fa-solid fa-plus text-brass text-xs shrink-0 ml-4"></i>
                     </button>
-                    <div id="mebelFaqBody5" class="hidden px-6 pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-4">
-                        <p>Seluruh produk kami dilapisi *Polyurethane (PU) Acrylic Top Coat* yang tahan tumpahan air hangat dan noda makanan harian. Cukup bersihkan dengan kain mikrofiber lembap, dan setiap 6–12 bulan sekali oleskan *beeswax* atau *teak oil* alami yang sudah kami sertakan gratis di dalam paket pengiriman.</p>
+                    <div id="mebelFaqBody5" class="hidden px-4 sm:px-6 pb-4 sm:pb-5 text-xs sm:text-sm text-teak-muted space-y-2 border-t border-sand-line pt-3.5 sm:pt-4">
+                        <p>Seluruh produk kami dilapisi <em>Polyurethane (PU) Acrylic Top Coat</em> yang tahan tumpahan air hangat dan noda makanan harian. Cukup bersihkan dengan kain mikrofiber lembap, dan setiap 6–12 bulan sekali oleskan <em>beeswax</em> atau <em>teak oil</em> alami yang sudah kami sertakan gratis di dalam paket pengiriman.</p>
                     </div>
                 </div>
             </div>
@@ -859,17 +860,17 @@
 
     <!-- FOOTER -->
         <!-- FOOTER KAYUARTA JEPARA -->
-    <footer id="kontak-footer" class="bg-[#1c1612] text-[#d1c4b8] border-t border-[#3b2f27] mt-16 text-xs">
+    <footer id="kontak-footer" class="bg-[#1c1612] text-[#d1c4b8] border-t border-[#3b2f27] mt-10 sm:mt-16 text-xs">
         <!-- 1. Top Architectural Timber CTA Banner -->
-        <div class="border-b border-[#3b2f27] bg-[#271f1a] py-10">
+        <div class="border-b border-[#3b2f27] bg-[#271f1a] py-8 sm:py-10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
                     <div class="max-w-2xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-semibold mb-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] sm:text-xs font-mono font-semibold mb-2.5 sm:mb-3">
                             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
                             <span>Kayu Jati Solid TPK Perhutani Legal Wood</span>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl font-serif text-[#fbf7f2] tracking-tight">
+                        <h3 class="text-xl sm:text-3xl font-serif text-[#fbf7f2] tracking-tight">
                             Hadirkan Kehangatan &amp; Kemewahan Kayu Jati Alami
                         </h3>
                         <p class="text-xs sm:text-sm text-[#b5a698] mt-2 leading-relaxed font-sans">
@@ -1026,13 +1027,13 @@
                     </div>
 
                     <p class="text-[11px] text-teak-muted leading-relaxed">
-                        *Pengiriman mebel kayu menggunakan <strong class="text-teak">Truk Ekspedisi Khusus Mebel Jepara</strong> (bukan kurir paket reguler), sudah termasuk pembungkusan *single-face corrugated paper*, *foam sheet*, dan perakitan di dalam ruangan.
+                        *Pengiriman mebel kayu menggunakan <strong class="text-teak">Truk Ekspedisi Khusus Mebel Jepara</strong> (bukan kurir paket reguler), sudah termasuk pembungkusan <em>single-face corrugated paper</em>, <em>foam sheet</em>, dan perakitan di dalam ruangan.
                     </p>
                 </div>
             </div>
 
             <!-- Drawer Footer -->
-            <div class="p-6 border-t border-sand-line bg-sand-card space-y-3">
+            <div class="p-4 sm:p-6 border-t border-sand-line bg-sand-card space-y-2.5 sm:space-y-3">
                 <div class="flex items-center justify-between text-xs text-teak-muted">
                     <span>Subtotal Harga Mebel</span>
                     <span id="cartSubtotalText" class="font-mono font-semibold text-teak">Rp 0</span>
@@ -1242,9 +1243,9 @@
             currentRoomFilter = room;
             document.querySelectorAll(".room-filter-btn").forEach(btn => {
                 if (btn.getAttribute("data-room") === room) {
-                    btn.className = "room-filter-btn bg-teak text-sand border border-teak px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition";
+                    btn.className = "room-filter-btn bg-teak text-sand border border-teak px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition";
                 } else {
-                    btn.className = "room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition";
+                    btn.className = "room-filter-btn bg-sand-card text-teak border border-sand-line hover:bg-sand-dark px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider transition";
                 }
             });
             renderProducts();
@@ -1287,29 +1288,29 @@
                     <article class="bg-sand-card border border-sand-line flex flex-col justify-between">
                         <div>
                             <!-- Image & Badges -->
-                            <div class="relative aspect-[4/3] overflow-hidden border-b border-sand-line bg-sand-dark">
+                            <div class="relative aspect-[4/3] max-h-52 sm:max-h-none overflow-hidden border-b border-sand-line bg-sand-dark">
                                 <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                                <span class="absolute top-3 left-3 ${isReady ? 'bg-teak text-sand' : 'bg-brass text-white'} font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 font-semibold">
+                                <span class="absolute top-2.5 sm:top-3 left-2.5 sm:left-3 ${isReady ? 'bg-teak text-sand' : 'bg-brass text-white'} font-mono text-[10px] uppercase tracking-wider px-2 sm:px-2.5 py-0.5 sm:py-1 font-semibold">
                                     ${prod.status}
                                 </span>
-                                <span class="absolute bottom-3 right-3 bg-sand-card/95 border border-sand-line text-teak font-mono text-[10px] px-2.5 py-1 font-semibold">
+                                <span class="absolute bottom-2.5 sm:bottom-3 right-2.5 sm:right-3 bg-sand-card/95 border border-sand-line text-teak font-mono text-[10px] px-2 sm:px-2.5 py-0.5 sm:py-1 font-semibold">
                                     Vol: ${prod.volumeCbm.toFixed(2)} m&sup3;
                                 </span>
                             </div>
 
                             <!-- Specs & Customizer -->
-                            <div class="p-6 space-y-4">
+                            <div class="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
                                 <div>
-                                    <div class="flex items-center justify-between text-[11px] font-mono text-teak-muted uppercase">
+                                    <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] font-mono text-teak-muted uppercase">
                                         <span>${prod.room}</span>
                                         <span>${prod.dimensions}</span>
                                     </div>
-                                    <h3 class="font-serif text-xl text-teak font-semibold mt-1 leading-snug">${prod.name}</h3>
+                                    <h3 class="font-serif text-lg sm:text-xl text-teak font-semibold mt-1 leading-snug">${prod.name}</h3>
                                 </div>
 
                                 <!-- Interactive Wood Finish Selector -->
-                                <div class="pt-3 border-t border-sand-line">
-                                    <div class="flex items-center justify-between text-xs mb-2">
+                                <div class="pt-2.5 sm:pt-3 border-t border-sand-line">
+                                    <div class="flex items-center justify-between text-xs mb-1.5 sm:mb-2">
                                         <span class="font-mono uppercase text-[10px] text-teak-muted">Warna Finishing:</span>
                                         <strong class="font-mono text-[11px] text-teak">${prod.selectedFinish}</strong>
                                     </div>
@@ -1324,15 +1325,15 @@
                                 </div>
 
                                 <!-- Interactive Wood Grade Toggle -->
-                                <div class="pt-3 border-t border-sand-line">
+                                <div class="pt-2.5 sm:pt-3 border-t border-sand-line">
                                     <span class="block font-mono uppercase text-[10px] text-teak-muted mb-1.5">Pilih Grade Kayu Jati:</span>
                                     <div class="grid grid-cols-2 gap-2">
                                         <button type="button" onclick="selectCardGrade('${prod.id}', 'Grade B')"
-                                            class="py-1.5 px-2 text-[11px] font-mono border text-center transition ${prod.selectedGrade === 'Grade B' ? 'bg-teak text-sand border-teak font-bold' : 'bg-sand text-teak border-sand-line'}">
+                                            class="py-1.5 px-2 text-[10px] sm:text-[11px] font-mono border text-center transition ${prod.selectedGrade === 'Grade B' ? 'bg-teak text-sand border-teak font-bold' : 'bg-sand text-teak border-sand-line'}">
                                             Grade B (Standar)
                                         </button>
                                         <button type="button" onclick="selectCardGrade('${prod.id}', 'Grade A')"
-                                            class="py-1.5 px-2 text-[11px] font-mono border text-center transition ${prod.selectedGrade === 'Grade A' ? 'bg-teak text-sand border-teak font-bold' : 'bg-sand text-teak border-sand-line'}">
+                                            class="py-1.5 px-2 text-[10px] sm:text-[11px] font-mono border text-center transition ${prod.selectedGrade === 'Grade A' ? 'bg-teak text-sand border-teak font-bold' : 'bg-sand text-teak border-sand-line'}">
                                             TPK Grade A (+20%)
                                         </button>
                                     </div>
@@ -1341,12 +1342,12 @@
                         </div>
 
                         <!-- Price & Add to Cart Footer -->
-                        <div class="px-6 pb-6 pt-3 border-t border-sand-line flex items-center justify-between gap-3">
+                        <div class="px-3.5 sm:px-6 pb-4 sm:pb-6 pt-3 border-t border-sand-line flex items-center justify-between gap-2 sm:gap-3">
                             <div>
                                 <span class="block font-mono text-[10px] uppercase text-teak-muted">Harga Bengkel</span>
-                                <span class="font-mono text-lg font-bold text-teak">${formatIDR(price)}</span>
+                                <span class="font-mono text-base sm:text-lg font-bold text-teak">${formatIDR(price)}</span>
                             </div>
-                            <button type="button" onclick="addToCart('${prod.id}')" class="bg-brass hover:bg-brass-hover text-white text-xs font-bold uppercase tracking-wider px-4 py-3 transition inline-flex items-center gap-2">
+                            <button type="button" onclick="addToCart('${prod.id}')" class="bg-brass hover:bg-brass-hover text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3 sm:px-4 py-2.5 sm:py-3 transition inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
                                 <i class="fa-solid fa-plus text-[10px]"></i>
                                 <span>Masukkan Pesanan</span>
                             </button>
@@ -1538,12 +1539,12 @@
             if (open) {
                 backdrop.classList.remove('opacity-0', 'pointer-events-none');
                 backdrop.classList.add('opacity-100', 'pointer-events-auto');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
                 document.body.classList.add('overflow-hidden');
             } else {
                 backdrop.classList.add('opacity-0', 'pointer-events-none');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
                 document.body.classList.remove('overflow-hidden');
             }
         }

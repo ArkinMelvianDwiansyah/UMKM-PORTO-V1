@@ -71,7 +71,8 @@
                               linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
             background-size: 32px 32px;
         }
-    </style>
+        html, body { overflow-x: clip; max-width: 100%; }
+  </style>
 </head>
 <body class="bg-[#F6F5F2] text-[#111315] font-sans antialiased selection:bg-[#FF4D1C] selection:text-white">
 
@@ -205,78 +206,78 @@
     </aside>
 
     <!-- HERO SECTION -->
-    <section class="relative bg-[#F6F5F2] text-[#111315] overflow-hidden crop-mark-grid py-14 lg:py-20 border-b border-zinc-300">
+    <section class="relative bg-[#F6F5F2] text-[#111315] overflow-hidden crop-mark-grid py-8 sm:py-14 lg:py-20 border-b border-zinc-300">
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="grid lg:grid-cols-12 gap-7 sm:gap-12 items-center">
                 <!-- Left Column -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex flex-wrap items-center gap-2.5 bg-white border border-zinc-300 px-3.5 py-1.5 text-xs font-mono uppercase tracking-wider text-zinc-800">
+                <div class="lg:col-span-7 space-y-4 sm:space-y-6">
+                    <div class="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 bg-white border border-zinc-300 px-3 sm:px-3.5 py-1.5 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider text-zinc-800">
                         <span class="bg-[#FF4D1C] text-white px-2 py-0.5 text-[10px] font-bold">PABRIK TANGAN PERTAMA</span>
                         <span>KAPASITAS 25.000 PCS/BULAN • GARANSI JAHITAN & PRESISI WAKTU</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-[#111315]">
+                    <h1 class="text-[26px] sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.14] sm:leading-[1.08] text-[#111315]">
                         Manufaktur Konveksi <span class="underline decoration-[#FF4D1C] decoration-4 underline-offset-4">Seragam Kerja, Kaos Sablon, Jersey</span> & Kemasan Korporat.
                     </h1>
 
-                    <p class="text-zinc-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    <p class="text-zinc-600 text-sm sm:text-lg leading-relaxed max-w-2xl">
                         Vendor produksi garmen terintegrasi untuk 500+ Perusahaan, Instansi BUMN, Komunitas, dan Brand Clothing. Dilengkapi mesin <strong>Bordir Komputer 12 Kepala Barudan Jepang</strong>, meja sablon Rotary otomatis, dan mesin Sublimasi Epson Original.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                        <a href="#kalkulator-grosir" class="inline-flex items-center justify-center gap-3 bg-[#FF4D1C] hover:bg-[#111315] text-white font-bold px-7 py-4 transition-colors text-sm uppercase tracking-wider">
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-3.5 pt-1 sm:pt-2">
+                        <a href="#kalkulator-grosir" class="inline-flex items-center justify-center gap-2.5 sm:gap-3 bg-[#FF4D1C] hover:bg-[#111315] text-white font-bold px-5 sm:px-7 py-3.5 sm:py-4 transition-colors text-xs sm:text-sm uppercase tracking-wider">
                             <i class="fa-solid fa-calculator"></i>
                             <span>Hitung Harga Grosir & Diskon</span>
                         </a>
-                        <a href="#katalog-bahan" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-100 text-[#111315] border border-zinc-400 font-bold px-6 py-4 transition-colors text-sm uppercase tracking-wider">
+                        <a href="#katalog-bahan" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-zinc-100 text-[#111315] border border-zinc-400 font-bold px-5 sm:px-6 py-3.5 sm:py-4 transition-colors text-xs sm:text-sm uppercase tracking-wider">
                             <i class="fa-solid fa-swatchbook text-[#4F46E5]"></i>
                             <span>Spesifikasi Kain & Size Chart</span>
                         </a>
                     </div>
 
                     <!-- Technical Spec Metrics -->
-                    <div class="grid grid-cols-3 gap-0 pt-6 border-t border-zinc-300">
-                        <div class="bg-white border border-zinc-300 p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-[#FF4D1C]">-22%</div>
-                            <div class="text-xs text-zinc-600 font-medium mt-1">Potongan Harga Pabrik Order ≥120 Pcs</div>
+                    <div class="grid grid-cols-3 gap-0 pt-4 sm:pt-6 border-t border-zinc-300">
+                        <div class="bg-white border border-zinc-300 p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-lg sm:text-3xl font-bold text-[#FF4D1C] leading-tight">-22%</div>
+                            <div class="text-[10px] sm:text-xs text-zinc-600 font-medium mt-1 leading-snug">Diskon Pabrik ≥120 Pcs</div>
                         </div>
-                        <div class="bg-white border-y border-r border-zinc-300 p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-[#111315]">RP 0</div>
-                            <div class="text-xs text-zinc-600 font-medium mt-1">Biaya Desain Mockup 3D & Sample Fisik*</div>
+                        <div class="bg-white border-y border-r border-zinc-300 p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-lg sm:text-3xl font-bold text-[#111315] leading-tight">RP 0</div>
+                            <div class="text-[10px] sm:text-xs text-zinc-600 font-medium mt-1 leading-snug">Desain Mockup 3D*</div>
                         </div>
-                        <div class="bg-white border-y border-r border-zinc-300 p-4">
-                            <div class="font-mono text-2xl sm:text-3xl font-bold text-[#4F46E5]">100% QC</div>
-                            <div class="text-xs text-zinc-600 font-medium mt-1">Garansi Retur Ganti Baru Cacat Produksi</div>
+                        <div class="bg-white border-y border-r border-zinc-300 p-2.5 sm:p-4 min-w-0">
+                            <div class="font-mono text-lg sm:text-3xl font-bold text-[#4F46E5] leading-tight">100% QC</div>
+                            <div class="text-[10px] sm:text-xs text-zinc-600 font-medium mt-1 leading-snug">Garansi Retur Cacat</div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Right Column Visual -->
                 <div class="lg:col-span-5">
-                    <div class="relative bg-white border-2 border-[#111315] p-3 shadow-[8px_8px_0px_#111315]">
+                    <div class="relative bg-white border-2 border-[#111315] p-2.5 sm:p-3 shadow-[5px_5px_0px_#111315] sm:shadow-[8px_8px_0px_#111315]">
                         <!-- Technical Header Bar -->
-                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-200 font-mono text-[11px]">
-                            <span class="text-zinc-700 font-semibold">
-                                <i class="fa-solid fa-industry text-[#FF4D1C] mr-1"></i> WORKSHOP BANDUNG & JAKARTA
+                        <div class="flex items-center justify-between gap-2 pb-2 mb-2 sm:pb-2.5 sm:mb-2.5 border-b border-zinc-200 font-mono text-[10px] sm:text-[11px]">
+                            <span class="text-zinc-700 font-semibold leading-tight">
+                                <i class="fa-solid fa-industry text-[#FF4D1C] mr-1"></i> WORKSHOP BANDUNG & JKT
                             </span>
-                            <span class="bg-[#111315] text-white px-2 py-0.5 font-bold">
-                                FAKTUR PAJAK PPN TERSEDIA
+                            <span class="bg-[#111315] text-white px-2 py-0.5 font-bold whitespace-nowrap">
+                                PPN TERSEDIA
                             </span>
                         </div>
 
                         <div class="relative overflow-hidden bg-zinc-900">
                             <img src="assets/images/porto-kaos.jpg"
                                  alt="Produksi Konveksi Seragam dan Kaos Sablon Arka Garment"
-                                 class="w-full h-[390px] object-cover">
-                            <div class="absolute bottom-3 left-3 right-3 bg-[#111315]/95 text-white border border-zinc-700 p-4">
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <div>
-                                        <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-[#FF4D1C]">SPESIFIKASI JAHITAN EKSPOR</span>
-                                        <h2 class="text-sm font-bold text-white">Jahitan Rantai 3 Jarum + Steam Uap Presisi</h2>
+                                 class="w-full h-[250px] sm:h-[390px] object-cover">
+                            <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 bg-[#111315]/95 text-white border border-zinc-700 p-3 sm:p-4">
+                                <div class="flex items-center justify-between gap-2 mb-1 sm:mb-1.5">
+                                    <div class="min-w-0">
+                                        <span class="font-mono text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider sm:tracking-widest text-[#FF4D1C] block">SPESIFIKASI JAHITAN EKSPOR</span>
+                                        <h2 class="text-xs sm:text-sm font-bold text-white leading-snug">Jahitan Rantai 3 Jarum + Steam Uap Presisi</h2>
                                     </div>
-                                    <span class="font-mono text-[11px] bg-[#4F46E5] text-white px-2.5 py-0.5 font-semibold">MIN. 12 PCS</span>
+                                    <span class="font-mono text-[10px] sm:text-[11px] bg-[#4F46E5] text-white px-2 sm:px-2.5 py-0.5 font-semibold shrink-0">MIN. 12 PCS</span>
                                 </div>
-                                <p class="text-xs text-zinc-300 leading-relaxed">
+                                <p class="text-[11px] sm:text-xs text-zinc-300 leading-relaxed">
                                     Melewati 3 tahap Quality Control (cutting pola laser, kerapatan obras benang, dan curing sablon 160°C) serta dikemas polybag satuan.
                                 </p>
                             </div>
@@ -288,24 +289,24 @@
     </section>
 
     <!-- INTERACTIVE KALKULATOR HARGA GROSIR BERTINGKAT (TIERED PRICING) -->
-    <section id="kalkulator-grosir" class="relative py-20 bg-white border-b border-zinc-300">
+    <section id="kalkulator-grosir" class="relative py-10 sm:py-20 bg-white border-b border-zinc-300">
         <div id="kalkulator-harga" class="absolute -top-24"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-10 gap-3 sm:gap-4">
                 <div>
-                    <span class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-[#4F46E5] mb-2">
+                    <span class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#4F46E5] mb-1.5 sm:mb-2">
                         [01] TIERED WHOLESALE PRICING ENGINE
                     </span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111315] tracking-tight">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111315] tracking-tight">
                         Kalkulator Harga Grosir Bertingkat
                     </h2>
                 </div>
-                <p class="text-zinc-600 text-sm max-w-md">
+                <p class="text-zinc-600 text-xs sm:text-sm max-w-md">
                     Semakin tinggi kuantitas produksi, semakin besar diskon harga pabrik yang dihitung otomatis. Pilih artikel konveksi dan gramasi kain di bawah ini.
                 </p>
             </div>
 
-            <div class="grid lg:grid-cols-12 gap-8 items-start bg-[#111315] text-white p-6 sm:p-10 border-2 border-[#111315] dark-tech-grid">
+            <div class="grid lg:grid-cols-12 gap-6 sm:gap-8 items-start bg-[#111315] text-white p-4 sm:p-10 border-2 border-[#111315] dark-tech-grid">
                 
                 <!-- Left Column: Product, Fabric & Quantity Controls (7 cols) -->
                 <div class="lg:col-span-7 space-y-7">
@@ -540,7 +541,7 @@
     </section>
 
     <!-- INTERACTIVE KATALOG BAHAN KAIN & SIZE CHART TABS / MODAL -->
-    <section id="katalog-bahan" class="py-20 bg-[#F6F5F2] border-b border-zinc-300">
+    <section id="katalog-bahan" class="py-10 sm:py-20 bg-[#F6F5F2] border-b border-zinc-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 
@@ -680,12 +681,12 @@
     </section>
 
     <!-- PORTFOLIO GALLERY OF FINISHED UNIFORMS / JERSEYS -->
-    <section id="portofolio" class="py-20 bg-white border-b border-zinc-300">
+    <section id="portofolio" class="py-10 sm:py-20 bg-white border-b border-zinc-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
                     <span class="font-mono text-[#4F46E5] font-bold text-xs uppercase tracking-widest">[04] DOKUMENTASI PRODUKSI AKTUAL</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111315] mt-1">Arsip Produksi Arka Garment</h2>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111315] mt-1">Arsip Produksi Arka Garment</h2>
                 </div>
                 <p class="text-zinc-600 text-sm max-w-md">Lebih dari 350.000+ potong pakaian seragam dan merchandise telah didistribusikan ke seluruh Indonesia.</p>
             </div>
@@ -755,12 +756,12 @@
     </section>
 
     <!-- PRODUCTION STEPS & CLIENT TESTIMONIALS -->
-    <section id="alur-produksi" class="py-20 bg-[#111315] text-white dark-tech-grid">
+    <section id="alur-produksi" class="py-10 sm:py-20 bg-[#111315] text-white dark-tech-grid">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
             <div>
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <span class="font-mono text-[#FF4D1C] font-bold text-xs uppercase tracking-widest">[05] SOP MANUFAKTUR TERINTEGRASI</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">5 Tahap Produksi di Pabrik Arka Garment</h2>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mt-2">5 Tahap Produksi di Pabrik Arka Garment</h2>
                 </div>
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -846,7 +847,7 @@
 
             <!-- Client Trust & Testimonials -->
             <div id="klien" class="space-y-8 pt-4">
-                <div class="bg-zinc-900 border border-zinc-800 p-8 text-center">
+                <div class="bg-zinc-900 border border-zinc-800 p-4 sm:p-8 text-center">
                     <p class="font-mono text-xs font-bold uppercase tracking-widest text-indigo-300 mb-6">
                         DIPERCAYA OLEH 500+ INSTANSI, KORPORASI, KAMPUS & KOMUNITAS DI INDONESIA
                     </p>
@@ -1106,11 +1107,11 @@
     </section>
 
     <!-- FAQ ACCORDION SECTION (6 ITEMS) -->
-    <section id="faq" class="py-20 bg-[#F6F5F2] border-b border-zinc-300">
+    <section id="faq" class="py-10 sm:py-20 bg-[#F6F5F2] border-b border-zinc-300">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-10">
                 <span class="font-mono text-[#FF4D1C] font-bold text-xs uppercase tracking-widest block mb-1">[07] INFORMASI PEMESANAN & PRODUKSI</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-[#111315]">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-[#111315]">Pertanyaan yang Sering Diajukan (FAQ)</h2>
                 <p class="text-zinc-600 text-sm mt-1">Ketentuan minimum order, pembuatan sampel fisik, hingga garansi retur cacat produksi.</p>
             </div>
 
@@ -1326,10 +1327,10 @@
 
     <!-- FLOATING WA BUTTON -->
     <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Arka%20Garment,%20saya%20ingin%20konsultasi%20produksi%20seragam/kaos%20dan%20minta%20mockup%20gratis."
-       target="_blank" rel="noopener"
-       class="fixed bottom-6 right-6 z-40 bg-[#FF4D1C] hover:bg-[#111315] text-white font-bold px-5 py-3.5 border-2 border-[#111315] shadow-[4px_4px_0px_#111315] flex items-center gap-3 transition-colors">
+       target="_blank" rel="noopener" aria-label="Konsultasi Konveksi via WhatsApp"
+       class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 bg-[#FF4D1C] hover:bg-[#111315] text-white font-bold w-12 h-12 sm:w-auto sm:h-auto sm:px-5 sm:py-3.5 rounded-full sm:rounded-none border-2 border-[#111315] shadow-[3px_3px_0px_#111315] sm:shadow-[4px_4px_0px_#111315] flex items-center justify-center sm:gap-3 transition-colors">
         <i class="fa-brands fa-whatsapp text-2xl"></i>
-        <div class="text-left leading-tight">
+        <div class="hidden sm:block text-left leading-tight">
             <span class="block font-mono text-[10px] uppercase tracking-wider font-bold text-orange-100">Gratis Desain Mockup</span>
             <span class="text-sm">Konsultasi Konveksi</span>
         </div>

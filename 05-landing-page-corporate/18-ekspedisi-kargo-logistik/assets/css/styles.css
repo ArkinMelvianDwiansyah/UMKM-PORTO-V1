@@ -1,5 +1,16 @@
 /* PT SAMUDERA LOGISTIK NUSANTARA Custom CSS */
 
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Ensure slide-over mobile drawer becomes visible when opened */
+#mobileDrawer:not(.translate-x-full) {
+  visibility: visible !important;
+}
+
 :root {
   --navy-deep: #0C1E36;
   --navy-dark: #081426;

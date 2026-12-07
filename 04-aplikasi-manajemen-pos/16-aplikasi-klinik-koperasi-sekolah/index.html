@@ -85,7 +85,8 @@
             }
         }
         html, body {
-            overflow-x: hidden;
+            overflow-x: clip;
+            max-width: 100%;
             scroll-behavior: smooth;
         }
     </style>
@@ -93,33 +94,34 @@
 <body class="font-sans antialiased selection:bg-clinical selection:text-white">
 
     <!-- TOP PORTFOLIO DEMO BAR -->
-    <div class="bg-slate-950 text-slate-100 text-xs py-2 px-4 border-b border-slate-800 relative z-50">
-        <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4 flex-nowrap overflow-x-auto">
-            <div class="flex items-center gap-3 shrink-0 whitespace-nowrap">
-                <a href="../../index.html" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-clinical text-white font-semibold px-3 py-1 rounded-md transition-colors duration-150 border border-slate-700 whitespace-nowrap shrink-0">
-                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
-                    <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden text-xs">Katalog UMKM</span>
+    <div class="bg-slate-950 text-slate-100 text-xs py-2 px-3 sm:px-4 border-b border-slate-800 relative z-50">
+        <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
+            <div class="flex items-center justify-between sm:justify-start gap-2 sm:gap-3 shrink-0">
+                <a href="../../index.html" class="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-clinical text-white font-semibold px-2.5 sm:px-3 py-1 rounded-md transition-colors duration-150 border border-slate-700 whitespace-nowrap shrink-0 text-[11px] sm:text-xs">
+                    <i class="fa-solid fa-arrow-left text-[10px] sm:text-[11px]"></i>
+                    <span class="hidden sm:inline">Kembali ke Katalog Portofolio</span><span class="sm:hidden">Katalog UMKM</span>
                 </a>
+                <span class="sm:hidden font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/30 font-bold">Demo 3-in-1</span>
                 <span class="hidden lg:inline-flex items-center gap-2 text-slate-400 font-mono text-[11px] whitespace-nowrap">
                     <span class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
                     <span>DEMO #16 • 3-IN-1 WEB APP: KLINIK APOTEK (SOAP) • SPP SEKOLAH • KOPERASI KSP</span>
                 </span>
             </div>
-            <div class="flex items-center gap-2 font-mono text-[11px] shrink-0 whitespace-nowrap">
+            <div class="grid grid-cols-3 sm:flex sm:items-center gap-1.5 sm:gap-2 font-mono text-[10px] sm:text-[11px] shrink-0">
                 <span class="text-slate-400 hidden sm:inline">Ganti Modul:</span>
-                <button onclick="switchApp('klinik')" class="px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40 hover:bg-teal-600 hover:text-white transition whitespace-nowrap">1. SIMKlinik</button>
-                <button onclick="switchApp('eduspp')" class="px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40 hover:bg-blue-600 hover:text-white transition whitespace-nowrap">2. EduSPP</button>
-                <button onclick="switchApp('koperasi')" class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white transition whitespace-nowrap">3. KoperasiKu</button>
+                <button id="demoTabBtn_klinik" onclick="switchApp('klinik')" class="min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-teal-600 text-white border border-teal-400 hover:bg-teal-600 hover:text-white transition whitespace-nowrap text-center font-bold">1. SIMKlinik</button>
+                <button id="demoTabBtn_eduspp" onclick="switchApp('eduspp')" class="min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40 hover:bg-blue-600 hover:text-white transition whitespace-nowrap text-center font-semibold">2. EduSPP</button>
+                <button id="demoTabBtn_koperasi" onclick="switchApp('koperasi')" class="min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white transition whitespace-nowrap text-center font-semibold">3. KoperasiKu</button>
             </div>
         </div>
     </div>
 
     <!-- ENTERPRISE TOP NAVBAR & MODULE SWITCHER -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 flex-nowrap">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-14 sm:h-20 flex items-center justify-between gap-3 sm:gap-4 flex-nowrap">
             <!-- Brand & Active Sub-Brand Logo -->
-            <div class="flex items-center gap-3 shrink-0">
-                <img src="assets/logo.svg" alt="NusaERP" class="h-10 w-auto shrink-0">
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <img src="assets/logo.svg" alt="NusaERP" class="h-8 sm:h-10 w-auto shrink-0">
                 <span class="h-6 w-[1px] bg-slate-200 hidden sm:inline-block shrink-0"></span>
                 <img id="activeSubLogo" src="assets/logo-medika.svg" alt="Active Module Logo" class="h-9 w-auto hidden sm:inline-block shrink-0">
             </div>
@@ -155,8 +157,8 @@
                 </div>
 
                 <!-- Mobile Hamburger Toggle Button -->
-                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 hover:bg-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul ERP">
-                    <i class="fa-solid fa-bars text-lg"></i>
+                <button id="mobileNavToggleBtn" onclick="toggleMobileDrawer(true)" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 hover:bg-slate-200 flex items-center justify-center shrink-0 transition" aria-label="Buka Menu Modul ERP">
+                    <i class="fa-solid fa-bars text-base sm:text-lg"></i>
                 </button>
             </div>
         </div>
@@ -237,7 +239,7 @@
 
             <!-- Quick Action Tools inside Drawer -->
             <div class="mt-5 space-y-2">
-                <button onclick="switchApp('eduspp'); printSppReceipt(0); toggleMobileDrawer(false);" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
+                <button onclick="switchApp('eduspp'); openSppReceiptModal('00981241'); toggleMobileDrawer(false);" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center justify-center gap-2 transition">
                     <i class="fa-solid fa-receipt text-blue-600"></i>
                     <span>Cetak Sampel Kwitansi SPP</span>
                 </button>
@@ -261,66 +263,66 @@
     </div>
 
     <!-- MAIN WORKSPACE CONTAINER -->
-    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+    <main class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4 sm:py-6">
 
         <!-- ========================================================================= -->
         <!-- APP 1: SIMKLINIK & APOTEK (REKAM MEDIS SOAP & STOK OBAT EXPIRED ALERT)    -->
         <!-- ========================================================================= -->
-        <section id="appView_klinik" class="space-y-6">
+        <section id="appView_klinik" class="space-y-4 sm:space-y-6">
             <div id="modul-klinik"></div>
             <!-- Top Clinic Banner & KPI Strip -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-slate-500 font-semibold">ANTREAN POLI HARI INI</span>
-                        <div class="text-2xl font-extrabold text-slate-900 font-mono mt-1" id="kpiClinicQueueCount">5 Pasien</div>
-                        <span class="text-[11px] text-teal-700 font-semibold">Poli Umum &amp; Poli Gigi Aktif</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-slate-500 font-semibold leading-tight">ANTREAN POLI</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-clinical-light text-clinical flex items-center justify-center border border-teal-200 shrink-0">
+                            <i class="fa-solid fa-user-injured text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-clinical-light text-clinical flex items-center justify-center border border-teal-200">
-                        <i class="fa-solid fa-user-injured text-lg"></i>
-                    </div>
+                    <div class="text-base sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="kpiClinicQueueCount">5 Pasien</div>
+                    <span class="text-[10px] sm:text-[11px] text-teal-700 font-semibold block mt-1 leading-snug">Poli Umum &amp; Gigi Aktif</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-slate-500 font-semibold">REKAM MEDIS SOAP TERKIRIM</span>
-                        <div class="text-2xl font-extrabold text-slate-900 font-mono mt-1" id="kpiSoapDoneCount">28 EMR</div>
-                        <span class="text-[11px] text-emerald-700 font-semibold" title="Format RME sesuai standar Permenkes No. 24/2022 (Modul API SatuSehat Kemenkes opsional Enterprise)"><i class="fa-solid fa-check-double mr-1"></i>Format RME SatuSehat (Simulasi/Add-on)</span>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-slate-500 font-semibold leading-tight">REKAM MEDIS SOAP</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 shrink-0">
+                            <i class="fa-solid fa-file-medical text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
-                        <i class="fa-solid fa-file-medical text-lg"></i>
-                    </div>
+                    <div class="text-base sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="kpiSoapDoneCount">28 EMR</div>
+                    <span class="text-[10px] sm:text-[11px] text-emerald-700 font-semibold block mt-1 leading-snug" title="Format RME sesuai standar Permenkes No. 24/2022 (Modul API SatuSehat Kemenkes opsional Enterprise)"><i class="fa-solid fa-check-double mr-1"></i>Standar RME SatuSehat</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-slate-500 font-semibold">TOTAL SKU OBAT APOTEK</span>
-                        <div class="text-2xl font-extrabold text-slate-900 font-mono mt-1" id="kpiTotalDrugUnits">482 Unit</div>
-                        <span class="text-[11px] text-slate-500">Potong stok otomatis dari E-Resep</span>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-slate-500 font-semibold leading-tight">SKU OBAT APOTEK</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200 shrink-0">
+                            <i class="fa-solid fa-pills text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-200">
-                        <i class="fa-solid fa-pills text-lg"></i>
-                    </div>
+                    <div class="text-base sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="kpiTotalDrugUnits">482 Unit</div>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-1 leading-snug">Potong stok otomatis E-Resep</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between border-amber-300 bg-amber-50/40">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-amber-800 font-bold">PERINGATAN EXPIRED &lt; 90 HARI</span>
-                        <div class="text-2xl font-extrabold text-amber-700 font-mono mt-1" id="kpiExpiredAlertCount">3 Batch Obat</div>
-                        <button onclick="filterDrugInventory('expiring')" class="text-[11px] text-amber-800 font-bold underline hover:text-slate-900">Klik untuk filter batch mendekati ED</button>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 border-amber-300 bg-amber-50/40 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-amber-800 font-bold leading-tight">EXPIRED &lt; 90 HARI</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center border border-amber-300 shrink-0">
+                            <i class="fa-solid fa-triangle-exclamation text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center border border-amber-300">
-                        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
-                    </div>
+                    <div class="text-base sm:text-2xl font-extrabold text-amber-700 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="kpiExpiredAlertCount">3 Batch Obat</div>
+                    <button onclick="filterDrugInventory('expiring')" class="text-[10px] sm:text-[11px] text-amber-800 font-bold underline hover:text-slate-900 text-left mt-1 leading-snug">Filter batch mendekati ED</button>
                 </div>
             </div>
 
             <!-- Main Clinic Grid: Left Patient Queue (4 cols) + Right Interactive SOAP & E-Resep Form (8 cols) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
                 <!-- Left: Live Antrean Poli Umum & Gigi -->
                 <div class="lg:col-span-5 enterprise-panel rounded-xl overflow-hidden">
-                    <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+                    <div class="p-3.5 sm:p-4 bg-slate-900 text-white flex items-center justify-between gap-2">
                         <div>
                             <h2 class="font-bold text-sm flex items-center gap-2">
                                 <i class="fa-solid fa-users-viewfinder text-teal-400"></i>
@@ -328,7 +330,7 @@
                             </h2>
                             <p class="text-[11px] text-slate-400">Klik "Periksa" untuk memuat data pasien ke Form SOAP</p>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 shrink-0">
                             <img src="assets/images/clinic-room.jpg" alt="Klinik" class="w-8 h-8 rounded object-cover border border-slate-700">
                         </div>
                     </div>
@@ -340,15 +342,15 @@
 
                 <!-- Right: Interactive Form Input Rekam Medis SOAP + E-Resep Apotek -->
                 <div class="lg:col-span-7 enterprise-panel rounded-xl overflow-hidden">
-                    <div class="p-4 bg-clinical text-white flex flex-wrap items-center justify-between gap-2">
+                    <div class="p-3.5 sm:p-4 bg-clinical text-white flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <span class="font-mono text-[10px] uppercase tracking-widest bg-slate-900/30 px-2 py-0.5 rounded">ELECTRONIC MEDICAL RECORD (FORMAT SOAP)</span>
-                            <h2 class="font-bold text-base mt-1" id="soapActivePatientHeader">Pemeriksaan Pasien: Bpk. Rahmat Hidayat (RM-2026-0104)</h2>
+                            <h2 class="font-bold text-sm sm:text-base mt-1" id="soapActivePatientHeader">Pemeriksaan Pasien: Bpk. Rahmat Hidayat (RM-2026-0104)</h2>
                         </div>
                         <span class="font-mono text-xs bg-white text-clinical font-bold px-3 py-1 rounded-lg" id="soapActivePoliBadge">POLI UMUM • A-014</span>
                     </div>
 
-                    <form id="soapForm" onsubmit="saveSoapAndDeductStock(event)" class="p-5 space-y-5">
+                    <form id="soapForm" onsubmit="saveSoapAndDeductStock(event)" class="p-3.5 sm:p-5 space-y-4 sm:space-y-5">
                         <!-- S: SUBJECTIVE -->
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
                             <div class="sm:col-span-3">
@@ -418,10 +420,10 @@
                                 <p class="text-[11px] text-slate-500 mt-1">Otomatis memotong stok obat Apotek</p>
                             </div>
                             <div class="sm:col-span-9 space-y-3">
-                                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
-                                    <div class="text-xs font-bold text-slate-800 flex items-center justify-between">
+                                <div class="bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200 space-y-3">
+                                    <div class="text-xs font-bold text-slate-800 flex flex-wrap items-center justify-between gap-1">
                                         <span>Tambah Obat ke E-Resep Pasien:</span>
-                                        <span class="font-mono text-[11px] text-clinical">Integrasi Stok Apotek Real-time</span>
+                                        <span class="font-mono text-[10px] sm:text-[11px] text-clinical">Integrasi Stok Apotek Real-time</span>
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -451,7 +453,7 @@
                                     <span class="text-[11px] text-slate-500">
                                         <i class="fa-solid fa-bolt text-clinical mr-1"></i>Saat disimpan, stok obat di Tabel Apotek di bawah langsung berkurang otomatis.
                                     </span>
-                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-clinical hover:bg-clinical-dark text-white font-bold text-xs shadow-sm transition flex items-center gap-2">
+                                    <button type="submit" class="w-full sm:w-auto min-h-[40px] justify-center px-5 py-2.5 rounded-xl bg-clinical hover:bg-clinical-dark text-white font-bold text-xs shadow-sm transition flex items-center gap-2">
                                         <i class="fa-solid fa-floppy-disk"></i>
                                         <span>Simpan Rekam Medis SOAP &amp; Potong Stok Apotek</span>
                                     </button>
@@ -464,32 +466,32 @@
 
             <!-- TABEL STOK OBAT APOTEK & FILTER PERINGATAN KADALUARSA (< 90 HARI) -->
             <div class="enterprise-panel rounded-xl overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="p-3.5 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <div class="flex items-center gap-3">
                         <img src="assets/images/clinic-pharmacy.jpg" alt="Apotek" class="w-12 h-12 rounded-xl object-cover border border-slate-200 hidden sm:block">
                         <div>
-                            <h3 class="font-bold text-base text-slate-900">Tabel Inventori Stok Obat Apotek &amp; Monitoring Batch Kadaluarsa (FEFO)</h3>
+                            <h3 class="font-bold text-sm sm:text-base text-slate-900">Tabel Inventori Stok Obat Apotek &amp; Monitoring Batch Kadaluarsa (FEFO)</h3>
                             <p class="text-xs text-slate-500">Pantau sisa stok real-time setelah dipotong E-Resep dokter &amp; deteksi dini obat mendekati masa kadaluarsa (&lt; 90 Hari).</p>
                         </div>
                     </div>
 
                     <!-- Filter Buttons -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="filterDrugInventory('all')" id="drugFilter_all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <button onclick="filterDrugInventory('all')" id="drugFilter_all" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">
                             Semua Obat (7)
                         </button>
-                        <button onclick="filterDrugInventory('expiring')" id="drugFilter_expiring" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-1.5">
+                        <button onclick="filterDrugInventory('expiring')" id="drugFilter_expiring" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-1.5">
                             <i class="fa-solid fa-clock-rotate-left"></i>
                             <span>Expired Alert &lt; 90 Hari</span>
                         </button>
-                        <button onclick="filterDrugInventory('low')" id="drugFilter_low" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
+                        <button onclick="filterDrugInventory('low')" id="drugFilter_low" class="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
                             Stok Menipis
                         </button>
                     </div>
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full min-w-[680px] text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500">
                                 <th class="py-3 px-4">Kode &amp; Nama Obat</th>
@@ -512,66 +514,66 @@
         <!-- ========================================================================= -->
         <!-- APP 2: EDUSPP — SISTEM ADMINISTRASI SPP SEKOLAH, BIMBEL & PESANTREN       -->
         <!-- ========================================================================= -->
-        <section id="appView_eduspp" class="hidden space-y-6">
+        <section id="appView_eduspp" class="hidden space-y-4 sm:space-y-6">
             <div id="modul-sekolah"></div>
             <div id="modul-eduspp"></div>
             <!-- Top KPI Summary -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-slate-500 font-semibold">TARGET TAGIHAN SPP BULAN INI</span>
-                        <div class="text-2xl font-extrabold text-slate-900 font-mono mt-1" id="sppTotalTargetText">Rp 6.450.000</div>
-                        <span class="text-[11px] text-slate-500">7 Siswa / Santri Terdaftar Demo</span>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-slate-500 font-semibold leading-tight">TARGET SPP BULAN INI</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-blue-50 text-royal flex items-center justify-center border border-blue-200 shrink-0">
+                            <i class="fa-solid fa-file-invoice-dollar text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-royal flex items-center justify-center border border-blue-200">
-                        <i class="fa-solid fa-file-invoice-dollar text-lg"></i>
-                    </div>
+                    <div class="text-[15px] sm:text-2xl font-extrabold text-slate-900 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="sppTotalTargetText">Rp 6.450.000</div>
+                    <span class="text-[10px] sm:text-[11px] text-slate-500 block mt-1 leading-snug">7 Siswa / Santri Demo</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-emerald-700 font-semibold">SUDAHTERBAYAR / LUNAS</span>
-                        <div class="text-2xl font-extrabold text-emerald-600 font-mono mt-1" id="sppPaidTotalText">Rp 3.150.000</div>
-                        <span class="text-[11px] text-emerald-700 font-semibold" id="sppPaidCountText">3 Siswa Lunas</span>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-emerald-700 font-semibold leading-tight">SUDAH TERBAYAR</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200 shrink-0">
+                            <i class="fa-solid fa-circle-check text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-200">
-                        <i class="fa-solid fa-circle-check text-lg"></i>
-                    </div>
+                    <div class="text-[15px] sm:text-2xl font-extrabold text-emerald-600 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="sppPaidTotalText">Rp 3.150.000</div>
+                    <span class="text-[10px] sm:text-[11px] text-emerald-700 font-semibold block mt-1 leading-snug" id="sppPaidCountText">3 Siswa Lunas</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex items-center justify-between border-rose-200 bg-rose-50/30">
-                    <div>
-                        <span class="font-mono text-[11px] uppercase text-rose-700 font-bold">TUNGGAKAN / BELUM LUNAS</span>
-                        <div class="text-2xl font-extrabold text-rose-600 font-mono mt-1" id="sppUnpaidTotalText">Rp 3.300.000</div>
-                        <span class="text-[11px] text-rose-700 font-semibold" id="sppUnpaidCountText">4 Wali Murid Perlu Diingatkan</span>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 border-rose-200 bg-rose-50/30 min-w-0">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase text-rose-700 font-bold leading-tight">BELUM LUNAS</span>
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center border border-rose-200 shrink-0">
+                            <i class="fa-solid fa-bell text-xs sm:text-lg"></i>
+                        </div>
                     </div>
-                    <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center border border-rose-200">
-                        <i class="fa-solid fa-bell text-lg"></i>
-                    </div>
+                    <div class="text-[15px] sm:text-2xl font-extrabold text-rose-600 font-mono mt-1.5 sm:mt-2 leading-tight truncate" id="sppUnpaidTotalText">Rp 3.300.000</div>
+                    <span class="text-[10px] sm:text-[11px] text-rose-700 font-semibold block mt-1 leading-snug" id="sppUnpaidCountText">4 Wali Murid Perlu Diingatkan</span>
                 </div>
 
-                <div class="enterprise-panel rounded-xl p-4 flex flex-col justify-between bg-slate-900 text-white">
-                    <div class="font-mono text-[10px] uppercase text-blue-300">FITUR UNGGULAN BENDAHARA</div>
-                    <button onclick="openBulkWaBroadcastModal()" class="mt-2 w-full py-2.5 px-3 rounded-lg bg-royal hover:bg-royal-dark text-white font-bold text-xs transition flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Broadcast Pengingat SPP ke WA Ortu</span>
+                <div class="enterprise-panel rounded-xl p-3 sm:p-5 flex flex-col justify-between bg-slate-900 text-white min-w-0">
+                    <div class="font-mono text-[9px] sm:text-[10px] uppercase text-blue-300 leading-tight">FITUR UNGGULAN BENDAHARA</div>
+                    <button onclick="openBulkWaBroadcastModal()" class="mt-2 w-full min-h-[38px] py-2 sm:py-2.5 px-2.5 sm:px-3 rounded-lg bg-royal hover:bg-royal-dark text-white font-bold text-[11px] sm:text-xs transition flex items-center justify-center gap-1.5 sm:gap-2 leading-tight">
+                        <i class="fa-brands fa-whatsapp text-sm shrink-0"></i>
+                        <span>Broadcast SPP WA</span>
                     </button>
                 </div>
             </div>
 
             <!-- Student SPP Table & Class Filter -->
             <div class="enterprise-panel rounded-xl overflow-hidden">
-                <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="p-3.5 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
                     <div class="flex items-center gap-3">
                         <img src="assets/images/school-campus.jpg" alt="Sekolah" class="w-12 h-12 rounded-xl object-cover border border-slate-200 hidden sm:block">
                         <div>
-                            <h2 class="font-bold text-base text-slate-900">Daftar Tagihan SPP Bulanan Siswa &amp; Santri (Oktober 2026)</h2>
+                            <h2 class="font-bold text-sm sm:text-base text-slate-900">Daftar Tagihan SPP Bulanan Siswa &amp; Santri (Oktober 2026)</h2>
                             <p class="text-xs text-slate-500">Filter per kelas, kirim pengingat tagihan WA otomatis ke orang tua, atau cetak kwitansi resmi.</p>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select id="sppClassFilter" onchange="renderSppTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                    <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
+                        <select id="sppClassFilter" onchange="renderSppTable()" class="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                             <option value="all">Semua Kelas (SMP &amp; Tahfidz)</option>
                             <option value="Kelas 7A SMP">Kelas 7A SMP</option>
                             <option value="Kelas 8B SMP">Kelas 8B SMP</option>
@@ -579,7 +581,7 @@
                             <option value="Asrama Tahfidz">Asrama Tahfidz</option>
                         </select>
 
-                        <select id="sppStatusFilter" onchange="renderSppTable()" class="px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+                        <select id="sppStatusFilter" onchange="renderSppTable()" class="w-full sm:w-auto px-3 py-2 rounded-lg border border-slate-300 text-xs font-bold bg-white">
                             <option value="all">Semua Status Pembayaran</option>
                             <option value="Belum Bayar">Belum Bayar</option>
                             <option value="Cicilan">Cicilan Sebagian</option>
@@ -589,7 +591,7 @@
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table class="w-full min-w-[760px] text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500">
                                 <th class="py-3 px-4">NISN &amp; Nama Siswa</th>
@@ -612,14 +614,14 @@
         <!-- ========================================================================= -->
         <!-- APP 3: KOPERASIKU — SISTEM KOPERASI SIMPAN PINJAM (KSP) & BMT SYARIAH      -->
         <!-- ========================================================================= -->
-        <section id="appView_koperasi" class="hidden space-y-6">
+        <section id="appView_koperasi" class="hidden space-y-4 sm:space-y-6">
             <div id="modul-koperasi"></div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
                 <!-- Left: Buku Simpanan Anggota & Kartu Angsuran Digital (6 cols) -->
-                <div class="lg:col-span-6 space-y-6">
+                <div class="lg:col-span-6 space-y-4 sm:space-y-6">
                     <div class="enterprise-panel rounded-xl overflow-hidden">
-                        <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+                        <div class="p-3.5 sm:p-4 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div>
                                 <h2 class="font-bold text-sm flex items-center gap-2">
                                     <i class="fa-solid fa-book-bookmark text-emerald-400"></i>
@@ -627,13 +629,13 @@
                                 </h2>
                                 <p class="text-[11px] text-slate-400">Klik "+ Setor Simpanan" untuk menambah saldo tabungan anggota</p>
                             </div>
-                            <button onclick="addQuickSavingsDeposit()" class="px-3 py-1.5 rounded-lg bg-coop hover:bg-coop-dark text-white font-bold text-xs">
+                            <button onclick="addQuickSavingsDeposit()" class="self-start sm:self-auto min-h-[36px] px-3 py-1.5 rounded-lg bg-coop hover:bg-coop-dark text-white font-bold text-xs shrink-0 whitespace-nowrap">
                                 + Setor Simpanan
                             </button>
                         </div>
 
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
+                            <table class="w-full min-w-[520px] text-left border-collapse">
                                 <thead>
                                     <tr class="bg-slate-50 border-b border-slate-200 font-mono text-[10px] uppercase text-slate-500">
                                         <th class="py-2.5 px-3">ID &amp; Anggota</th>
@@ -651,19 +653,19 @@
                     </div>
 
                     <!-- Kartu Angsuran Digital Aktif -->
-                    <div class="enterprise-panel rounded-xl p-5 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                    <div class="enterprise-panel rounded-xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-200 pb-3">
                             <div>
                                 <span class="font-mono text-[10px] uppercase tracking-wider text-coop font-bold">KARTU ANGSURAN PINJAMAN DIGITAL</span>
-                                <h3 class="font-bold text-base text-slate-900" id="activeLoanCardMember">Bpk. Suryono Pedagang Pasar (KSP-2026-019)</h3>
+                                <h3 class="font-bold text-sm sm:text-base text-slate-900" id="activeLoanCardMember">Bpk. Suryono Pedagang Pasar (KSP-2026-019)</h3>
                             </div>
-                            <button onclick="recordLoanInstallmentPayment()" class="px-3.5 py-2 rounded-lg bg-coop hover:bg-coop-dark text-white font-bold text-xs flex items-center gap-1.5">
+                            <button onclick="recordLoanInstallmentPayment()" class="w-full sm:w-auto min-h-[38px] justify-center px-3.5 py-2 rounded-lg bg-coop hover:bg-coop-dark text-white font-bold text-xs flex items-center gap-1.5 shrink-0">
                                 <i class="fa-solid fa-money-bill-wave"></i>
                                 <span>Catat Bayar Angsuran Bulan Ini</span>
                             </button>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-3 font-mono text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 font-mono text-xs bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-200">
                             <div>
                                 <span class="text-[10px] text-slate-500 block">PLAFON PINJAMAN</span>
                                 <strong class="text-slate-900" id="loanCardPlafon">Rp 12.000.000</strong>
@@ -672,7 +674,7 @@
                                 <span class="text-[10px] text-slate-500 block">PROGRESS CICILAN</span>
                                 <strong class="text-coop" id="loanCardProgress">Bulan 4 / 12</strong>
                             </div>
-                            <div>
+                            <div class="col-span-2 sm:col-span-1 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200">
                                 <span class="text-[10px] text-slate-500 block">SISA POKOK</span>
                                 <strong class="text-rose-600" id="loanCardRemaining">Rp 8.000.000</strong>
                             </div>
@@ -686,15 +688,15 @@
 
                 <!-- Right: Kalkulator Simulasi Pinjaman & Tabel Jadwal Angsuran Bulanan (6 cols) -->
                 <div class="lg:col-span-6 enterprise-panel rounded-xl overflow-hidden">
-                    <div class="p-4 bg-coop text-white flex items-center justify-between">
+                    <div class="p-3.5 sm:p-4 bg-coop text-white flex items-center justify-between gap-2">
                         <div>
-                            <span class="font-mono text-[10px] uppercase tracking-widest bg-slate-900/25 px-2 py-0.5 rounded">SIMULASI KREDIT KSP &amp; AKAD MURABAHAH BMT</span>
-                            <h2 class="font-bold text-base mt-1">Kalkulator Pinjaman &amp; Tabel Jadwal Angsuran Bulanan</h2>
+                            <span class="font-mono text-[10px] uppercase tracking-widest bg-slate-900/25 px-2 py-0.5 rounded inline-block">SIMULASI KREDIT KSP &amp; AKAD MURABAHAH BMT</span>
+                            <h2 class="font-bold text-sm sm:text-base mt-1">Kalkulator Pinjaman &amp; Tabel Jadwal Angsuran Bulanan</h2>
                         </div>
-                        <i class="fa-solid fa-calculator text-2xl opacity-80"></i>
+                        <i class="fa-solid fa-calculator text-xl sm:text-2xl opacity-80 shrink-0"></i>
                     </div>
 
-                    <div class="p-5 space-y-4">
+                    <div class="p-3.5 sm:p-5 space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label class="block font-mono text-[10px] uppercase text-slate-500 mb-1">Plafon Pinjaman (Rp)</label>
@@ -725,7 +727,7 @@
                         </div>
 
                         <!-- Summary Highlight Box -->
-                        <div class="grid grid-cols-3 gap-3 bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 font-mono text-xs">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 bg-emerald-50/70 p-3 sm:p-3.5 rounded-xl border border-emerald-200 font-mono text-xs">
                             <div>
                                 <span class="text-[10px] text-slate-500 block">ANGSURAN POKOK/BLN</span>
                                 <strong class="text-slate-900" id="simMonthlyPrincipal">Rp 1.000.000</strong>
@@ -734,7 +736,7 @@
                                 <span class="text-[10px] text-slate-500 block">JASA / BAGI HASIL</span>
                                 <strong class="text-coop" id="simMonthlyInterest">Rp 150.000</strong>
                             </div>
-                            <div>
+                            <div class="col-span-2 sm:col-span-1 pt-2 sm:pt-0 border-t sm:border-t-0 border-emerald-200/80">
                                 <span class="text-[10px] text-slate-500 block">SETORAN PER BULAN</span>
                                 <strong class="text-slate-900 text-sm" id="simMonthlyTotal">Rp 1.150.000</strong>
                             </div>
@@ -742,8 +744,8 @@
 
                         <!-- Amortization Schedule Table -->
                         <div class="border border-slate-200 rounded-xl overflow-hidden">
-                            <div class="max-h-72 overflow-y-auto">
-                                <table class="w-full text-left border-collapse font-mono text-xs">
+                            <div class="max-h-72 overflow-y-auto overflow-x-auto">
+                                <table class="w-full min-w-[460px] text-left border-collapse font-mono text-xs">
                                     <thead class="bg-slate-100 sticky top-0 border-b border-slate-200 text-[10px] uppercase text-slate-600">
                                         <tr>
                                             <th class="py-2.5 px-3">Bulan</th>
@@ -801,11 +803,11 @@
             </div>
 
             <div class="border border-slate-800 bg-black rounded-2xl overflow-hidden shadow-2xl">
-                <div class="relative bg-black h-64 sm:h-[360px] overflow-hidden">
+                <div class="relative bg-black h-56 sm:h-[360px] overflow-hidden">
                     <video id="erpVideoPlayer" class="w-full h-full object-cover" autoplay loop muted playsinline poster="assets/images/clinic-room.jpg" src="assets/videos/video-klinik-medis.mp4"></video>
-                    <div class="absolute bottom-3 left-3 bg-slate-950/90 backdrop-blur-md px-3.5 py-1.5 border border-slate-700 rounded-lg font-mono text-xs text-teal-300 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping"></span>
-                        <span id="erpVideoCaption">SIMKLINIK // KONSULTASI POLI, REKAM MEDIS SOAP &amp; E-RESEP APOTEK</span>
+                    <div class="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-auto bg-slate-950/90 backdrop-blur-md px-3 py-1.5 border border-slate-700 rounded-lg font-mono text-[10px] sm:text-xs text-teal-300 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-ping shrink-0"></span>
+                        <span id="erpVideoCaption" class="truncate sm:whitespace-normal">SIMKLINIK // KONSULTASI POLI, REKAM MEDIS SOAP &amp; E-RESEP APOTEK</span>
                     </div>
                 </div>
                 <!-- 3 Pillars -->
@@ -1343,21 +1345,21 @@
 
     <!-- PRINTABLE KWITANSI SPP / NOTA RESEP / KARTU ANGSURAN MODAL -->
     <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 border border-slate-200 shadow-2xl relative max-h-[92vh] flex flex-col">
-            <button onclick="closeReceiptModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Tutup">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-6 border border-slate-200 shadow-2xl relative max-h-[92vh] flex flex-col">
+            <button onclick="closeReceiptModal()" class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700" aria-label="Tutup">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div id="printableReceiptArea" class="space-y-4 text-xs text-slate-800 overflow-y-auto flex-1 pr-1">
+            <div id="printableReceiptArea" class="space-y-4 text-xs text-slate-800 overflow-y-auto flex-1 pr-1 pt-1">
                 <!-- Populated dynamically -->
             </div>
 
-            <div class="mt-5 flex justify-end gap-2 pt-3 border-t border-slate-200">
-                <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center gap-1.5">
+            <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row justify-end gap-2 pt-3 border-t border-slate-200 shrink-0">
+                <button onclick="window.print()" class="w-full sm:w-auto min-h-[38px] justify-center px-4 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center gap-1.5">
                     <i class="fa-solid fa-print"></i>
                     <span>Cetak Resmi / Simpan PDF</span>
                 </button>
-                <button onclick="closeReceiptModal()" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
+                <button onclick="closeReceiptModal()" class="w-full sm:w-auto min-h-[38px] justify-center px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">
                     Tutup
                 </button>
             </div>
@@ -1365,7 +1367,7 @@
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="erpToast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl border border-teal-500 shadow-xl flex items-center gap-2.5 text-xs font-semibold">
+    <div id="erpToast" class="fixed bottom-4 sm:bottom-5 left-3 right-3 sm:left-auto sm:right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl border border-teal-500 shadow-xl flex items-center gap-2.5 text-xs font-semibold">
         <i class="fa-solid fa-circle-check text-teal-400"></i>
         <span id="erpToastMsg">Berhasil disimpan!</span>
     </div>
@@ -1431,15 +1433,23 @@
 
         // SWITCH ACTIVE ENTERPRISE APP
         function switchApp(appKey) {
+            const demoColors = {
+                klinik: { active: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-teal-600 text-white border border-teal-400 hover:bg-teal-600 hover:text-white transition whitespace-nowrap text-center font-bold', inactive: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40 hover:bg-teal-600 hover:text-white transition whitespace-nowrap text-center font-semibold' },
+                eduspp: { active: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-blue-600 text-white border border-blue-400 hover:bg-blue-600 hover:text-white transition whitespace-nowrap text-center font-bold', inactive: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40 hover:bg-blue-600 hover:text-white transition whitespace-nowrap text-center font-semibold' },
+                koperasi: { active: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-emerald-600 text-white border border-emerald-400 hover:bg-emerald-600 hover:text-white transition whitespace-nowrap text-center font-bold', inactive: 'min-h-[34px] sm:min-h-0 px-2 sm:px-2.5 py-1 sm:py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600 hover:text-white transition whitespace-nowrap text-center font-semibold' }
+            };
             ['klinik', 'eduspp', 'koperasi'].forEach(k => {
                 const sec = document.getElementById('appView_' + k);
                 const btn = document.getElementById('tabBtn_' + k);
+                const demoBtn = document.getElementById('demoTabBtn_' + k);
                 if (k === appKey) {
                     sec.classList.remove('hidden');
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 bg-slate-900 text-white shadow-xs whitespace-nowrap';
+                    if (btn) btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 bg-slate-900 text-white shadow-xs whitespace-nowrap';
+                    if (demoBtn) demoBtn.className = demoColors[k].active;
                 } else {
                     sec.classList.add('hidden');
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 text-slate-700 hover:bg-white whitespace-nowrap';
+                    if (btn) btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-2 text-slate-700 hover:bg-white whitespace-nowrap';
+                    if (demoBtn) demoBtn.className = demoColors[k].inactive;
                 }
             });
 
@@ -1501,10 +1511,10 @@
                         ? 'bg-teal-100 text-teal-800 border-teal-300'
                         : 'bg-amber-100 text-amber-800 border-amber-200';
                 return `
-                    <div class="p-4 transition ${isCurrent ? 'bg-clinical-light/60 border-l-4 border-l-clinical' : 'hover:bg-slate-50'}">
+                    <div class="p-3 sm:p-4 transition ${isCurrent ? 'bg-clinical-light/60 border-l-4 border-l-clinical' : 'hover:bg-slate-50'}">
                         <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <div class="flex items-center gap-2">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                                     <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-slate-900 text-white">${p.queueNo}</span>
                                     <span class="font-mono text-[11px] text-slate-500">${p.rmNo}</span>
                                     <span class="text-[11px] font-semibold text-clinical">${p.poli}</span>
@@ -1512,10 +1522,10 @@
                                 <div class="font-bold text-sm text-slate-900 mt-1">${p.name}</div>
                                 <p class="text-xs text-slate-500 mt-0.5">${p.complaint}</p>
                             </div>
-                            <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${badgeCls}">${p.status}</span>
+                            <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${badgeCls}">${p.status}</span>
                         </div>
                         <div class="mt-3 flex items-center justify-end gap-2">
-                            <button onclick="loadPatientToSoap('${p.id}')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-clinical text-white font-semibold text-xs transition">
+                            <button onclick="loadPatientToSoap('${p.id}')" class="min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-clinical text-white font-semibold text-xs transition">
                                 Periksa Pasien (Isi SOAP)
                             </button>
                         </div>
@@ -1574,13 +1584,13 @@
                 return;
             }
             c.innerHTML = draftResep.map(r => `
-                <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs">
-                    <div>
+                <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200 text-xs">
+                    <div class="min-w-0 flex-1 leading-snug">
                         <span class="font-bold text-slate-800">${r.name}</span>
-                        <span class="font-mono text-clinical font-bold ml-2">× ${r.qty}</span>
-                        <span class="text-slate-500 ml-2">(${r.signa})</span>
+                        <span class="font-mono text-clinical font-bold ml-1.5">× ${r.qty}</span>
+                        <span class="text-slate-500 ml-1.5 block sm:inline">(${r.signa})</span>
                     </div>
-                    <button type="button" onclick="removeDraftResepItem('${r.code}')" class="text-rose-600 hover:text-rose-800 font-bold">
+                    <button type="button" onclick="removeDraftResepItem('${r.code}')" class="w-7 h-7 rounded-lg flex items-center justify-center text-rose-600 hover:bg-rose-50 hover:text-rose-800 font-bold shrink-0">
                         <i class="fa-solid fa-trash-can"></i>
                     </button>
                 </div>
@@ -1733,7 +1743,7 @@
                         <td class="py-3 px-4 text-center">
                             <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded border ${badge}">${s.status.toUpperCase()}</span>
                         </td>
-                        <td class="py-3 px-4 text-right space-x-1.5">
+                        <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
                             ${s.status !== 'Lunas' ? `
                                 <button onclick="sendSingleSppWaReminder('${s.nisn}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-[11px] inline-flex items-center gap-1">
                                     <i class="fa-brands fa-whatsapp"></i>
@@ -1787,9 +1797,9 @@
             if (!s) return;
             const area = document.getElementById('printableReceiptArea');
             area.innerHTML = `
-                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <img src="assets/logo-eduspp.svg" alt="EduSPP" class="h-9 w-auto">
-                    <div class="text-right font-mono">
+                <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pr-8 sm:pr-10">
+                    <img src="assets/logo-eduspp.svg" alt="EduSPP" class="h-8 sm:h-9 w-auto self-start">
+                    <div class="text-left sm:text-right font-mono">
                         <div class="font-bold text-slate-900">KWITANSI RESMI PEMBAYARAN SPP</div>
                         <div class="text-[11px] text-slate-500">NO: KW-SPP/2026/${s.nisn}</div>
                     </div>
@@ -1902,7 +1912,7 @@
             for (let m = 1; m <= 6; m++) {
                 const isPaid = m <= paidMonthsOnActiveLoan;
                 rows += `
-                    <div class="flex items-center justify-between px-3 py-2 rounded-lg border text-xs font-mono ${
+                    <div class="flex flex-wrap items-center justify-between gap-1 px-3 py-2 rounded-lg border text-[11px] sm:text-xs font-mono ${
                         isPaid ? 'bg-emerald-50/60 border-emerald-200 text-emerald-900' : 'bg-white border-slate-200 text-slate-600'
                     }">
                         <span>Angsuran Ke-${m} (Pokok Rp 1jt + Jasa Rp 150rb)</span>
@@ -1952,9 +1962,9 @@
 
             const area = document.getElementById('printableReceiptArea');
             area.innerHTML = `
-                <div class="border-b border-slate-200 pb-3 flex items-center justify-between">
-                    <img src="assets/logo-koperasi.svg" alt="KoperasiKu" class="h-9 w-auto">
-                    <div class="text-right font-mono">
+                <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 pr-8 sm:pr-10">
+                    <img src="assets/logo-koperasi.svg" alt="KoperasiKu" class="h-8 sm:h-9 w-auto self-start">
+                    <div class="text-left sm:text-right font-mono">
                         <div class="font-bold text-slate-900">LEMBAR PERSETUJUAN ANGSURAN KSP</div>
                         <div class="text-[11px] text-slate-500">TENOR ${tenor} BULAN</div>
                     </div>
@@ -2079,12 +2089,12 @@
             if (open) {
                 backdrop.classList.remove('opacity-0', 'pointer-events-none');
                 backdrop.classList.add('opacity-100', 'pointer-events-auto');
-                drawer.classList.remove('translate-x-full');
+                drawer.classList.remove('translate-x-full', 'invisible');
                 document.body.classList.add('overflow-hidden');
             } else {
                 backdrop.classList.add('opacity-0', 'pointer-events-none');
                 backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-                drawer.classList.add('translate-x-full');
+                drawer.classList.add('translate-x-full', 'invisible');
                 document.body.classList.remove('overflow-hidden');
             }
         }

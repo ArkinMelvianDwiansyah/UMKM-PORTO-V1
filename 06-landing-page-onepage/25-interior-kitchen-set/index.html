@@ -472,7 +472,7 @@
                   <strong id="calcPanjangVal">4.0 Meter Lari</strong>
                 </div>
                 <input type="range" id="calcSlider" class="calc-slider" min="2" max="10" step="0.5" value="4">
-                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">
+                <div class="calc-range-labels">
                   <span>2 Meter (Apartemen Studio)</span>
                   <span>6 Meter (Dapur L-Shape)</span>
                   <span>10 Meter (Dapur Luas)</span>
@@ -539,7 +539,7 @@
     </section>
 
     <!-- 8. SECTION KHAS INDUSTRI 2: #material-standar (Spesifikasi Material) -->
-    <section class="material-section" id="material-standar" style="padding: 80px 0; background: #FFFFFF; border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+    <section class="material-section" id="material-standar">
       <div class="container">
         <div class="section-header center">
           <span class="section-tag">Kualitas Tanpa Kompromi</span>
@@ -547,32 +547,32 @@
           <p class="section-desc">Kami hanya menggunakan bahan pilihan grade terbaik yang dirancang untuk iklim tropis Indonesia.</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="background: var(--bg-body); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-layer-group"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Kayu Multiplek Meranti 18mm</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+        <div class="material-grid">
+          <div class="material-card">
+            <div class="material-card-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h4>Kayu Multiplek Meranti 18mm</h4>
+            <p>
               Lapisan kayu solid yang dipress padat anti-rayap, tidak melengkung saat menahan beban panci, oven, dan rak bumbu berat.
             </p>
           </div>
-          <div style="background: var(--bg-body); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-palette"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Laminasi HPL Merk Taco Asli</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="material-card">
+            <div class="material-card-icon"><i class="fa-solid fa-palette"></i></div>
+            <h4>Laminasi HPL Merk Taco Asli</h4>
+            <p>
               Tahan goresan benda tajam, tahan panas hingga 140&deg;C, dan sangat mudah dilap jika terkena percikan saus atau kunyit.
             </p>
           </div>
-          <div style="background: var(--bg-body); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-gears"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Hardware Hidrolik Soft-Close</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="material-card">
+            <div class="material-card-icon"><i class="fa-solid fa-gears"></i></div>
+            <h4>Hardware Hidrolik Soft-Close</h4>
+            <p>
               Engsel sendok dan rel laci dobel track dengan peredam kejut hidrolik, menjamin pintu menutup perlahan tanpa suara berisik.
             </p>
           </div>
-          <div style="background: var(--bg-body); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-water"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Plat Aluminium Bawah Sink</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="material-card">
+            <div class="material-card-icon"><i class="fa-solid fa-water"></i></div>
+            <h4>Plat Aluminium Bawah Sink</h4>
+            <p>
               Dasar kabinet di bawah bak cuci piring (*sink*) dilapisi plat seng aluminium anti-bocor untuk proteksi dari tetesan rembesan air pipa.
             </p>
           </div>
@@ -892,7 +892,7 @@
           <p class="cta-desc">
             Konsultasikan ide Anda bersama arsitek interior Graha Kreasi. Dapatkan estimasi anggaran transparan dan gambar visual 3D dapur idaman Anda secara gratis!
           </p>
-          <a href="#kontak" class="btn-primary" style="font-size: 1.0625rem; padding: 16px 36px;">
+          <a href="#kontak" class="btn-primary btn-cta-lg">
             <i class="fa-brands fa-whatsapp"></i>
             Jadwalkan Survei &amp; Desain 3D Sekarang
           </a>
@@ -912,7 +912,7 @@
         <div class="kontak-grid">
           <!-- FORM RESERVASI SURVEI 3D (AUTO-WA) -->
           <div class="kontak-form-card">
-            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">Formulir Jadwal Survei Gratis</h3>
+            <h3>Formulir Jadwal Survei Gratis</h3>
             <p class="form-sub">Tersambung langsung ke WhatsApp arsitek desainer kami.</p>
 
             <form id="kontakForm">
@@ -926,7 +926,7 @@
                 <input type="tel" id="formKontak" class="form-input" placeholder="Contoh: 0812-9876-5432" required>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+              <div class="form-row-2">
                 <div class="form-group">
                   <label for="formTipe" class="form-label">Tipe Hunian</label>
                   <select id="formTipe" class="form-select">
@@ -988,7 +988,7 @@
                 Showroom &amp; Kantor Graha Kreasi
               </h4>
               <p>Ruko Golden Boulevard Blok C No. 18, Jl. Pahlawan Seribu, BSD City, Tangerang Selatan, Banten 15310</p>
-              <div style="display: flex; gap: 16px; margin-top: 12px; font-size: 0.78125rem; color: var(--accent); font-weight: 700;">
+              <div class="map-header-meta">
                 <span><i class="fa-regular fa-clock"></i> Buka Senin–Sabtu: 08.30 – 18.00 WIB</span>
                 <span><i class="fa-solid fa-map-location-dot"></i> Survei Gratis Seluruh Jabodetabek</span>
               </div>

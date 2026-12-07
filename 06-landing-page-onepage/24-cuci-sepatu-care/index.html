@@ -495,7 +495,7 @@
     </section>
 
     <!-- 8. SECTION KHAS INDUSTRI 2: #perawatan-khusus (Spesialisasi Material) -->
-    <section class="perawatan-section" id="perawatan-khusus" style="padding: 80px 0; background: var(--bg-surface);">
+    <section class="perawatan-section" id="perawatan-khusus">
       <div class="container">
         <div class="section-header center">
           <span class="section-tag">Metode Khusus Tiap Material</span>
@@ -503,32 +503,32 @@
           <p class="section-desc">Kami tidak pernah menggunakan satu formula sabun untuk semua material. Setiap bahan memiliki perlakuan khas.</p>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
-          <div style="background: var(--bg-card); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-socks"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Primeknit &amp; Mesh</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+        <div class="perawatan-grid">
+          <div class="perawatan-card">
+            <div class="perawatan-icon"><i class="fa-solid fa-socks"></i></div>
+            <h4>Primeknit &amp; Mesh</h4>
+            <p>
               Dibersihkan dengan sikat bulu babi super-lembut agar serat rajutan (seperti Yeezy &amp; Ultraboost) tidak berbulu atau melar.
             </p>
           </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-gem"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Suede &amp; Nubuck</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="perawatan-card">
+            <div class="perawatan-icon"><i class="fa-solid fa-gem"></i></div>
+            <h4>Suede &amp; Nubuck</h4>
+            <p>
               Tanpa air berlebih (*dry foam wash*) untuk mencegah bulu suede mengeras, diikuti teknik *nap revival* penyisiran lembut.
             </p>
           </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-shoe-prints"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Full-Grain Leather</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="perawatan-card">
+            <div class="perawatan-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+            <h4>Full-Grain Leather</h4>
+            <p>
               Dibersihkan dengan leather saddle soap organik, lalu dilapisi conditioner minyak alami agar kulit lentur &amp; bebas retak.
             </p>
           </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-light); padding: 24px; border-radius: var(--radius-md);">
-            <div style="color: var(--accent); font-size: 1.5rem; margin-bottom: 12px;"><i class="fa-solid fa-shield-virus"></i></div>
-            <h4 style="font-size: 1.0625rem; font-weight: 800; margin-bottom: 8px;">Canvas &amp; Daily Sneakers</h4>
-            <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.6;">
+          <div class="perawatan-card">
+            <div class="perawatan-icon"><i class="fa-solid fa-shield-virus"></i></div>
+            <h4>Canvas &amp; Daily Sneakers</h4>
+            <p>
               Pembersihan mendalam untuk sepatu Vans &amp; Converse harian, menghilangkan lumpur tanpa meninggalkan bercak kuning (*water marks*).
             </p>
           </div>
@@ -947,7 +947,7 @@
           <p class="cta-desc">
             Ambil promo <strong>Duo Clean Combo (Rp 75.000 / 2 pasang)</strong> + Gratis Antar-Jemput sekarang juga. Tim kurir kami siap menjemput sesuai jadwal yang Anda tentukan!
           </p>
-          <a href="#kontak" class="btn-primary" style="font-size: 1.0625rem; padding: 16px 36px;">
+          <a href="#kontak" class="btn-primary cta-main-btn">
             <i class="fa-brands fa-whatsapp"></i>
             Booking Penjemputan Sekarang
           </a>
@@ -1070,7 +1070,7 @@
                 <input type="tel" id="formKontak" class="form-input" placeholder="Contoh: 0812-3456-7890" required>
               </div>
 
-              <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px;">
+              <div class="form-treatment-row">
                 <div class="form-group">
                   <label for="formLayanan" class="form-label">Pilihan Treatment</label>
                   <select id="formLayanan" class="form-select">
@@ -1125,7 +1125,7 @@
                 SHOE LAB Workshop Tebet
               </h4>
               <p>Jl. Tebet Timur Dalam Raya No. 42, RT.04/RW.06, Tebet Timur, Kec. Tebet, Kota Jakarta Selatan, DKI Jakarta 12820</p>
-              <div style="display: flex; gap: 16px; margin-top: 12px; font-size: 0.78125rem; color: var(--accent); font-weight: 700;">
+              <div class="map-meta-badges">
                 <span><i class="fa-regular fa-clock"></i> Buka Setiap Hari: 09.00 – 21.00 WIB</span>
                 <span><i class="fa-solid fa-motorcycle"></i> Radius Antar-Jemput Gratis: 5 KM</span>
               </div>

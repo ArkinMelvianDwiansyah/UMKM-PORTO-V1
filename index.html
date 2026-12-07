@@ -38,7 +38,8 @@
   </script>
   <style>
     html, body {
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
       scroll-behavior: smooth;
     }
     body {
@@ -70,7 +71,7 @@
       filter: drop-shadow(0 20px 35px rgba(27, 59, 43, 0.08));
       transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
       width: 100%;
-      max-width: 330px;
+      max-width: 245px;
     }
     .hero-mascot-clean:hover {
       transform: translateY(-4px) scale(1.02);
@@ -78,7 +79,7 @@
     .hero-mascot-clean img {
       width: 100%;
       height: auto;
-      max-height: 520px;
+      max-height: 360px;
       display: block;
       user-select: none;
       pointer-events: none;
@@ -104,20 +105,21 @@
 <body id="top" class="min-h-screen antialiased selection:bg-ink selection:text-paper">
 
   <!-- Top Utility Strip -->
-  <div class="bg-ink text-paper text-[11px] font-mono tracking-wider uppercase py-2.5 px-4 sm:px-8 border-b border-stone-800">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-4">
-        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> JALANINWEB.COM</span>
+  <div class="bg-ink text-paper text-[10px] sm:text-[11px] font-mono tracking-wider uppercase py-1.5 sm:py-2.5 px-3 sm:px-8 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <span class="inline-flex items-center gap-1.5 sm:gap-2 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> JALANINWEB.COM</span>
         <span class="hidden sm:inline text-stone-500">|</span>
-        <span class="hidden sm:inline text-stone-300">WEBSITE & APLIKASI PRAKTIS SIAP PAKAI UNTUK UMKM</span>
+        <span class="hidden md:inline text-stone-300 truncate">WEBSITE & APLIKASI PRAKTIS SIAP PAKAI UNTUK UMKM</span>
       </div>
-      <div class="flex items-center gap-5">
-        <a href="https://wa.me/6285286825838?text=Halo%20JalaninWeb.com%2C%20saya%20tertarik%20tanya%20pembuatan%20website%20UMKM." target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1.5">
+      <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+        <a href="https://wa.me/6285286825838?text=Halo%20JalaninWeb.com%2C%20saya%20tertarik%20tanya%20pembuatan%20website%20UMKM." target="_blank" rel="noopener noreferrer" class="hover:text-amber-300 transition flex items-center gap-1 sm:gap-1.5 whitespace-nowrap">
           <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-          <span>WA: +62 852-8682-5838</span>
+          <span class="sm:hidden">0852-8682-5838</span>
+          <span class="hidden sm:inline">WA: +62 852-8682-5838</span>
         </a>
-        <a href="career/index.html" class="hover:text-amber-300 transition text-amber-400 font-bold flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-[10px]"></i><span>CAREER HUB & PORTO</span></a>
-        <a href="#paket-investasi" class="hover:text-amber-300 transition">PAKET HARGA</a>
+        <a href="career/index.html" class="hover:text-amber-300 transition text-amber-400 font-bold flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i class="fa-solid fa-briefcase text-[10px]"></i><span class="sm:hidden">CAREER</span><span class="hidden sm:inline">CAREER HUB & PORTO</span></a>
+        <a href="#paket-investasi" class="hidden sm:inline hover:text-amber-300 transition whitespace-nowrap">PAKET HARGA</a>
       </div>
     </div>
   </div>
@@ -234,16 +236,16 @@
 
   <!-- Friendly UMKM Hero Section -->
   <section class="border-b border-line bg-surface">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 lg:py-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
         <!-- Hero Left Column -->
-        <div class="lg:col-span-5 xl:col-span-6 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-amber-50 border border-amber-200/90 rounded-full text-xs font-semibold text-amber-900">
+        <div class="lg:col-span-5 xl:col-span-6 space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1 sm:py-1.5 bg-amber-50 border border-amber-200/90 rounded-full text-[11px] sm:text-xs font-semibold text-amber-900">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>Solusi Website Praktis untuk UMKM Indonesia</span>
           </div>
           
-          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.15]">
+          <h1 class="text-[28px] sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.15]">
             Bikin Website Usaha Jadi Mudah, Rapi, & <span class="text-accent underline decoration-amber-400 decoration-wavy decoration-2 underline-offset-8">Siap Pakai.</span>
           </h1>
           
@@ -337,29 +339,29 @@
   </section>
 
   <!-- Portfolio Directory Section -->
-  <section id="katalog" class="py-14 max-w-7xl mx-auto px-4 sm:px-8">
+  <section id="katalog" class="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-8">
 
     <!-- Header Filter & Search Directory -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div class="mb-5 sm:mb-8 flex flex-col md:flex-row md:items-end justify-between gap-2.5 sm:gap-4">
       <div>
-        <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold">KATALOG PORTOFOLIO SIAP PAKAI</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Pilih Bidang Usaha & Coba Langsung Demonya</h2>
+        <div class="text-[11px] sm:text-xs font-mono uppercase tracking-widest text-accent font-semibold">KATALOG PORTOFOLIO SIAP PAKAI</div>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-ink mt-1">Pilih Bidang Usaha & Coba Langsung Demonya</h2>
       </div>
-      <div class="text-xs font-mono text-muted">
-        Total <span class="font-bold text-ink" id="portoCount">22 Proyek</span> Siap Pakai • Klik Simulator HP untuk Coba Langsung
+      <div class="text-[11px] sm:text-xs font-mono text-muted">
+        Total <span class="font-bold text-ink" id="portoCount">28 Proyek</span> Siap Pakai • Klik Simulator HP untuk Coba Langsung
       </div>
     </div>
 
     <!-- Modern Filter Bar Segmented & Search Box -->
-    <div class="bg-surface border border-line p-4 sm:p-5 mb-10 shadow-sm rounded-xl space-y-4">
+    <div class="bg-surface border border-line p-3 sm:p-5 mb-6 sm:mb-10 shadow-sm rounded-xl space-y-3 sm:space-y-4">
       <!-- Top Row: Active Filter Status & Search Box -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 pb-3.5 border-b border-line">
-        <div class="flex items-center gap-2 text-xs font-mono text-muted flex-wrap">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3.5 pb-3 sm:pb-3.5 border-b border-line">
+        <div class="flex items-center gap-2 text-[11px] sm:text-xs font-mono text-muted flex-wrap">
           <span class="inline-flex items-center gap-1.5 text-accent font-semibold">
             <i class="fa-solid fa-sliders text-[11px]"></i>
             <span>FILTER KATEGORI:</span>
           </span>
-          <span id="activeCategoryBadge" class="font-bold text-ink bg-paper px-2.5 py-1 border border-line rounded-md shadow-2xs">
+          <span id="activeCategoryBadge" class="font-bold text-ink bg-paper px-2 py-0.5 sm:px-2.5 sm:py-1 border border-line rounded-md shadow-2xs">
             Semua (28)
           </span>
           <button id="resetFilterBtn" onclick="filterPortfolio('all')" type="button"
@@ -381,86 +383,86 @@
       </div>
 
       <!-- Bottom Row: Category Pills with Flex Wrap (All 8 Categories 100% Visible) -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5" id="categoryTabs">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5" id="categoryTabs">
         <button onclick="filterPortfolio('all')" data-cat="all"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-bold bg-ink text-surface rounded-lg shadow-xs transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-bold bg-ink text-surface rounded-lg shadow-xs transition flex items-center gap-1 sm:gap-1.5">
           <span>Semua</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-white/20 text-white font-mono">28</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-white/20 text-white font-mono">28</span>
         </button>
         <button onclick="filterPortfolio('cat1')" data-cat="cat1"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Landing Page & Jasa</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">5</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">5</span>
         </button>
         <button onclick="filterPortfolio('cat2')" data-cat="cat2"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Katalog & Toko WA</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">4</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">4</span>
         </button>
         <button onclick="filterPortfolio('cat3')" data-cat="cat3"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Sistem Booking</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">3</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">3</span>
         </button>
         <button onclick="filterPortfolio('cat4')" data-cat="cat4"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Aplikasi Kasir & POS</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">4</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">4</span>
         </button>
         <button onclick="filterPortfolio('cat5')" data-cat="cat5"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Corporate & B2B</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">2</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">2</span>
         </button>
         <button onclick="filterPortfolio('cat6')" data-cat="cat6"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Landing Page One Page</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">9</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">9</span>
         </button>
         <button onclick="filterPortfolio('cat7')" data-cat="cat7"
-                class="cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5">
+                class="cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5">
           <span>Undangan Digital & Wedding</span>
-          <span class="cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono">1</span>
+          <span class="cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono">1</span>
         </button>
       </div>
     </div>
 
     <!-- Portfolio Cards Grid -->
-    <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+    <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
 
       <!-- KONTRAKTOR & RENOVASI -->
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat1" data-keywords="kontraktor renovasi rumah interior arsitek bangunan kitchen set rab">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-01-kontraktor.jpg" alt="NusaBangun Kontraktor" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE & JASA
             </div>
-            <div class="absolute top-3 right-3 bg-accent text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-accent text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               KALKULATOR RAB
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Konstruksi • Renovasi • Interior</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">NusaBangun — Kontraktor & Renovasi Rumah</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">NusaBangun — Kontraktor & Renovasi Rumah</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website profil kontraktor dengan kalkulator hitung estimasi RAB per m² (Bangun Baru, Renovasi Atap, Kitchen Set HPL) dan galeri Before–After.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>Kalkulator RAB Material & Tukang per m²</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>Form Permintaan Survei Lokasi Gratis ke WA</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="01-landing-page-compro/01-kontraktor-renovasi/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('01-landing-page-compro/01-kontraktor-renovasi/index.html', 'NusaBangun Kontraktor & Interior')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -471,35 +473,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat1" data-keywords="service ac cuci ac cleaning service laundry sepatu panggilan rumah">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-02-ac-laundry.jpg" alt="DinginKilat Service AC" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE & JASA
             </div>
-            <div class="absolute top-3 right-3 bg-sky-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-sky-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               TEKNISI 60 MENIT
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-sky-700 font-semibold">Jasa Panggilan Rumah • Garansi 30 Hari</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">DinginKilat — Service AC & Home Cleaning</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">DinginKilat — Service AC & Home Cleaning</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website jasa teknisi panggilan dengan form pesan kilat, hitung biaya cuci AC, isi freon, hydrovacuum kasur, dan antar-jemput cuci sepatu.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-sky-700"></span><span>Kalkulator Layanan & Panggil Teknisi WA</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-sky-700"></span><span>Garansi Dingin 30 Hari & Pilihan Area Layanan</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="01-landing-page-compro/02-service-ac-laundry/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('01-landing-page-compro/02-service-ac-laundry/index.html', 'DinginKilat Home Service')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -510,35 +512,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat1" data-keywords="konveksi seragam kaos sablon jersey percetakan pdh pdl jaket">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-03-konveksi.jpg" alt="Arka Garment Konveksi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE & JASA
             </div>
-            <div class="absolute top-3 right-3 bg-indigo-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-indigo-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               HARGA GROSIR TIERED
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-700 font-semibold">Manufaktur Garment • Sablon • B2B</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">Arka Garment — Konveksi Seragam & Sablon</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">Arka Garment — Konveksi Seragam & Sablon</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website pabrik konveksi dengan kalkulator harga grosir bertingkat (diskon otomatis 12% & 22%), katalog bahan kain, dan panduan ukuran.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-700"></span><span>Kalkulator Harga Grosir per Lusin/Pcs</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-700"></span><span>Katalog Bahan Combed/Drill & Request Mockup</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="01-landing-page-compro/03-konveksi-percetakan/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('01-landing-page-compro/03-konveksi-percetakan/index.html', 'Arka Garment & Print')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -549,35 +551,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat1" data-keywords="rental mobil lepas kunci sewa hiace bus pariwisata open trip tour travel">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-11-rental-mobil.jpg" alt="JelajahNusa Rental Mobil & Tour" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE & JASA
             </div>
-            <div class="absolute top-3 right-3 bg-forest text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-forest text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               LEPAS KUNCI & ALL-IN
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-forest font-semibold">Sewa Armada • Wisata • Antar Kota</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">JelajahNusa — Rental Mobil & Paket Wisata</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">JelajahNusa — Rental Mobil & Paket Wisata</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website rental mobil dengan pilihan Lepas Kunci vs All-In Sopir + BBM, hitung otomatis diskon hari sewa, dan katalog paket tour wisata.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-forest"></span><span>Kalkulator Sewa Avanza, Zenix, Hiace & Alphard</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-forest"></span><span>Paket Wisata Jogja, Bali, Bromo + Booking WA</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="01-landing-page-compro/11-rental-mobil-wisata/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('01-landing-page-compro/11-rental-mobil-wisata/index.html', 'JelajahNusa Transport & Tour')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -588,35 +590,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat1" data-keywords="klinik gigi dental care veneer behel scaling klinik kecantikan dokter">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-12-klinik-gigi.jpg" alt="SenyumLuxe Dental Clinic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE & JASA
             </div>
-            <div class="absolute top-3 right-3 bg-teal-800 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-teal-800 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               BEFORE-AFTER & CICILAN
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-teal-800 font-semibold">Dental Care • Orthodonti • Aesthetic Clinic</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">SenyumLuxe — Klinik Gigi & Aesthetic</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">SenyumLuxe — Klinik Gigi & Aesthetic</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website klinik modern dengan slider foto Before–After perawatan, simulasi cicilan 0%, dan jadwal praktik dokter per cabang klinik.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-800"></span><span>Slider Perbandingan Foto Sebelum & Sesudah</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-800"></span><span>Simulasi Biaya Scaling, Behel, Veneer & Jadwal</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="01-landing-page-compro/12-klinik-gigi-kecantikan/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('01-landing-page-compro/12-klinik-gigi-kecantikan/index.html', 'SenyumLuxe Dental & Derma Clinic')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -627,35 +629,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat2" data-keywords="katering nasi box aqiqah tumpeng kuliner kue frozen food dimsum">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-04-katering.jpg" alt="Dapur Berkah Catering" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               KATALOG & TOKO ONLINE
             </div>
-            <div class="absolute top-3 right-3 bg-orange-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-orange-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               CHECKOUT NOTA WA
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-orange-700 font-semibold">Kuliner • Nasi Kotak • Aqiqah • Frozen Food</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">Dapur Berkah — Katalog Katering & Kuliner</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">Dapur Berkah — Katalog Katering & Kuliner</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Toko online kuliner dengan pilihan varian nasi/sambal, diskon pesanan acara ≥ 50 box, dan keranjang belanja kirim nota langsung ke WhatsApp.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-orange-700"></span><span>Pilih Varian Nasi/Sambal & Keranjang Belanja</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-orange-700"></span><span>Hitung DP 50% & Format Nota Pesanan ke WA</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="02-katalog-toko-online/04-katering-kuliner/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('02-katalog-toko-online/04-katering-kuliner/index.html', 'Dapur Berkah Nusantara')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -666,35 +668,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat2" data-keywords="fashion hijab gamis baju sepatu skincare kosmetik parfum reseller">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-05-fashion.jpg" alt="Azzahra Fashion & Skincare" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               KATALOG & TOKO ONLINE
             </div>
-            <div class="absolute top-3 right-3 bg-rose-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-rose-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               RESELLER -15% & ONGKIR
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-rose-700 font-semibold">Modest Wear • Skincare BPOM • Reseller</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">Azzahra & GlowLokal — Butik Fashion & Skincare</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">Azzahra & GlowLokal — Butik Fashion & Skincare</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Toko butik pakaian & kecantikan dengan pilihan warna, ukuran, harga otomatis reseller (-15% beli ≥ 3 pcs), dan simulator cek ongkir ekspedisi.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-700"></span><span>Pilihan Warna, Panduan Ukuran & Izin BPOM</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-700"></span><span>Harga Reseller Otomatis & Cek Ongkir JNE/J&T</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="02-katalog-toko-online/05-toko-fashion-skincare/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('02-katalog-toko-online/05-toko-fashion-skincare/index.html', 'Azzahra & GlowLokal Store')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -705,35 +707,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat2" data-keywords="mebel furnitur jepara kayu jati sofa meja makan lemari custom">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-13-mebel-jepara.jpg" alt="KayuArta Mebel Jepara" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               KATALOG & TOKO ONLINE
             </div>
-            <div class="absolute top-3 right-3 bg-amber-800 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-800 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               FINISHING & ONGKIR KARGO
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-800 font-semibold">Mebel Jati Jepara • Custom Interior • Kargo</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">KayuArta — Katalog Mebel & Furnitur Jepara</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">KayuArta — Katalog Mebel & Furnitur Jepara</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Katalog mebel kayu jati Jepara dengan opsi pilihan warna finishing kayu (*Natural, Walnut, Salak*), ukuran meja/kursi, dan ongkir kargo truk.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-800"></span><span>Pilih Warna Finishing Kayu & Grade Jati</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-800"></span><span>Kalkulator Ongkir Kargo Truk Mebel ke WA</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="02-katalog-toko-online/13-mebel-furnitur-jepara/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('02-katalog-toko-online/13-mebel-furnitur-jepara/index.html', 'KayuArta Jepara Furniture')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -744,35 +746,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat2" data-keywords="pet shop makanan kucing anjing pasir kucing grooming pet hotel klinik hewan">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-14-petshop.jpg" alt="PawHaus Pet Shop & Grooming" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               KATALOG & TOKO ONLINE
             </div>
-            <div class="absolute top-3 right-3 bg-accent text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-accent text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               DUAL-MODE ORDER & GROOMING
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Pet Shop • Salon Grooming • Pet Hotel</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">PawHaus — Katalog Pakan, Grooming & Pet Hotel</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">PawHaus — Katalog Pakan, Grooming & Pet Hotel</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Toko pakan hewan dual-mode: belanja cepat pakan repack/karung dengan langganan hemat + booking salon grooming dan kamar penitipan hotel hewan.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>Pilihan Kemasan Repack/Karung + Diskon Bulanan</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>Kalkulator Booking Mandi Jamur & Kamar Hotel VIP</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="02-katalog-toko-online/14-petshop-grooming-hewan/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('02-katalog-toko-online/14-petshop-grooming-hewan/index.html', 'PawHaus Pet Mart & Grooming')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -783,35 +785,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat3" data-keywords="booking lapangan futsal badminton mini soccer padel olahraga gor">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-06-lapangan.jpg" alt="ArenaKita Sport Booking" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               SISTEM BOOKING
             </div>
-            <div class="absolute top-3 right-3 bg-emerald-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-emerald-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               REAL-TIME MATRIX & QRIS
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Padel • Mini Soccer • Futsal • Badminton</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">ArenaKita — Booking Lapangan Olahraga</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">ArenaKita — Booking Lapangan Olahraga</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Sistem booking lapangan olahraga real-time (07:00–23:00) dengan beda tarif siang vs malam prime time, sewa raket, dan tiket QRIS otomatis.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-700"></span><span>Matriks Jam Kosong & Status Tim Pemesan Live</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-700"></span><span>Simulasi DP 50% QRIS & E-Tiket Check-in GOR</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="03-sistem-booking-reservasi/06-booking-lapangan-olahraga/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('03-sistem-booking-reservasi/06-booking-lapangan-olahraga/index.html', 'ArenaKita Sport Center')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -822,35 +824,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat3" data-keywords="booking salon barbershop klinik gigi kecantikan self photo studio">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-07-salon-klinik.jpg" alt="ReservasiKu Multi-Booking" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               SISTEM BOOKING
             </div>
-            <div class="absolute top-3 right-3 bg-teal-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-teal-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               3-IN-1 BOOKING ENGINE
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-teal-700 font-semibold">Barbershop • Klinik Gigi • Self-Photo Studio</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">ReservasiKu — Sistem Booking Jadwal 3-in-1</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">ReservasiKu — Sistem Booking Jadwal 3-in-1</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Sistem booking serbaguna dengan tombol ganti 3 jenis usaha: pilih layanan, pilih kapster/dokter/ruangan studio, dan cetak nomor antrean.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-700"></span><span>Pilih Layanan, Terapis, & Jam Kosong</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-700"></span><span>3 Mode Usaha: Barbershop, Klinik & Photo Studio</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="03-sistem-booking-reservasi/07-booking-salon-klinik-studio/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('03-sistem-booking-reservasi/07-booking-salon-klinik-studio/index.html', 'ReservasiKu 3-in-1 Booking')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -861,35 +863,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat3" data-keywords="booking villa puncak glamping bandung bali homestay resort penginapan">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-15-villa-glamping.jpg" alt="LembahPinus Villa & Glamping" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               SISTEM BOOKING
             </div>
-            <div class="absolute top-3 right-3 bg-forest text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-forest text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               DYNAMIC DATE & E-VOUCHER
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-forest font-semibold">Private Pool Villa • Glamping • Homestay</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">LembahPinus — Booking Villa & Glamping</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">LembahPinus — Booking Villa & Glamping</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website booking penginapan villa & kabin alam dengan kalkulasi otomatis tarif Weekday vs Weekend, kalender tanggal kosong, dan paket BBQ.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-forest"></span><span>Deteksi Jumlah Malam & Beda Tarif Weekend</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-forest"></span><span>Add-on Paket BBQ / Extra Bed & E-Voucher QR</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="03-sistem-booking-reservasi/15-booking-villa-glamping/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('03-sistem-booking-reservasi/15-booking-villa-glamping/index.html', 'LembahPinus Villa & Glamping')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -900,35 +902,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat4" data-keywords="aplikasi kasir pos stok gudang cafe resto minimarket struk thermal">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-08-kasir-pos.jpg" alt="KasirPintar Pro POS" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               APLIKASI KASIR & TOKO
             </div>
-            <div class="absolute top-3 right-3 bg-indigo-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-indigo-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               TOUCHSCREEN & STRUK 58MM
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-700 font-semibold">Point of Sale • Stok Gudang • Cafe & Retail</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">KasirPintar Pro — Aplikasi Kasir & Stok</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">KasirPintar Pro — Aplikasi Kasir & Stok</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Aplikasi kasir web touchscreen untuk cafe, resto & toko retail. Dilengkapi cetak struk thermal 58mm, kontrol sisa stok, dan ringkasan laba.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-700"></span><span>Layar Kasir Cepat + Hitung Kembalian & QRIS</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-indigo-700"></span><span>Cetak Struk Thermal 58mm & Laporan Penjualan</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="04-aplikasi-manajemen-pos/08-aplikasi-kasir-pos/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Aplikasi
             </a>
             <button onclick="openPreviewModal('04-aplikasi-manajemen-pos/08-aplikasi-kasir-pos/index.html', 'KasirPintar Pro POS')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Preview Cepat
             </button>
           </div>
@@ -939,35 +941,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat4" data-keywords="aplikasi laundry kiloan satuan sepatu nota wa cek resi cucian kanban">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-09-laundry-app.jpg" alt="SmartWash Laundry App" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               APLIKASI KASIR & TOKO
             </div>
-            <div class="absolute top-3 right-3 bg-sky-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-sky-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               KANBAN OPERASIONAL & RESI
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-sky-700 font-semibold">Kasir Laundry • Kanban Rak • Cek Resi</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">SmartWash — Aplikasi Manajemen Laundry</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">SmartWash — Aplikasi Manajemen Laundry</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Aplikasi laundry kiloan & sepatu: input nota cepat, papan status pengerjaan cucian (antre/cuci/setrika/rak), dan halaman cek resi pelanggan.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-sky-700"></span><span>Papan Status: Masuk → Cuci → Setrika → Rak</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-sky-700"></span><span>Pelanggan Bisa Cek Status Cucian Sendiri</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="04-aplikasi-manajemen-pos/09-aplikasi-manajemen-laundry/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Aplikasi
             </a>
             <button onclick="openPreviewModal('04-aplikasi-manajemen-pos/09-aplikasi-manajemen-laundry/index.html', 'SmartWash Laundry Management')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Preview Cepat
             </button>
           </div>
@@ -978,35 +980,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat4" data-keywords="aplikasi kos kosan kontrakan tagihan penghuni bengkel servis mobil motor plat nomor">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-10-kos-bengkel.jpg" alt="KelolaPro Kos & Bengkel" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               APLIKASI KASIR & TOKO
             </div>
-            <div class="absolute top-3 right-3 bg-rose-700 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-rose-700 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               2-IN-1 SYSTEM WORKSPACE
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-rose-700 font-semibold">Manajemen Kos • Bengkel Servis Plat Nomor</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">KelolaPro — Aplikasi Kos-kosan & Bengkel</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">KelolaPro — Aplikasi Kos-kosan & Bengkel</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Aplikasi 2-in-1: visual denah 20 kamar kos (Kosong/Lunas/Nunggak + tagihan WA) serta sistem riwayat servis kendaraan per plat nomor.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-700"></span><span>Denah Kamar Visual Interaktif & Tagihan WA</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-700"></span><span>Cek Servis Plat Nomor & Komisi Mekanik</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="04-aplikasi-manajemen-pos/10-aplikasi-kos-bengkel/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Aplikasi
             </a>
             <button onclick="openPreviewModal('04-aplikasi-manajemen-pos/10-aplikasi-kos-bengkel/index.html', 'KelolaPro Kos & Bengkel')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Preview Cepat
             </button>
           </div>
@@ -1017,35 +1019,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat4" data-keywords="aplikasi klinik apotek rekam medis soap stok obat expired sekolah spp bimbel koperasi simpan pinjam">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-16-klinik-koperasi.jpg" alt="NusaERP Klinik Sekolah Koperasi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               APLIKASI KASIR & TOKO
             </div>
-            <div class="absolute top-3 right-3 bg-teal-800 text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-teal-800 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               SOAP CLINICAL & SPP BILLING
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-teal-800 font-semibold">Rekam Medis Klinik • SPP Sekolah • Koperasi</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">NusaERP — Sistem Klinik/Apotek, SPP & Koperasi</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">NusaERP — Sistem Klinik/Apotek, SPP & Koperasi</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               3 Modul manajemen: rekam medis SOAP dengan peringatan obat mendekati kadaluarsa, tagihan SPP sekolah ke WA orang tua, dan pinjaman koperasi.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-800"></span><span>Rekam Medis Pasien + Alert Obat Expired</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-teal-800"></span><span>Kirim Pengingat SPP ke WA & Cicilan Koperasi</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="04-aplikasi-manajemen-pos/16-aplikasi-klinik-koperasi-sekolah/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Aplikasi
             </a>
             <button onclick="openPreviewModal('04-aplikasi-manajemen-pos/16-aplikasi-klinik-koperasi-sekolah/index.html', 'NusaERP Klinik, Sekolah & Koperasi')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Preview Cepat
             </button>
           </div>
@@ -1056,35 +1058,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat5" data-keywords="kontraktor sipil infrastruktur jalan tol jembatan gedung bertingkat mep industri pabrik tender rfq bim 5d bumi karya konstruksi">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-17-kontraktor-sipil.jpg" alt="PT Bumi Karya Konstruksi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               CORPORATE & B2B
             </div>
-            <div class="absolute top-3 right-3 bg-amber-500 text-stone-950 px-2.5 py-1 text-[10px] font-mono font-bold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-500 text-stone-950 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold">
               MULTIPAGE & WIZARD RFQ
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-600 font-semibold">Kontraktor Sipil • Jalan Tol • Struktur Gedung</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">PT Bumi Karya Konstruksi — Rekayasa Sipil & Infrastruktur</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">PT Bumi Karya Konstruksi — Rekayasa Sipil & Infrastruktur</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website korporasi multipage kontraktor nasional dengan filter proyek interaktif (sektor/tahun/status) dan wizard Request for Quotation (RFQ) 3 langkah.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Filter Proyek Interaktif (Sektor, Status, Tahun)</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Wizard RFQ 3 Langkah Terintegrasi ke WhatsApp</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="05-landing-page-corporate/17-kontraktor-sipil/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('05-landing-page-corporate/17-kontraktor-sipil/index.html', 'PT Bumi Karya Konstruksi — Kontraktor Sipil')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1095,35 +1097,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat5" data-keywords="kargo logistik ekspedisi freight forwarding fuso kontainer sewa truk kapal laut perak surabaya rfq samudera lcl fcl">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-18-kargo-logistik.jpg" alt="PT Samudera Logistik Nusantara" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               CORPORATE & B2B
             </div>
-            <div class="absolute top-3 right-3 bg-amber-600 text-surface px-2.5 py-1 text-[10px] font-mono font-bold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-600 text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold">
               CEK ONGKIR & LACAK AWB
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-600 font-semibold">Logistik • Kargo Laut • Truk Antar Pulau</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">PT Samudera Logistik Nusantara — Freight & Kargo</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">PT Samudera Logistik Nusantara — Freight & Kargo</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website korporasi logistik terpadu dengan kalkulator hitung ongkir kargo antarpulau per m³/kg, pelacakan live status AWB kontainer, dan RFQ sewa truk fuso.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-600"></span><span>Kalkulator Tarif Kargo Laut (LCL/FCL) Real-Time</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-600"></span><span>Simulator Lacak Resi / AWB Kontainer & Wizard RFQ</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="05-landing-page-corporate/18-ekspedisi-kargo-logistik/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('05-landing-page-corporate/18-ekspedisi-kargo-logistik/index.html', 'PT Samudera Logistik Nusantara — Kargo & Freight')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1134,35 +1136,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="roastery kopi specialty single origin arabika gayo toraja mandheling melawai jakarta sangrai slow bar filter v60 cupping sangrai dan seduh">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-19-roastery-kopi.jpg" alt="Sangrai & Seduh Artisan Roastery" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 filter grayscale" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-stone-900 text-stone-100 px-2.5 py-1 text-[10px] font-mono font-bold border border-stone-700">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-stone-900 text-stone-100 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-stone-700">
               EDITORIAL GRAYSCALE
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-stone-600 font-semibold">Specialty Roastery • Single Origin • Slow Bar</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">Sangrai & Seduh — Artisan Coffee Roastery</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">Sangrai & Seduh — Artisan Coffee Roastery</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page satu halaman editorial grayscale dengan showcase 6 single origin nusantara, tab manual brew slow bar, paket langganan bulanan, dan jadwal cupping.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-stone-900"></span><span>Showcase 6 Single Origin &amp; Tab Manual Brew</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-stone-900"></span><span>3 Tier Langganan Kopi Statis &amp; Form WhatsApp</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/19-roastery-kopi/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/19-roastery-kopi/index.html', 'Sangrai & Seduh — Artisan Coffee Roastery')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1173,35 +1175,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="studio foto video lensa hening portrait wedding wisuda prewedding kemang jakarta fotografi videografi lookbook pasfoto commercial">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-950 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-950 group">
             <img src="assets/images/thumb-20-studio-foto.jpg" alt="LENSA HENING Studio Foto & Video" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-stone-900 text-stone-100 px-2.5 py-1 text-[10px] font-mono font-bold border border-stone-700">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-stone-900 text-stone-100 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-stone-700">
               CINEMATIC MONOCHROME
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-stone-600 font-semibold">Photography Studio • Video Production • Creative Space</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">LENSA HENING — Studio Foto &amp; Video Komersial</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">LENSA HENING — Studio Foto &amp; Video Komersial</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page satu halaman bernuansa sinematik monokrom dengan galeri visual bertab, paket pemotretan terperinci, jadwal booking instan via WhatsApp, dan peta studio Kemang.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-stone-900"></span><span>Filter Galeri Portfolio &amp; Lightbox Resolusi Penuh</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-stone-900"></span><span>Form Booking Sesi Foto ke WhatsApp &amp; Peta Kemang</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/20-studio-foto-video/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/20-studio-foto-video/index.html', 'LENSA HENING — Studio Foto &amp; Video Komersial')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1212,35 +1214,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="kafe dessert brunch manis lagi bakery pastry croffle artisan cake senopati jakarta kopi cafe patisserie reservasi meja">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-amber-50 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-amber-50 group">
             <img src="assets/images/thumb-21-kafe-dessert.jpg" alt="MANIS LAGI Dessert Cafe & Brunch House" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-amber-500 text-white px-2.5 py-1 text-[10px] font-mono font-bold border border-amber-600">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-500 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-amber-600">
               PASTEL POP &amp; BAKERY
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-700 font-semibold">Artisan Dessert • Brunch Cafe • Specialty Pastry</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">MANIS LAGI — Dessert Cafe &amp; Brunch House</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">MANIS LAGI — Dessert Cafe &amp; Brunch House</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page satu halaman bertema pastel pop hangat dengan katalog kue harian, paket brunch &amp; hampers, reservasi meja instan WhatsApp, serta peta kafe Senopati.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Katalog Pastry Harian &amp; Filter Menu Signature</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Form Reservasi Meja ke WhatsApp &amp; Peta Senopati</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/21-kafe-dessert/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/21-kafe-dessert/index.html', 'MANIS LAGI — Dessert Cafe &amp; Brunch House')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1251,35 +1253,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="bimbel paud anak rumah tumbuh daycare bintaro calistung preschool toddler stimulasi anak tk bimbingan belajar ramah anak">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-amber-50 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-amber-50 group">
             <img src="assets/images/thumb-22-bimbel-paud.jpg" alt="RUMAH TUMBUH PAUD & Bimbel Anak" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-rose-500 text-white px-2.5 py-1 text-[10px] font-mono font-bold border border-rose-600">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-rose-500 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-rose-600">
               PLAYFUL PRIMARY PASTEL
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-rose-600 font-semibold">PAUD • Daycare Ramah Anak • Bimbel Calistung</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">RUMAH TUMBUH — Early Childhood &amp; Learning Center</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">RUMAH TUMBUH — Early Childhood &amp; Learning Center</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page satu halaman ceria dan ramah anak dengan pilihan jenjang usia, jadwal rutinitas harian bertab, formulir pendaftaran Free Trial ke WhatsApp, dan peta studio Bintaro.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-500"></span><span>Timeline Rutinitas Harian &amp; Rasio Kelas 1:4</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-rose-500"></span><span>Formulir Free Trial 1 Sesi ke WhatsApp &amp; Peta Bintaro</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/22-bimbel-paud-anak/index.html"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/22-bimbel-paud-anak/index.html', 'RUMAH TUMBUH — Early Childhood &amp; Learning Center')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1290,35 +1292,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="cuci sepatu sneaker care shoe cleaning deep clean unyellowing reglue tebet jaksel free pickup antar jemput sabun organik">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-24-cuci-sepatu.jpg" alt="SHOE LAB Sneaker &amp; Leather Care" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-lime-500 text-stone-950 px-2.5 py-1 text-[10px] font-mono font-bold border border-lime-600">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-lime-500 text-stone-950 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-lime-600">
               BEFORE &amp; AFTER SLIDER
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-lime-600 font-semibold">Sneaker Care • Deep Cleaning • Free Antar-Jemput</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">SHOE LAB — Sneaker &amp; Leather Care</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">SHOE LAB — Sneaker &amp; Leather Care</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page one page modern streetwear untuk jasa cuci sepatu premium dengan slider perbandingan Before &amp; After interaktif, video proses pengerjaan lab, formulir booking antar-jemput ke WhatsApp, dan peta workshop Tebet.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-lime-500"></span><span>Slider Before &amp; After Interaktif &bull; Video Pengerjaan</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-lime-500"></span><span>Formulir Booking Antar-Jemput ke WA &amp; Peta Google Maps</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/24-cuci-sepatu-care/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/24-cuci-sepatu-care/index.html', 'SHOE LAB — Sneaker &amp; Leather Care')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1329,35 +1331,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="kitchen set interior minimalis custom multiplek hpl taco bsd serpong tangerang free 3d desain kabinet dapur rak lemari wardrobe">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-25-interior-kitchen.jpg" alt="GRAHA KREASI Kitchen Set &amp; Interior" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-amber-600 text-white px-2.5 py-1 text-[10px] font-mono font-bold border border-amber-700">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-600 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-amber-700">
               KALKULATOR BIAYA M¹
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-700 font-semibold">Kitchen Set Custom • Free 3D Desain • Garansi 3 Th</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">GRAHA KREASI — Kitchen Set &amp; Interior</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">GRAHA KREASI — Kitchen Set &amp; Interior</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page one page elegan untuk jasa pembuatan kitchen set anti-rayap dengan kalkulator estimasi biaya per meter lari (m¹), video walkthrough showroom &amp; workshop, formulir survei gratis ke WhatsApp, dan peta showroom BSD.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-600"></span><span>Kalkulator Estimasi Biaya per Meter Lari &bull; Video Tour</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-600"></span><span>Form Reservasi Survei 3D Gratis ke WA &amp; Peta BSD</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/25-interior-kitchen-set/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/25-interior-kitchen-set/index.html', 'GRAHA KREASI — Kitchen Set &amp; Interior')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1369,35 +1371,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="pindahan rumah kos kantor sewa pick-up truk engkel cde cdd box ekspedisi logistik angkut barang jakarta bekasi tangerang">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-26-jasa-pindahan.jpg" alt="ANGKUTIN Jasa Pindahan &amp; Sewa Armada" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-amber-500 text-stone-900 px-2.5 py-1 text-[10px] font-mono font-bold border border-amber-600">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-500 text-stone-900 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-amber-600">
               FLEET &amp; ESTIMATOR
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-600 font-semibold">Jasa Pindahan &bull; Sewa Truk Box &bull; 24 Jam</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">ANGKUTIN &mdash; Jasa Pindahan &amp; Sewa Armada</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">ANGKUTIN &mdash; Jasa Pindahan &amp; Sewa Armada</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page one page modern untuk jasa pindahan rumah, kos, kantor &amp; ekspedisi logistik dengan pemilih armada interaktif (Pick-Up, Blind Van, Truk CDE/CDD), video spotlight lapangan, form booking rute langsung ke WhatsApp, dan peta pool.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Pemilih Armada &amp; Estimasi Biaya Rute &bull; Video Spotlight</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Form Reservasi Pindahan ke WhatsApp &amp; Peta Pool 24 Jam</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/26-jasa-pindahan-angkut/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/26-jasa-pindahan-angkut/index.html', 'ANGKUTIN — Jasa Pindahan &amp; Sewa Armada')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1408,35 +1410,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="katering diet sehat meal prep weight loss kalori nutritionist halal mayo keto protein gym bintaro bsd jakarta">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-27-catering-diet.jpg" alt="VITAL MEALS Healthy Diet Catering" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-emerald-600 text-white px-2.5 py-1 text-[10px] font-mono font-bold border border-emerald-700">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-emerald-600 text-white px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-emerald-700">
               MENU &amp; KALORI TABS
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-semibold">Healthy Meal Prep &bull; Nutritionist &bull; Free Ongkir</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">VITAL MEALS &mdash; Katering Diet Sehat</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">VITAL MEALS &mdash; Katering Diet Sehat</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page one page segar untuk katering diet sehat terukur kalori dengan rotasi menu harian interaktif (Senin-Jumat) beserta rincian makronutrisi, video higienitas dapur &amp; plating, form pendaftaran langganan ke WhatsApp, dan peta dapur pusat.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-600"></span><span>Rotasi Menu Harian &amp; Breakdown Makronutrisi &bull; Video Dapur</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-emerald-600"></span><span>Form Langganan Diet ke WhatsApp &amp; Peta Dapur Cipete</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/27-catering-diet-sehat/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/27-catering-diet-sehat/index.html', 'VITAL MEALS — Katering Diet Sehat &amp; Meal Prep')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1447,35 +1449,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat6" data-keywords="sewa alat pernikahan lamaran tenda roder pelaminan kursi tiffany backdrop dekorasi sound system genset ac standing wedding organizer event rental jabodetabek mahkota">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-28-sewa-wedding.jpg" alt="MAHKOTA Persewaan Alat Pernikahan &amp; Pesta" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               LANDING PAGE ONE PAGE
             </div>
-            <div class="absolute top-3 right-3 bg-amber-500 text-stone-900 px-2.5 py-1 text-[10px] font-mono font-bold border border-amber-600">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-amber-500 text-stone-900 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-bold border border-amber-600">
               KALENDER &amp; KALKULATOR
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-amber-700 font-semibold">Wedding &bull; Lamaran &bull; Tenda Roder &bull; Kursi Tiffany</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">MAHKOTA &mdash; Persewaan Alat Pernikahan</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">MAHKOTA &mdash; Persewaan Alat Pernikahan</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Landing page one page elegan untuk rental alat pesta &amp; pernikahan lengkap dengan Kalender Cek Ketersediaan Tanggal interaktif, Kalkulator Simulasi Biaya Sewa &amp; Add-on real-time, 2 video spotlight setup &amp; resepsi, paket bundling, dan booking instan WhatsApp.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>Kalender Tanggal Tersedia &amp; Kalkulator Sewa + Add-On</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-amber-500"></span><span>2 Video Spotlight &bull; Paket Bundling &bull; Form Booking WA</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="06-landing-page-onepage/28-sewa-alat-pernikahan/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('06-landing-page-onepage/28-sewa-alat-pernikahan/index.html', 'MAHKOTA — Persewaan Alat Pernikahan &amp; Pesta')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1486,35 +1488,35 @@
       <article class="porto-card bg-surface border border-line flex flex-col justify-between"
                data-category="cat7" data-keywords="wedding undangan pernikahan digital invitation dio ika akad resepsi rsvp love story amplop cashless kediri">
         <div>
-          <div class="relative h-52 overflow-hidden border-b border-line bg-stone-900 group">
+          <div class="relative h-40 sm:h-52 overflow-hidden border-b border-line bg-stone-900 group">
             <img src="assets/images/thumb-23-wedding-invitation.jpg" alt="The Wedding of Dio &amp; Ika" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
-            <div class="absolute top-3 left-3 bg-surface/95 px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
+            <div class="absolute top-2 left-2 sm:top-3 sm:left-3 bg-surface/95 px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider font-semibold text-ink border border-line">
               UNDANGAN DIGITAL
             </div>
-            <div class="absolute top-3 right-3 bg-accent text-surface px-2.5 py-1 text-[10px] font-mono font-semibold">
+            <div class="absolute top-2 right-2 sm:top-3 sm:right-3 bg-accent text-surface px-2 py-0.5 sm:px-2.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold">
               PREMIUM THEME
             </div>
           </div>
-          <div class="p-6">
+          <div class="p-4 sm:p-6">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Wedding • Undangan Website • RSVP Interaktif</div>
-            <h3 class="text-xl font-bold text-ink mt-1 leading-snug">The Wedding of Dio &amp; Ika — Undangan Digital</h3>
+            <h3 class="text-base sm:text-xl font-bold text-ink mt-1 leading-snug">The Wedding of Dio &amp; Ika — Undangan Digital</h3>
             <p class="text-xs text-muted mt-2 leading-relaxed">
               Website undangan pernikahan digital eksklusif dengan musik autoplay, countdown timer hari H, galeri foto prewedding lightbox, love story timeline, Google Maps, animasi amplop kado digital (SeaBank &amp; BNI), serta form RSVP buku tamu real-time tanpa reload.
             </p>
-            <div class="mt-4 pt-4 border-t border-line space-y-1.5 text-xs text-ink">
+            <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-line space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-ink">
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>RSVP Kehadiran &amp; Buku Tamu Interaktif (Tanpa Reload)</span></div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-accent"></span><span>Amplop Digital Cashless (Salin Rekening &amp; Konfirmasi WA)</span></div>
             </div>
           </div>
         </div>
-        <div class="p-6 pt-0">
+        <div class="p-4 pt-0 sm:p-6 sm:pt-0">
           <div class="grid grid-cols-2 gap-2.5">
             <a href="wedding/index.html" target="_blank"
-               class="bg-ink hover:bg-accent text-surface font-semibold text-xs py-3 px-3 text-center transition">
+               class="bg-ink hover:bg-accent text-surface font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Buka Live Demo
             </a>
             <button onclick="openPreviewModal('wedding/index.html', 'The Wedding of Dio &amp; Ika — Undangan Digital')"
-                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-xs py-3 px-3 text-center transition">
+                    class="bg-paper hover:bg-line text-ink border border-line font-semibold text-[11px] sm:text-xs py-2.5 sm:py-3 px-2.5 sm:px-3 text-center transition">
               Simulator HP
             </button>
           </div>
@@ -1534,11 +1536,11 @@
   </section>
 
   <!-- Friendly Keunggulan Section -->
-  <section id="arsitektur" class="py-16 border-t border-line bg-surface">
+  <section id="arsitektur" class="py-10 sm:py-16 border-t border-line bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="max-w-2xl mb-12">
         <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold">KENAPA MEMILIH KAMI</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-2">Website yang Rapi, Praktis, dan Beneran Bantu Jualan.</h2>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink mt-2">Website yang Rapi, Praktis, dan Beneran Bantu Jualan.</h2>
         <p class="text-sm text-muted mt-2">Dibuat khusus untuk kebutuhan usaha lokal agar pembeli gampang memesan dan admin gak kewalahan balas chat.</p>
       </div>
 
@@ -1568,13 +1570,13 @@
   </section>
 
   <!-- Workflow Video & Interactive Pricelist Calculator Section -->
-  <section id="simulasi-biaya" class="py-16 sm:py-20 border-t border-line bg-paper">
+  <section id="simulasi-biaya" class="py-10 sm:py-20 border-t border-line bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       
       <!-- Section Header -->
       <div class="max-w-3xl mb-12">
         <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold">PROSES PRODUKSI &amp; PILIHAN PAKET RESMI</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">Dokumentasi Produksi &amp; Pilihan Paket Investasi</h2>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">Dokumentasi Produksi &amp; Pilihan Paket Investasi</h2>
         <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
           Dibangun presisi dengan arsitektur modern (Laravel &amp; Tailwind CSS) tanpa template berat. Tonton 3 video dokumentasi asli studio kami dan tentukan paket website resmi yang paling tepat untuk bisnis Anda.
         </p>
@@ -1834,11 +1836,11 @@
   </section>
 
   <!-- 4-Step Transparent Delivery Workflow Section -->
-  <section id="alur-kerja" class="py-16 sm:py-20 border-t border-line bg-surface">
+  <section id="alur-kerja" class="py-10 sm:py-20 border-t border-line bg-surface">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="max-w-2xl mb-12">
         <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold">CARA KERJA TRANSPARAN</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">Bikin Website Tanpa Ribet dalam 4 Langkah</h2>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">Bikin Website Tanpa Ribet dalam 4 Langkah</h2>
         <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
           Kami buat alur kerja yang jelas dan aman. Anda bisa coba langsung hasil demonya di HP sebelum website resmi diluncurkan.
         </p>
@@ -1921,7 +1923,7 @@
   </section>
 
   <!-- Paket Investasi & Katalog Layanan (Tema Asli JalaninWeb) -->
-  <section id="paket-investasi" class="py-16 sm:py-20 border-t border-line bg-paper">
+  <section id="paket-investasi" class="py-10 sm:py-20 border-t border-line bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       
       <!-- Header Section -->
@@ -1930,7 +1932,7 @@
           <div class="text-xs font-mono uppercase tracking-widest text-forest font-semibold">
             BIAYA TRANSPARAN &amp; KATALOG LAYANAN
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink mt-2 tracking-tight">
             Pilihan Paket Pembuatan Website
           </h2>
         </div>
@@ -2246,13 +2248,13 @@
   </section>
 
   <!-- Ulasan Klien: Auto-Scroll & Manual Scroll Carousel -->
-  <section id="ulasan-klien" class="py-16 border-b border-line bg-paper">
+  <section id="ulasan-klien" class="py-10 sm:py-16 border-b border-line bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <!-- Header with Navigation Buttons -->
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
           <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">STUDI KASUS & ILUSTRASI TESTIMONI SHOWCASE</div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">Cerita Nyata dari <span class="font-serif italic font-normal text-accent">Klien Portofolio Kami (Simulasi Showcase).</span></h2>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-ink">Cerita Nyata dari <span class="font-serif italic font-normal text-accent">Klien Portofolio Kami (Simulasi Showcase).</span></h2>
           <p class="text-xs sm:text-sm text-muted mt-1.5 max-w-xl">
             Dari kuliner, kontraktor, jasa servis, hingga klinik—website yang rapi bikin pembeli lebih percaya dan transaksi jadi lebih lancar.
           </p>
@@ -2488,11 +2490,11 @@
   </section>
 
   <!-- Pertanyaan yang Sering Ditanyakan (FAQ) - Buka Tutup Accordion Asli -->
-  <section id="faq" class="py-16 border-b border-line bg-paper">
+  <section id="faq" class="py-10 sm:py-16 border-b border-line bg-paper">
     <div class="max-w-4xl mx-auto px-4 sm:px-8">
       <div class="text-center mb-10">
         <div class="text-xs font-mono uppercase tracking-widest text-accent font-semibold mb-2">TANYA JAWAB</div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ink">Pertanyaan yang Sering Ditanyakan <span class="font-serif italic font-normal">(FAQ)</span></h2>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-ink">Pertanyaan yang Sering Ditanyakan <span class="font-serif italic font-normal">(FAQ)</span></h2>
         <p class="text-xs sm:text-sm text-muted mt-2 max-w-xl mx-auto">
           Jawaban lengkap dan transparan seputar fitur, teknologi, paket harga, dan alur pengerjaan website bisnis Anda.
         </p>
@@ -3001,13 +3003,13 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const countSpan = btn.querySelector('.cat-count');
         if (btn.dataset.cat === category) {
-          btn.className = 'cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-bold bg-ink text-surface rounded-lg shadow-xs transition flex items-center gap-1.5';
-          if (countSpan) countSpan.className = 'cat-count px-1.5 py-0.5 rounded text-[10px] bg-white/20 text-white font-mono';
+          btn.className = 'cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-bold bg-ink text-surface rounded-lg shadow-xs transition flex items-center gap-1 sm:gap-1.5';
+          if (countSpan) countSpan.className = 'cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-white/20 text-white font-mono';
           const titleSpan = btn.querySelector('span:first-child');
           activeLabel = (titleSpan ? titleSpan.textContent.trim() : '') + (countSpan ? ` (${countSpan.textContent.trim()})` : '');
         } else {
-          btn.className = 'cat-btn px-3.5 py-2 text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1.5';
-          if (countSpan) countSpan.className = 'cat-count px-1.5 py-0.5 rounded text-[10px] bg-stone-200 text-stone-700 font-mono';
+          btn.className = 'cat-btn px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-wider font-medium bg-paper text-ink border border-line hover:border-ink hover:bg-stone-100 rounded-lg transition flex items-center gap-1 sm:gap-1.5';
+          if (countSpan) countSpan.className = 'cat-count px-1.5 py-0.5 rounded text-[9.5px] sm:text-[10px] bg-stone-200 text-stone-700 font-mono';
         }
       });
 
@@ -3389,10 +3391,10 @@
   </script>
 
   <!-- Floating WhatsApp Action & 5s Auto-Prompt Bubble -->
-  <div id="wa-floating-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end pointer-events-auto">
+  <div id="wa-floating-container" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-auto">
     <!-- Chat Speech Bubble -->
     <div id="wa-speech-bubble"
-         class="mb-3 max-w-[270px] bg-white text-stone-900 rounded-2xl p-4 shadow-2xl border border-stone-200 opacity-0 translate-y-3 pointer-events-none transition-all duration-500 ease-out relative">
+         class="mb-2.5 sm:mb-3 max-w-[235px] sm:max-w-[270px] bg-white text-stone-900 rounded-2xl p-3 sm:p-4 shadow-2xl border border-stone-200 opacity-0 translate-y-3 pointer-events-none transition-all duration-500 ease-out relative">
       <!-- Close button -->
       <button onclick="dismissWaBubble(event)" aria-label="Tutup pesan"
               class="absolute top-2.5 right-2.5 w-5 h-5 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 flex items-center justify-center text-xs transition">
@@ -3424,7 +3426,7 @@
        href="https://wa.me/6285286825838?text=Halo%20JalaninWeb%2C%20saya%20ingin%20tanya-tanya%20seputar%20pembuatan%20website"
        target="_blank" rel="noopener noreferrer"
        aria-label="Chat WhatsApp dengan JalaninWeb"
-       class="w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl flex items-center justify-center text-3xl transition-all duration-300 transform hover:scale-110 active:scale-95 group relative">
+       class="w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all duration-300 transform hover:scale-110 active:scale-95 group relative">
       <i class="fa-brands fa-whatsapp"></i>
       <!-- Pulse ping indicator -->
       <span class="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
